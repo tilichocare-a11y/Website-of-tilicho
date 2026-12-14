@@ -10,7 +10,7 @@ var TILICHO = {
   // How the number is shown on the page.
   phoneDisplay: '+977 9763615816',
   email: 'tilichocare@gmail.com',
-  address: '[Your address], Nepal',
+  address: '',   // e.g. 'Baneshwor, Kathmandu, Nepal' (address lines stay hidden while empty)
   // Full profile links, e.g. 'https://www.facebook.com/tilichocare'
   facebook: '',
   instagram: '',
@@ -46,10 +46,10 @@ var TILICHO = {
   /* ---------- WhatsApp messages ---------- */
   var MSG = {
     hello: 'Hello Tilicho! ',
-    wand: 'Hello Tilicho! I would like to order the Disposable Toilet Wand (box of 16 heads), NPR 1,500.\n' +
+    wand: 'Hello Tilicho! I would like to order the Disposable Toilet Wand (box of 16 heads), NPR 1,800.\n' +
       'Please include the free drain stick launch offer if still available.\nQuantity: 1\nName:\nDelivery address:',
     drain: function (f) {
-      return 'Hello Tilicho! I would like to order Drain Cleaning Sticks, ' + f + ' fragrance (pack of 12 sticks), NPR 370.\n' +
+      return 'Hello Tilicho! I would like to order Drain Cleaning Sticks, ' + f + ' fragrance (pack of 12 sticks), NPR 350.\n' +
         'Quantity: 1\nName:\nDelivery address:';
     },
     notify: function (x) { return 'Hello Tilicho! Please let me know when ' + x + ' is available.'; },
@@ -71,6 +71,7 @@ var TILICHO = {
 
   /* ---------- Fill in contact details and links ---------- */
   $$('[data-fill]').forEach(function (el) { var v = C[el.getAttribute('data-fill')]; if (v) el.textContent = v; });
+  if (C.address) $$('[data-fill="address"]').forEach(function (el) { var box = el.closest('[hidden]'); if (box) box.hidden = false; });
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   $$('[data-link]').forEach(function (a) {
     var type = a.getAttribute('data-link');
@@ -80,7 +81,7 @@ var TILICHO = {
     else if (type === 'email') a.href = 'mailto:' + C.email;
   });
   $$('[data-order="wand"]').forEach(function (a) { setWa(a, MSG.wand); });
-  $$('[data-order="drain"]').forEach(function (a) { setWa(a, MSG.drain(a.getAttribute('data-fragrance') || 'Lemon')); });
+  $$('[data-order="drain"]').forEach(function (a) { setWa(a, MSG.drain(a.getAttribute('data-fragrance') || 'Pine')); });
   $$('[data-notify]').forEach(function (a) { setWa(a, MSG.notify(a.getAttribute('data-notify'))); });
   $$('.dist .nojs-only').forEach(function (a) { setWa(a, MSG.dist); });
   // Social icons: link them when a profile URL is set, hide them otherwise (no dead buttons)
@@ -267,56 +268,6 @@ var TILICHO = {
         else if (dy > 100 && Math.abs(dy) > Math.abs(dx)) closeReel();
       }, { passive: true });
     }
-  }
-
-  /* ---------- 3D box preview: side buttons work with CSS; this adds drag-to-turn ---------- */
-  var view3d = document.querySelector('.view3d');
-  if (view3d) {
-    var box = view3d.querySelector('.box3d');
-    var stage3d = view3d.querySelector('[data-box3d]');
-    var PRESET = { front: [-6, -18], right: [-8, -72], back: [-6, -198], left: [-8, 68], top: [-62, -24] };
-    var rx = -12, ry = -28;
-    var syncView = function () {
-      var r = view3d.querySelector('input[name="box3d"]:checked');
-      view3d.setAttribute('data-view', r ? r.value : 'custom');   // fallback for browsers without :has()
-    };
-    syncView();
-    $$('input[name="box3d"]', view3d).forEach(function (r) {
-      r.addEventListener('change', function () {
-        view3d.classList.remove('is-manual'); box.style.transform = '';
-        if (PRESET[r.value]) { rx = PRESET[r.value][0]; ry = PRESET[r.value][1]; }
-        syncView();
-      });
-    });
-    var currentAngles = function () {
-      var r = view3d.querySelector('input[name="box3d"]:checked');
-      if (r && r.value !== 'spin' && PRESET[r.value]) return PRESET[r.value].slice();
-      if (view3d.classList.contains('is-manual')) return [rx, ry];
-      var t = getComputedStyle(box).transform;   // spinning: read the current angle
-      if (!t || t === 'none' || !window.DOMMatrix) return [-12, ry];
-      var m = new DOMMatrix(t);
-      return [-12, Math.atan2(-m.m13, m.m11) * 180 / Math.PI];
-    };
-    var dragging = false, px = 0, py = 0, moved = false;
-    stage3d.addEventListener('pointerdown', function (e) {
-      var a = currentAngles(); rx = a[0]; ry = a[1];
-      dragging = true; moved = false; px = e.clientX; py = e.clientY;
-      view3d.classList.add('is-manual', 'is-dragging');
-      box.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-      $$('input[name="box3d"]', view3d).forEach(function (r) { r.checked = false; });
-      syncView();
-      if (stage3d.setPointerCapture) stage3d.setPointerCapture(e.pointerId);
-    });
-    stage3d.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      ry += dx * 0.6; rx = Math.max(-70, Math.min(25, rx - dy * 0.4));
-      box.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
-    });
-    var endDrag = function () { dragging = false; view3d.classList.remove('is-dragging'); };
-    stage3d.addEventListener('pointerup', endDrag);
-    stage3d.addEventListener('pointercancel', endDrag);
   }
 
   /* ---------- Forms → WhatsApp / email ---------- */

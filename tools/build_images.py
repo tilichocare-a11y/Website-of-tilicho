@@ -59,44 +59,37 @@ def cut_white(im, tol=12):
     pad = 16
     return out.crop((max(bb[0] - pad, 0), max(bb[1] - pad, 0), min(bb[2] + pad, im.width), min(bb[3] + pad, im.height)))
 
-wand = cut_white(Image.open(os.path.join(SRC, 'wand-product.webp')))
-save(wand, 'wand', [240, 400], q=85)
-
 def crop_alpha(im, pad=14):
     im = im.convert('RGBA')
     bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
     return im.crop((max(bb[0] - pad, 0), max(bb[1] - pad, 0), min(bb[2] + pad, im.width), min(bb[3] + pad, im.height)))
 
-# Box: 3D render (hero, shop card) and flat front (toilet wand section)
-save(crop_alpha(Image.open(os.path.join(SRC, 'box-3d.webp'))), 'wand-box', [360, 560], q=82)
-save(crop_alpha(Image.open(os.path.join(SRC, 'box-front.webp'))), 'box-front', [360, 560], q=82)
+def crop_white(im, pad=24):
+    im = im.convert('RGB')
+    bb = ImageOps.invert(im).point(lambda v: 255 if v > 10 else 0).getbbox()
+    return im.crop((max(bb[0] - pad, 0), max(bb[1] - pad, 0), min(bb[2] + pad, im.width), min(bb[3] + pad, im.height)))
 
-# 3D preview faces, cut from the box dieline (box-dieline.pdf). Panel edges in PDF points.
+# Wand in its caddy (transparent background)
+wand = crop_alpha(Image.open(os.path.join(SRC, 'wand-product-v2.webp')), pad=16)
+save(wand, 'wand', [240, 400], q=85)
+
+# Box: 3D render (hero, shop card) and flat front (toilet wand section). White backgrounds blend via CSS multiply.
+save(crop_white(Image.open(os.path.join(SRC, 'box-3d-v2.jpg'))), 'wand-box', [360, 560], q=82)
+save(crop_white(Image.open(os.path.join(SRC, 'box-front-v2.jpg'))), 'box-front', [360, 560], q=82)
+
+# New Pine pouch: front side only, cut from the print PDF (panel edges found at 200 dpi)
 import subprocess, tempfile
-DIE = os.path.join(SRC, 'box-dieline.pdf')
-if os.path.exists(DIE):
+PINE = os.path.join(SRC, 'pouch-pine-new.pdf')
+if os.path.exists(PINE):
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(['pdftoppm', '-r', '144', '-png', '-singlefile', DIE, os.path.join(tmp, 'die')], check=True)
-        die = Image.open(os.path.join(tmp, 'die.png')).convert('RGB')
-    k = 144 / 72
-    Y0, Y1 = 382, 1278                      # main band (front/sides/back) top and bottom
-    panels = {                               # name: (x0, y0, x1, y1) in points
-        'front': (325, Y0, 797, Y1),
-        'right': (797, Y0, 1113, Y1),        # "DO NOT FLUSH" side
-        'back':  (1113, Y0, 1576, Y1),       # "How to use" side
-        'left':  (0, Y0, 325, Y1),           # features side
-        'top':   (325, 56, 797, Y0),         # top flap
-    }
-    H = 800                                  # face height in px (front is 472 x 896 pt)
-    W, D = round(472 / 896 * H), round(320 / 896 * H)
-    sizes = {'front': (W, H), 'back': (W, H), 'right': (D, H), 'left': (D, H), 'top': (W, D)}
-    for name, (x0, y0, x1, y1) in panels.items():
-        face = die.crop((round(x0 * k), round(y0 * k), round(x1 * k), round(y1 * k))).resize(sizes[name], Image.LANCZOS)
-        face.save(os.path.join(OUT, f'box3d-{name}.webp'), 'WEBP', quality=80, method=6)
-    print('3D faces:', W, H, D)
+        subprocess.run(['pdftoppm', '-r', '200', '-png', '-singlefile', PINE, os.path.join(tmp, 'pine')], check=True)
+        sheet = Image.open(os.path.join(tmp, 'pine.png')).convert('RGB')
+    front = sheet.crop((94, 189, 1418, 1740))          # front side, 16.8 x 19.7 cm
+    front = front.resize((360 * 2, round(front.height * 720 / front.width)), Image.LANCZOS)
+    save(front, 'pouch-pine', [360, 600], q=82)
 
 if PDF:
-    for n, name in [(1, 'lemon'), (3, 'lavender'), (5, 'pine'), (7, 'ocean')]:
+    for n, name in [(1, 'lemon'), (3, 'lavender'), (7, 'ocean')]:   # Pine now comes from pouch-pine-new.pdf
         save(Image.open(os.path.join(PDF, f'hi-{n}.png')).convert('RGB'), f'pouch-{name}', [360, 600])
     sink = Image.open(os.path.join(PDF, 'hi-2.png')).convert('RGB').crop((60, 165, 510, 650))
     save(sink, 'drain-sink', [400])
