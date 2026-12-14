@@ -61,12 +61,18 @@ Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover
 - Returns: replacement if the product **arrives damaged** (site says: report within 48 hours with photos; ⚠ the 48-hour window still needs owner confirmation).
 - Payment methods: **not yet confirmed** (owner mentioned Cash on delivery, eSewa, Khalti, still to confirm). The FAQ currently says options are confirmed on WhatsApp.
 - "Pre-loaded with cleaner" for wand heads: **NOT confirmed**. The benefit is commented out in `index.html`; enable only when confirmed.
-- Email: info@tilichocare.com
+- **WhatsApp / phone / Viber:** +977 9763615816 (`phoneIntl: '9779763615816'`). Also written into static links in the HTML.
+- **Email:** tilichocare@gmail.com
+- ⚠ Open questions from the box artwork / video (not yet resolved with the owner):
+  box bottom panel says **MRP NRs 1,800** (site sells at NPR 1,500, no MRP shown); the demo video says "Sale upto 20% off";
+  box mentions a **Refill pack (8 scrub heads)** that is not sold on the site; box says "Marketed by **Tilicho Care Pvt. Ltd.**"
+  while the site footer says Tilicho Cleaning Pvt. Ltd.; box bottom panel still has draft text (material, country of origin),
+  so the 3D preview uses a plain blue bottom face instead.
 
 ### Still placeholders (fill in `main.js` → `TILICHO` config at the top)
-`phoneIntl` (digits, e.g. 9779812345678), `phoneDisplay`, `address`, `facebook`, `instagram`, `tiktok`.
-Also replace the fallback text `+977 98XXXXXXXX` / `[Your address], Nepal` in the HTML if you want it correct without JS
-(search the files for `98XXXXXXXX` and `[Your address]`).
+`address`, `facebook`, `instagram`, `tiktok` (social icons stay hidden until set).
+Also replace the fallback text `[Your address], Nepal` in the HTML. If the phone number changes, update `main.js` AND the
+static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `tools/build_pages.py`.
 
 ## Content rules
 - Do NOT invent customer reviews, awards, certifications, or product claims (e.g. "kills 99% germs").
@@ -78,11 +84,17 @@ Also replace the fallback text `+977 98XXXXXXXX` / `[Your address], Nepal` in th
 - **Videos:** `TILICHO.videos` in `main.js`: per product (`wand`, `drain`) set `mp4` (+ optional `poster`) for a file in
   `videos/`, or `youtube` (video ID). When empty, the player shows a labelled **animated SVG demo** (CSS keyframes:
   wand 7.5 s, drain 8 s) with the step list highlighting in sync. No real videos have been supplied yet.
-- **Reels** (`#reels`, "Tilicho in real homes"): customer feedback + product description reels, listed in
-  `TILICHO.reels` in `main.js` (type 'review' | 'product', title, optional name, and one of mp4 / youtube (Shorts ID) /
-  link (Instagram/TikTok/Facebook, needs poster)). Files go in `videos/reels/`. Rendered by JS as a swipeable 9:16 row
-  with filters; tapping opens a full-screen `<dialog>` player (swipe/arrows/Esc). While the list is empty, the section
-  shows "coming soon" slots + a "send us your video" WhatsApp card. Never add fake or unpermitted customer videos.
+- **Reels** (`#reels`, "Tilicho in real homes"): listed directly in `index.html`, one `<li class="reel-item">` per video
+  (`data-type` review|product; `<a class="reel" href="videos/reels/x.mp4" data-reel data-title data-name data-poster>`;
+  YouTube Short: add `data-youtube="ID"`; Instagram/TikTok link: plain link without `data-reel`). Without JS the link
+  plays the file; with JS it opens the full-screen `<dialog>` player. Current reels: `tilicho-wand-demo.mp4` (product
+  video: unboxing & how it works, 0:36, re-encoded from `images/src/reel-wand-demo-original.mp4`). The two customer slots
+  are "coming soon" placeholders + a "send us your video" card. Never add fake or unpermitted customer videos.
+- **3D preview** (`#box-3d`, in the Shop section): CSS 3D cuboid built from `images/box3d-{front,back,left,right,top}.webp`,
+  cut from the box dieline `images/src/box-dieline.pdf` by `tools/build_images.py` (panel edges in PDF points there).
+  Side buttons are radio inputs (work without JS); `main.js` adds drag-to-turn. Bottom face is plain blue on purpose.
+- **Product images:** `wand-box-*` = 3D box render (`images/src/box-3d.webp`), `box-front-*` = flat box front
+  (`box-front.webp`), `wand-*` = wand in caddy (`wand-product.webp`, white background removed by the build script).
 - **Controls must work without scripts and without pop-ups** (in-app browsers such as the Claude viewer,
   Facebook/Instagram/TikTok may block both). So: order/notify/WhatsApp buttons are real `<a href="https://wa.me/...">`
   links (static fallback in HTML, `main.js` adds the phone number); the fragrance picker, "How it works" tabs and reel
@@ -97,6 +109,9 @@ Also replace the fallback text `+977 98XXXXXXXX` / `[Your address], Nepal` in th
 - `images/src/`: original images. `tools/build_images.py`: rebuilds the WebP sizes, favicons and `og-image.jpg`
   (pass the folder with rendered PDF pages `hi-1.png … hi-8.png` to rebuild the pouch/sink images).
 - `sitemap.xml`, `robots.txt`, `site.webmanifest`, `_headers` (cache rules for Netlify/Cloudflare Pages).
+- **Hosting:** Cloudflare (Workers static assets) from GitHub `tilichocare-a11y/Website-of-tilicho`, branch `main`
+  (`claude/tilicho-website` is kept identical). `wrangler.jsonc` runs `tools/build_dist.sh`, which copies only the public
+  files into `dist/`. Deploy command `npx wrangler deploy`. Add any new public file type/folder to `build_dist.sh`.
 - Analytics: paste Meta Pixel / Google Analytics into the marked `ANALYTICS SLOT` comments in the `<head>` of every page
   (for policy pages, add to index.html and re-run `tools/build_pages.py`, which copies the slot content).
 

@@ -41,17 +41,59 @@ apple = Image.new('RGBA', (180, 180), (255, 255, 255, 255))
 b = badge.resize((164, round(badge.height * 164 / badge.width)), Image.LANCZOS)
 apple.paste(b, (8, (180 - b.height) // 2), b); apple.convert('RGB').save(os.path.join(ROOT, 'apple-touch-icon.png'))
 
-# Wand (white background, crop to content)
-wand = Image.open(os.path.join(SRC, '2.webp')).convert('RGBA')  # source already has a transparent background
-bbox = wand.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-pad = 20; wand = wand.crop((bbox[0] - pad, bbox[1] - pad, bbox[2] + pad, bbox[3] + pad))
-save(wand, 'wand', [240, 400])
+# Wand product photo (wand-product.webp: white background -> transparent, cropped)
+def cut_white(im, tol=12):
+    im = im.convert('RGB')
+    mask = im.copy()
+    for xy in [(0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1)]:
+        ImageDraw.floodfill(mask, xy, (255, 0, 255), thresh=tol)
+    m = Image.new('L', im.size, 255)
+    px, mp = mask.load(), m.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if px[x, y] == (255, 0, 255):
+                mp[x, y] = 0
+    m = m.filter(ImageFilter.GaussianBlur(1))
+    out = im.convert('RGBA'); out.putalpha(m)
+    bb = m.point(lambda v: 255 if v > 20 else 0).getbbox()
+    pad = 16
+    return out.crop((max(bb[0] - pad, 0), max(bb[1] - pad, 0), min(bb[2] + pad, im.width), min(bb[3] + pad, im.height)))
 
-# Box (4.webp: 3D box render on a transparent background, cropped to the box)
-box = Image.open(os.path.join(SRC, '4.webp')).convert('RGBA')
-bb = box.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-box = box.crop((bb[0] - 14, bb[1] - 14, bb[2] + 14, bb[3] + 14))
-save(box, 'wand-box', [360, 560], q=82)
+wand = cut_white(Image.open(os.path.join(SRC, 'wand-product.webp')))
+save(wand, 'wand', [240, 400], q=85)
+
+def crop_alpha(im, pad=14):
+    im = im.convert('RGBA')
+    bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
+    return im.crop((max(bb[0] - pad, 0), max(bb[1] - pad, 0), min(bb[2] + pad, im.width), min(bb[3] + pad, im.height)))
+
+# Box: 3D render (hero, shop card) and flat front (toilet wand section)
+save(crop_alpha(Image.open(os.path.join(SRC, 'box-3d.webp'))), 'wand-box', [360, 560], q=82)
+save(crop_alpha(Image.open(os.path.join(SRC, 'box-front.webp'))), 'box-front', [360, 560], q=82)
+
+# 3D preview faces, cut from the box dieline (box-dieline.pdf). Panel edges in PDF points.
+import subprocess, tempfile
+DIE = os.path.join(SRC, 'box-dieline.pdf')
+if os.path.exists(DIE):
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(['pdftoppm', '-r', '144', '-png', '-singlefile', DIE, os.path.join(tmp, 'die')], check=True)
+        die = Image.open(os.path.join(tmp, 'die.png')).convert('RGB')
+    k = 144 / 72
+    Y0, Y1 = 382, 1278                      # main band (front/sides/back) top and bottom
+    panels = {                               # name: (x0, y0, x1, y1) in points
+        'front': (325, Y0, 797, Y1),
+        'right': (797, Y0, 1113, Y1),        # "DO NOT FLUSH" side
+        'back':  (1113, Y0, 1576, Y1),       # "How to use" side
+        'left':  (0, Y0, 325, Y1),           # features side
+        'top':   (325, 56, 797, Y0),         # top flap
+    }
+    H = 800                                  # face height in px (front is 472 x 896 pt)
+    W, D = round(472 / 896 * H), round(320 / 896 * H)
+    sizes = {'front': (W, H), 'back': (W, H), 'right': (D, H), 'left': (D, H), 'top': (W, D)}
+    for name, (x0, y0, x1, y1) in panels.items():
+        face = die.crop((round(x0 * k), round(y0 * k), round(x1 * k), round(y1 * k))).resize(sizes[name], Image.LANCZOS)
+        face.save(os.path.join(OUT, f'box3d-{name}.webp'), 'WEBP', quality=80, method=6)
+    print('3D faces:', W, H, D)
 
 if PDF:
     for n, name in [(1, 'lemon'), (3, 'lavender'), (5, 'pine'), (7, 'ocean')]:

@@ -6,10 +6,10 @@
    ========================================================= */
 var TILICHO = {
   // WhatsApp / Viber / phone number: digits only, with country code 977, no "+" or spaces.
-  phoneIntl: '97798XXXXXXXX',
+  phoneIntl: '9779763615816',
   // How the number is shown on the page.
-  phoneDisplay: '+977 98XXXXXXXX',
-  email: 'info@tilichocare.com',
+  phoneDisplay: '+977 9763615816',
+  email: 'tilichocare@gmail.com',
   address: '[Your address], Nepal',
   // Full profile links, e.g. 'https://www.facebook.com/tilichocare'
   facebook: '',
@@ -24,24 +24,15 @@ var TILICHO = {
   videos: {
     wand:  { mp4: '', poster: '', youtube: '' },
     drain: { mp4: '', poster: '', youtube: '' }
-  },
+  }
 
-  // REELS ("Tilicho in real homes" section): customer feedback and product description videos.
-  // Add one line per reel, newest first. Use REAL customer videos only, with their permission.
-  //   type:   'review' (customer feedback) or 'product' (product description video)
-  //   title:  short caption shown on the reel
-  //   name:   (optional) customer's name and city, e.g. 'Sita, Kathmandu'
-  // Plus ONE video source:
-  //   mp4:     a vertical video file in the videos/reels folder, e.g. 'videos/reels/review-1.mp4'
-  //   youtube: a YouTube Shorts ID, e.g. for https://youtube.com/shorts/AbC123xyz use 'AbC123xyz'
-  //   link:    an Instagram / TikTok / Facebook reel URL (opens in a new tab; add a poster image)
-  //   poster:  (optional for mp4 and youtube, needed for link) cover image, e.g. 'videos/reels/review-1.jpg'
-  // While this list is empty, the section shows "coming soon" slots and a "send us your video" card.
-  reels: [
-    // { type: 'review',  title: 'No more dirty brush!', name: 'Sita, Kathmandu', mp4: 'videos/reels/review-1.mp4', poster: 'videos/reels/review-1.jpg' },
-    // { type: 'product', title: 'How the toilet wand works', youtube: 'AbC123xyz' },
-    // { type: 'review',  title: 'Love the lemon sticks', name: 'Ram, Pokhara', link: 'https://www.instagram.com/reel/XXXX/', poster: 'videos/reels/review-2.jpg' },
-  ]
+  // REELS ("Tilicho in real homes" section) are listed directly in index.html (section id="reels"),
+  // one <li class="reel-item"> per video. Copy the existing product video block to add another:
+  //   data-type="review" for customer feedback, data-type="product" for product description videos;
+  //   href = the MP4 file in videos/reels/, data-poster / <img> = its cover image.
+  //   For a YouTube Short use href="https://youtube.com/shorts/ID" and add data-youtube="ID".
+  //   For an Instagram / TikTok / Facebook reel, use its link as href and leave out data-reel.
+  // Use REAL customer videos only, with their permission.
 };
 
 (function () {
@@ -203,40 +194,14 @@ var TILICHO = {
     });
   }
 
-  /* ---------- Reels ---------- */
+  /* ---------- Reels (listed in index.html; the player is an enhancement, links still work without it) ---------- */
   var reelRow = document.getElementById('reel-row');
   var reelModal = document.getElementById('reel-modal');
   if (reelRow) {
-    var reels = (C.reels || []).filter(function (r) { return r && (r.mp4 || r.youtube || r.link); });
-    var TYPE = { review: 'Customer review', product: 'Product video' };
-    var esc = function (t) { return String(t || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    var typeOf = function (r) { return r.type === 'product' ? 'product' : 'review'; };
-    var posterOf = function (r) { return r.poster || (r.youtube ? 'https://i.ytimg.com/vi/' + encodeURIComponent(r.youtube) + '/hqdefault.jpg' : ''); };
-    if (reels.length) {
-      var shareCard = reelRow.querySelector('.reel-share');
-      var shareHtml = shareCard ? shareCard.parentNode.outerHTML : '';
-      var html = '';
-      reels.forEach(function (r, i) {
-        var t = typeOf(r), pst = posterOf(r);
-        var media = pst ? '<img src="' + esc(pst) + '" alt="" loading="lazy" decoding="async">'
-          : (r.mp4 ? '<video src="' + esc(r.mp4) + '#t=0.1" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>' : '');
-        var inner = '<span class="reel-media">' + media + '</span><span class="reel-tag">' + TYPE[t] + '</span>' +
-          '<span class="reel-play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>' +
-          '<span class="reel-cap"><b>' + esc(r.title) + '</b>' + (r.name ? '<span>' + esc(r.name) + '</span>' : '') + '</span>';
-        var aria = 'Play ' + TYPE[t] + ': ' + esc(r.title) + (r.name ? ', ' + esc(r.name) : '');
-        // Instagram / TikTok / Facebook reels are real links; our own videos open in the player
-        html += '<li class="reel-item" data-type="' + t + '">' + ((!r.mp4 && !r.youtube)
-          ? '<a class="reel" href="' + esc(r.link) + '" target="_blank" rel="noopener" aria-label="' + aria + '">' + inner + '</a>'
-          : '<button class="reel" type="button" data-reel="' + i + '" aria-label="' + aria + '">' + inner + '</button>') + '</li>';
-      });
-      reelRow.innerHTML = html + shareHtml;
-    }
     $$('[data-share-reel]', reelRow).forEach(function (a) { setWa(a, MSG.share); });
-
     $$('.reel-filters input').forEach(function (r) {
       r.addEventListener('change', function () {
-        // fallback for browsers without :has()
-        $$('.reel-item', reelRow).forEach(function (it) {
+        $$('.reel-item', reelRow).forEach(function (it) {   // fallback for browsers without :has()
           var ty = it.getAttribute('data-type');
           it.style.display = (r.value === 'all' || ty === 'all' || ty === r.value) ? '' : 'none';
         });
@@ -251,55 +216,49 @@ var TILICHO = {
       });
     });
 
-    if (reelModal && reels.length) {
+    var esc = function (t) { return String(t || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var tagOf = function (el) { var t = el.querySelector('.reel-tag'); return t ? t.textContent : 'Video'; };
+    if (reelModal && reelModal.showModal) {
       var stage = reelModal.querySelector('.reel-stage');
       var cap = reelModal.querySelector('.reel-modal-cap');
-      var cur = -1;
-      var visibleIdx = function () {
-        return $$('[data-reel]', reelRow).filter(function (b) { return b.offsetParent !== null; }).map(function (b) { return +b.getAttribute('data-reel'); });
-      };
-      var closeReel = function () {
+      var cur = null;
+      var visible = function () { return $$('[data-reel]', reelRow).filter(function (a) { return a.offsetParent !== null; }); };
+      var closeReel = function () { stage.innerHTML = ''; if (reelModal.open) reelModal.close(); document.body.style.overflow = ''; };
+      var showReel = function (a) {
+        cur = a;
         stage.innerHTML = '';
-        if (reelModal.open && reelModal.close) reelModal.close(); else reelModal.removeAttribute('open');
-        document.body.style.overflow = '';
-      };
-      var showReel = function (i) {
-        var r = reels[i]; if (!r || (!r.mp4 && !r.youtube)) return;
-        cur = i;
-        stage.innerHTML = '';
-        if (r.mp4) {
-          var v = document.createElement('video');
-          v.src = r.mp4; v.controls = true; v.playsInline = true; v.autoplay = true;
-          if (r.poster) v.poster = r.poster;
-          v.setAttribute('aria-label', TYPE[typeOf(r)] + ': ' + (r.title || ''));
-          stage.appendChild(v);
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-        } else {
+        var title = a.getAttribute('data-title') || '', name = a.getAttribute('data-name') || '';
+        var yt = a.getAttribute('data-youtube');
+        if (yt) {
           var f = document.createElement('iframe');
-          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(r.youtube) + '?autoplay=1&playsinline=1&rel=0';
-          f.title = TYPE[typeOf(r)] + ': ' + (r.title || 'Tilicho video');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?autoplay=1&playsinline=1&rel=0';
+          f.title = tagOf(a) + ': ' + title;
           f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
           stage.appendChild(f);
+        } else {
+          var v = document.createElement('video');
+          v.src = a.getAttribute('href'); v.controls = true; v.playsInline = true; v.autoplay = true;
+          var pst = a.getAttribute('data-poster'); if (pst) v.poster = pst;
+          v.setAttribute('aria-label', tagOf(a) + ': ' + title);
+          stage.appendChild(v);
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
         }
-        cap.innerHTML = '<span class="reel-tag">' + TYPE[typeOf(r)] + '</span><b>' + esc(r.title) + '</b>' + (r.name ? '<span>' + esc(r.name) + '</span>' : '');
-        var vis = visibleIdx(), k = vis.indexOf(i);
+        cap.innerHTML = '<span class="reel-tag">' + esc(tagOf(a)) + '</span><b>' + esc(title) + '</b>' + (name ? '<span>' + esc(name) + '</span>' : '');
+        var vis = visible(), k = vis.indexOf(a);
         reelModal.querySelector('[data-reel-step="-1"]').hidden = k <= 0;
         reelModal.querySelector('[data-reel-step="1"]').hidden = k < 0 || k >= vis.length - 1;
-        if (!reelModal.open) {
-          if (reelModal.showModal) reelModal.showModal(); else reelModal.setAttribute('open', '');
-          document.body.style.overflow = 'hidden';
-        }
+        if (!reelModal.open) { reelModal.showModal(); document.body.style.overflow = 'hidden'; }
       };
-      var stepReel = function (d) { var vis = visibleIdx(), k = vis.indexOf(cur) + d; if (k >= 0 && k < vis.length) showReel(vis[k]); };
-      reelRow.addEventListener('click', function (e) { var b = e.target.closest('[data-reel]'); if (b) showReel(+b.getAttribute('data-reel')); });
+      var stepReel = function (d) { var vis = visible(), k = vis.indexOf(cur) + d; if (k >= 0 && k < vis.length) showReel(vis[k]); };
+      reelRow.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-reel]');
+        if (a) { e.preventDefault(); showReel(a); }
+      });
       reelModal.querySelector('[data-reel-close]').addEventListener('click', closeReel);
       $$('[data-reel-step]', reelModal).forEach(function (b) { b.addEventListener('click', function () { stepReel(+b.getAttribute('data-reel-step')); }); });
       reelModal.addEventListener('close', function () { stage.innerHTML = ''; document.body.style.overflow = ''; });
       reelModal.addEventListener('click', function (e) { if (e.target === reelModal || e.target.classList.contains('reel-modal-inner')) closeReel(); });
-      reelModal.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') stepReel(1);
-        if (e.key === 'ArrowLeft') stepReel(-1);
-      });
+      reelModal.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') stepReel(1); if (e.key === 'ArrowLeft') stepReel(-1); });
       var sx = 0, sy = 0;
       reelModal.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
       reelModal.addEventListener('touchend', function (e) {
@@ -308,6 +267,56 @@ var TILICHO = {
         else if (dy > 100 && Math.abs(dy) > Math.abs(dx)) closeReel();
       }, { passive: true });
     }
+  }
+
+  /* ---------- 3D box preview: side buttons work with CSS; this adds drag-to-turn ---------- */
+  var view3d = document.querySelector('.view3d');
+  if (view3d) {
+    var box = view3d.querySelector('.box3d');
+    var stage3d = view3d.querySelector('[data-box3d]');
+    var PRESET = { front: [-6, -18], right: [-8, -72], back: [-6, -198], left: [-8, 68], top: [-62, -24] };
+    var rx = -12, ry = -28;
+    var syncView = function () {
+      var r = view3d.querySelector('input[name="box3d"]:checked');
+      view3d.setAttribute('data-view', r ? r.value : 'custom');   // fallback for browsers without :has()
+    };
+    syncView();
+    $$('input[name="box3d"]', view3d).forEach(function (r) {
+      r.addEventListener('change', function () {
+        view3d.classList.remove('is-manual'); box.style.transform = '';
+        if (PRESET[r.value]) { rx = PRESET[r.value][0]; ry = PRESET[r.value][1]; }
+        syncView();
+      });
+    });
+    var currentAngles = function () {
+      var r = view3d.querySelector('input[name="box3d"]:checked');
+      if (r && r.value !== 'spin' && PRESET[r.value]) return PRESET[r.value].slice();
+      if (view3d.classList.contains('is-manual')) return [rx, ry];
+      var t = getComputedStyle(box).transform;   // spinning: read the current angle
+      if (!t || t === 'none' || !window.DOMMatrix) return [-12, ry];
+      var m = new DOMMatrix(t);
+      return [-12, Math.atan2(-m.m13, m.m11) * 180 / Math.PI];
+    };
+    var dragging = false, px = 0, py = 0, moved = false;
+    stage3d.addEventListener('pointerdown', function (e) {
+      var a = currentAngles(); rx = a[0]; ry = a[1];
+      dragging = true; moved = false; px = e.clientX; py = e.clientY;
+      view3d.classList.add('is-manual', 'is-dragging');
+      box.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      $$('input[name="box3d"]', view3d).forEach(function (r) { r.checked = false; });
+      syncView();
+      if (stage3d.setPointerCapture) stage3d.setPointerCapture(e.pointerId);
+    });
+    stage3d.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      ry += dx * 0.6; rx = Math.max(-70, Math.min(25, rx - dy * 0.4));
+      box.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    });
+    var endDrag = function () { dragging = false; view3d.classList.remove('is-dragging'); };
+    stage3d.addEventListener('pointerup', endDrag);
+    stage3d.addEventListener('pointercancel', endDrag);
   }
 
   /* ---------- Forms → WhatsApp / email ---------- */

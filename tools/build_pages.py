@@ -66,7 +66,7 @@ def page(slug, title, desc, body, noindex=False):
 </html>
 '''
 
-CONTACT = '<p>Questions? Contact us on WhatsApp at <a data-link="whatsapp" href="index.html#contact"><span data-fill="phoneDisplay">+977 98XXXXXXXX</span></a> or email <a data-link="email" href="mailto:info@tilichocare.com" data-fill="email">info@tilichocare.com</a>.</p>'
+CONTACT = '<p>Questions? Contact us on WhatsApp at <a data-link="whatsapp" href="index.html#contact"><span data-fill="phoneDisplay">+977 9763615816</span></a> or email <a data-link="email" href="mailto:tilichocare@gmail.com" data-fill="email">tilichocare@gmail.com</a>.</p>'
 
 PAGES = {
 'privacy': ('Privacy Policy', 'How Tilicho Cleaning collects, uses and protects your personal information.', f'''

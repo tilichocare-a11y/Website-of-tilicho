@@ -557,6 +557,51 @@ button.reel:hover .reel-play { transform: scale(1.08); background: rgba(255, 255
 .reel-prev { left: 12px; } .reel-next { right: 12px; }
 .reel-modal :focus-visible { outline-color: #fff; }
 
+/* ---------- 3D box preview ---------- */
+.card-3d { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 36px; margin: -2px 0 10px; padding: 4px 12px 4px 8px; border-radius: 999px; background: var(--blue-50); color: var(--blue); font-size: .82rem; font-weight: 700; text-decoration: none; transition: background-color .25s; }
+.card-3d:hover { background: var(--blue-100); }
+.card-3d .ico { width: 18px; height: 18px; }
+.view3d { display: grid; gap: 24px; align-items: center; margin-top: 40px; padding: 24px 18px 28px; border-radius: var(--r-xl); background: linear-gradient(155deg, #f3f8fe 0%, #e2edfa 100%); scroll-margin-top: calc(var(--header-h) + 12px); }
+@media (min-width: 900px) { .view3d { grid-template-columns: 1.05fr .95fr; gap: 48px; padding: 48px 56px; margin-top: 56px; } }
+.view3d-stage { --bh: clamp(250px, 68vw, 380px); --bw: calc(var(--bh) * .5263); --bd: calc(var(--bh) * .3571);
+  position: relative; display: grid; place-items: center; height: calc(var(--bh) * 1.38); perspective: 1600px; perspective-origin: 50% 35%;
+  cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.view3d.is-dragging .view3d-stage { cursor: grabbing; }
+.box3d { position: relative; width: var(--bw); height: var(--bh); transform-style: preserve-3d; transform: rotateX(-12deg) rotateY(-28deg); transition: transform .9s var(--ease); will-change: transform; }
+.face { position: absolute; left: 50%; top: 50%; display: block; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; }
+.f-front, .f-back { width: var(--bw); height: var(--bh); margin: calc(var(--bh) / -2) 0 0 calc(var(--bw) / -2); }
+.f-left, .f-right { width: var(--bd); height: var(--bh); margin: calc(var(--bh) / -2) 0 0 calc(var(--bd) / -2); }
+.f-top, .f-bottom { width: var(--bw); height: var(--bd); margin: calc(var(--bd) / -2) 0 0 calc(var(--bw) / -2); }
+.f-front { transform: translateZ(calc(var(--bd) / 2)); }
+.f-back { transform: rotateY(180deg) translateZ(calc(var(--bd) / 2)); }
+.f-right { transform: rotateY(90deg) translateZ(calc(var(--bw) / 2)); filter: brightness(.86); }
+.f-left { transform: rotateY(-90deg) translateZ(calc(var(--bw) / 2)); filter: brightness(.86); }
+.f-top { transform: rotateX(90deg) translateZ(calc(var(--bh) / 2)); filter: brightness(1.06); }
+.f-bottom { transform: rotateX(-90deg) translateZ(calc(var(--bh) / 2)); background: #0b3f99; }
+.box3d-floor { position: absolute; left: 50%; bottom: 6%; width: calc(var(--bw) * 1.9); height: 26px; margin-left: calc(var(--bw) * -.95); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 29, 77, .28), transparent); pointer-events: none; }
+.view3d-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--muted); font-size: .78rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.view3d-hint .ico { width: 16px; height: 16px; color: var(--blue); }
+.view3d-copy h3 { font-size: clamp(1.4rem, 3.4vw, 1.9rem); margin-bottom: 8px; }
+.view3d-copy > p:not(.eyebrow) { color: var(--muted); }
+.view3d-views { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.view3d-views label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: .9rem; cursor: pointer; transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease); }
+.view3d-views label:hover { border-color: var(--blue-300); }
+.view3d-views input:checked + label { background: var(--blue); border-color: var(--blue); color: #fff; }
+.view3d-views input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+.view3d .ticks { margin-bottom: 22px; }
+.view3d .ticks li { display: flex; gap: 10px; align-items: center; font-weight: 600; margin-bottom: 6px; }
+.view3d .ticks .ico { color: var(--blue); }
+@media (max-width: 599px) { .view3d .btn { width: 100%; } .view3d-views label { padding: 0 13px; font-size: .86rem; } }
+:is(.view3d[data-view="spin"], .view3d:has(#b3-spin:checked)) .box3d { animation: spin3d 18s linear infinite; }
+:is(.view3d[data-view="front"], .view3d:has(#b3-front:checked)) .box3d { transform: rotateX(-6deg) rotateY(-18deg); }
+:is(.view3d[data-view="right"], .view3d:has(#b3-right:checked)) .box3d { transform: rotateX(-8deg) rotateY(-72deg); }
+:is(.view3d[data-view="back"], .view3d:has(#b3-back:checked)) .box3d { transform: rotateX(-6deg) rotateY(-198deg); }
+:is(.view3d[data-view="left"], .view3d:has(#b3-left:checked)) .box3d { transform: rotateX(-8deg) rotateY(68deg); }
+:is(.view3d[data-view="top"], .view3d:has(#b3-top:checked)) .box3d { transform: rotateX(-62deg) rotateY(-24deg); }
+.view3d.is-manual .box3d { animation: none !important; }
+.view3d.is-dragging .box3d { transition: none; }
+@keyframes spin3d { from { transform: rotateX(-12deg) rotateY(0deg); } to { transform: rotateX(-12deg) rotateY(-360deg); } }
+
 /* ---------- When scripts are off (some in-app viewers) ---------- */
 .nojs-only { display: none !important; }
 html:not(.js) .nojs-only { display: inline-flex !important; }
