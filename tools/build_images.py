@@ -74,7 +74,7 @@ wand = crop_alpha(Image.open(os.path.join(SRC, 'wand-product-v2.webp')), pad=16)
 save(wand, 'wand-v2', [240, 400], q=85)
 
 # Box: 3D render (hero, shop card) and flat front (toilet wand section). White backgrounds blend via CSS multiply.
-save(crop_white(Image.open(os.path.join(SRC, 'box-3d-v2.jpg'))), 'box-3d-v2', [360, 560], q=82)
+# (box-3d-v2.jpg render no longer used on the site; hero and shop card use hero-box-v3)
 # Hero banner box (transparent PNG)
 save(crop_alpha(Image.open(os.path.join(SRC, 'hero-box-v3.png'))), 'hero-box-v3', [360], q=85)
 save(crop_white(Image.open(os.path.join(SRC, 'box-front-v2.jpg'))), 'box-front-v2', [360, 560], q=82)

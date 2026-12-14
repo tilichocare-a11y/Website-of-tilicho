@@ -89,10 +89,11 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
   plays the file; with JS it opens the full-screen `<dialog>` player. Current reels: `tilicho-wand-demo.mp4` (product
   video: unboxing & how it works, 0:36, re-encoded from `images/src/reel-wand-demo-original.mp4`). The two customer slots
   are "coming soon" placeholders + a "send us your video" card. Never add fake or unpermitted customer videos.
-- **Product images:** `box-3d-v2-*` = 3D box render (`images/src/box-3d-v2.jpg`), `box-front-*` = flat box front
+- **Product images:** `box-front-*` = flat box front
   (`box-front-v2.jpg`), `wand-v2-*` = wand in caddy (`wand-product-v2.webp`, transparent). `pouch-pine-v2-*` = FRONT
   side of the new Pine pouch, cut from `images/src/pouch-pine-new.pdf`.
-- **Hero image:** `hero-box-v3-360.webp` (box only, from `images/src/hero-box-v3.png`) next to the wand photo.
+- **Box photo (hero + toilet wand shop card + JSON-LD):** `hero-box-v3-360.webp` (from `images/src/hero-box-v3.png`).
+  The older `box-3d-v2` render is no longer published.
 - **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
   `tools/build_single.py` (currently `v=7`). Bump N in all three whenever styles.css or main.js change, otherwise
   returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
