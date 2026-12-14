@@ -62,13 +62,14 @@ Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover
 - "Pre-loaded with cleaner" for wand heads: **NOT confirmed**. The benefit is commented out in `index.html`; enable only when confirmed.
 - **WhatsApp / phone / Viber:** +977 9763615816 (`phoneIntl: '9779763615816'`). Also written into static links in the HTML.
 - **Email:** tilichocare@gmail.com
+- **Instagram:** @tilicho_care (https://www.instagram.com/tilicho_care/): footer icon, contact card, footer link, JSON-LD `sameAs`.
 - ⚠ Open questions from the box artwork / video (not yet resolved with the owner):
   the demo video says "Sale upto 20% off" (site shows no discount); the new Pine pouch back says MRP NPR 370 and
   "replace every 3 days" (site: NPR 350, every 20 days); box mentions a **Refill pack (8 scrub heads)** that is not sold on the site; box says "Marketed by **Tilicho Care Pvt. Ltd.**"
   while the site footer says Tilicho Cleaning Pvt. Ltd.; box bottom panel still has draft text (material, country of origin).
 
 ### Still placeholders (fill in `main.js` → `TILICHO` config at the top)
-`address`, `facebook`, `instagram`, `tiktok`. Social icons and the address lines stay hidden until these are set
+`address`, `facebook`, `tiktok`. Social icons and the address lines stay hidden until these are set
 (address: also replace the hidden fallback text `[Your address], Nepal` in index.html). If the phone number changes, update `main.js` AND the
 static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `tools/build_pages.py`.
 
@@ -91,6 +92,10 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Product images:** `box-3d-v2-*` = 3D box render (`images/src/box-3d-v2.jpg`), `box-front-*` = flat box front
   (`box-front-v2.jpg`), `wand-v2-*` = wand in caddy (`wand-product-v2.webp`, transparent). `pouch-pine-v2-*` = FRONT
   side of the new Pine pouch, cut from `images/src/pouch-pine-new.pdf`.
+- **Hero image:** `hero-box-v3-360.webp` (box only, from `images/src/hero-box-v3.png`) next to the wand photo.
+- **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
+  `tools/build_single.py` (currently `v=7`). Bump N in all three whenever styles.css or main.js change, otherwise
+  returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
 - **Image file names are versioned** (`box-3d-v2-*`, `box-front-v2-*`, `wand-v2-*`, `pouch-pine-v2-*`) because `_headers`
   tells browsers/Cloudflare to cache images for 30 days. When an image changes, give it a NEW name (e.g. `-v3`) in
   `tools/build_images.py`, `index.html` and `tools/build_single.py`, otherwise visitors keep seeing the old one.

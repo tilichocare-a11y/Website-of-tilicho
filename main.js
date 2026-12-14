@@ -13,7 +13,7 @@ var TILICHO = {
   address: '',   // e.g. 'Baneshwor, Kathmandu, Nepal' (address lines stay hidden while empty)
   // Full profile links, e.g. 'https://www.facebook.com/tilichocare'
   facebook: '',
-  instagram: '',
+  instagram: 'https://www.instagram.com/tilicho_care/',
   tiktok: '',
 
   // PRODUCT VIDEOS ("Watch it work" section).
@@ -87,7 +87,7 @@ var TILICHO = {
   // Social icons: link them when a profile URL is set, hide them otherwise (no dead buttons)
   $$('[data-social]').forEach(function (a) {
     var url = C[a.getAttribute('data-social')];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else { a.hidden = true; }
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; } else { a.hidden = true; }
   });
   $$('.social-row').forEach(function (row) {
     if (!row.querySelector('.social:not([hidden])')) row.hidden = true;

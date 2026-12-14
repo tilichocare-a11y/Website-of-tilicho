@@ -32,7 +32,7 @@ def page(slug, title, desc, body, noindex=False):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=7">
 
 {analytics}
 
@@ -61,7 +61,7 @@ def page(slug, title, desc, body, noindex=False):
   <a class="wa-float" data-link="whatsapp" href="index.html#contact" aria-label="Chat with Tilicho on WhatsApp">
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
-  <script src="main.js" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>
 '''

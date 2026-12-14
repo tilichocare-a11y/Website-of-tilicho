@@ -148,6 +148,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-mountains { height: 80px; }
 }
 
+.hero-box-v3 { mix-blend-mode: normal; filter: drop-shadow(0 16px 18px rgba(13, 27, 62, .18)); }
+
 /* ---------- Perks strip ---------- */
 .perks { padding: 28px 0 8px; }
 .perks-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; }
