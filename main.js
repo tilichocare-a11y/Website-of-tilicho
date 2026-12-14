@@ -185,16 +185,6 @@ var TILICHO = {
     player.querySelector('[data-action="restart"]').addEventListener('click', restart);
   }
 
-  /* ---------- Drain stick fragrance (CSS does the switching; this is a fallback for older browsers) ---------- */
-  var drainCard = document.querySelector('.prod-drain');
-  if (drainCard) {
-    var checkedF = drainCard.querySelector('input[name="fragrance"]:checked');
-    if (checkedF) drainCard.setAttribute('data-fragrance', checkedF.value);
-    drainCard.addEventListener('change', function (e) {
-      if (e.target.name === 'fragrance') drainCard.setAttribute('data-fragrance', e.target.value);
-    });
-  }
-
   /* ---------- Reels (listed in index.html; the player is an enhancement, links still work without it) ---------- */
   var reelRow = document.getElementById('reel-row');
   var reelModal = document.getElementById('reel-modal');

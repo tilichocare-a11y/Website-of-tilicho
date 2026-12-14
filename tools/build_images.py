@@ -71,11 +71,11 @@ def crop_white(im, pad=24):
 
 # Wand in its caddy (transparent background)
 wand = crop_alpha(Image.open(os.path.join(SRC, 'wand-product-v2.webp')), pad=16)
-save(wand, 'wand', [240, 400], q=85)
+save(wand, 'wand-v2', [240, 400], q=85)
 
 # Box: 3D render (hero, shop card) and flat front (toilet wand section). White backgrounds blend via CSS multiply.
-save(crop_white(Image.open(os.path.join(SRC, 'box-3d-v2.jpg'))), 'wand-box', [360, 560], q=82)
-save(crop_white(Image.open(os.path.join(SRC, 'box-front-v2.jpg'))), 'box-front', [360, 560], q=82)
+save(crop_white(Image.open(os.path.join(SRC, 'box-3d-v2.jpg'))), 'box-3d-v2', [360, 560], q=82)
+save(crop_white(Image.open(os.path.join(SRC, 'box-front-v2.jpg'))), 'box-front-v2', [360, 560], q=82)
 
 # New Pine pouch: front side only, cut from the print PDF (panel edges found at 200 dpi)
 import subprocess, tempfile
@@ -86,11 +86,9 @@ if os.path.exists(PINE):
         sheet = Image.open(os.path.join(tmp, 'pine.png')).convert('RGB')
     front = sheet.crop((94, 189, 1418, 1740))          # front side, 16.8 x 19.7 cm
     front = front.resize((360 * 2, round(front.height * 720 / front.width)), Image.LANCZOS)
-    save(front, 'pouch-pine', [360, 600], q=82)
+    save(front, 'pouch-pine-v2', [360, 600], q=82)
 
 if PDF:
-    for n, name in [(1, 'lemon'), (3, 'lavender'), (7, 'ocean')]:   # Pine now comes from pouch-pine-new.pdf
-        save(Image.open(os.path.join(PDF, f'hi-{n}.png')).convert('RGB'), f'pouch-{name}', [360, 600])
     sink = Image.open(os.path.join(PDF, 'hi-2.png')).convert('RGB').crop((60, 165, 510, 650))
     save(sink, 'drain-sink', [400])
 

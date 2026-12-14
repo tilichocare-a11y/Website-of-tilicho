@@ -17,8 +17,8 @@ def uri(path):
 
 
 # One good size per responsive image (srcset removed below)
-pick = {'logo': 'images/logo-320.webp', 'wand-box': 'images/wand-box-560.webp', 'wand': 'images/wand-400.webp',
-        'logo-tagline': 'images/logo-tagline-480.webp', 'box-front': 'images/box-front-560.webp',
+pick = {'logo': 'images/logo-320.webp', 'box-3d-v2': 'images/box-3d-v2-560.webp', 'wand-v2': 'images/wand-v2-400.webp',
+        'logo-tagline': 'images/logo-tagline-480.webp', 'box-front-v2': 'images/box-front-v2-560.webp',
         'drain-sink': 'images/drain-sink-400.webp'}
 html = re.sub(r'\s(srcset|sizes)="[^"]*"', '', html)
 html = re.sub(r'\s*<link rel="preload" as="image"[^>]*>', '', html)
