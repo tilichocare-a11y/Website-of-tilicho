@@ -1,0 +1,19 @@
+#!/bin/sh
+# Copies ONLY the public website files into dist/ (what Cloudflare publishes).
+# Run automatically by `npx wrangler deploy` (see wrangler.jsonc). Safe to run by hand: sh tools/build_dist.sh
+set -e
+cd "$(dirname "$0")/.."
+rm -rf dist
+mkdir -p dist/images
+cp index.html 404.html privacy.html terms.html returns.html shipping.html styles.css main.js \
+   favicon.ico favicon-*.png apple-touch-icon.png og-image.jpg \
+   robots.txt sitemap.xml site.webmanifest _headers dist/
+cp images/*.webp dist/images/
+# product videos and reels (if any were added), without the README notes
+if [ -d videos ]; then
+  find videos -type f ! -name 'README.txt' | while read -r f; do
+    mkdir -p "dist/$(dirname "$f")"
+    cp "$f" "dist/$f"
+  done
+fi
+echo "dist/ ready: $(find dist -type f | wc -l) files"

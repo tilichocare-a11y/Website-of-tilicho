@@ -2,3 +2,6 @@
 tilicho-website.html
 *.zip
 .DS_Store
+dist/
+.wrangler/
+node_modules/
