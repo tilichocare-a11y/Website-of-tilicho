@@ -19,7 +19,7 @@ def uri(path):
 # One good size per responsive image (srcset removed below)
 pick = {'logo': 'images/logo-320.webp', 'wand-v2': 'images/wand-v2-400.webp',
         'logo-tagline': 'images/logo-tagline-480.webp', 'box-front-v2': 'images/box-front-v2-560.webp',
-        'drain-sink': 'images/drain-sink-400.webp'}
+        'refill-pack-v1': 'images/refill-pack-v1-640.webp'}
 html = re.sub(r'\s(srcset|sizes)="[^"]*"', '', html)
 html = re.sub(r'\s*<link rel="preload" as="image"[^>]*>', '', html)
 html = re.sub(r'\s*<link rel="(icon|apple-touch-icon|manifest)"[^>]*>', '', html)
@@ -36,11 +36,11 @@ def img(m):
 # images (src) and reel video files / posters (href, data-poster)
 html = re.sub(r'(src|data-poster)="((?:images|videos)/[^"]+\.(?:webp|png|jpg))"', img, html)
 html = re.sub(r'(href)="(videos/[^"]+\.mp4)"', lambda m: m.group(1) + '="' + uri(m.group(2)) + '"', html)
-html = html.replace('<link rel="stylesheet" href="styles.css?v=7">',
+html = html.replace('<link rel="stylesheet" href="styles.css?v=8">',
                     f'<link rel="icon" type="image/png" href="{uri("favicon-32.png")}">\n  <style>\n{css}\n  </style>')
 left = re.findall(r'["\' ](?:images|videos)/[\w./-]+\.(?:webp|png|jpg|mp4)', html)   # page only (main.js has example paths in comments)
 assert not left, left
-html = html.replace('<script src="main.js?v=7" defer></script>', f'<script>\n{js}\n</script>')
+html = html.replace('<script src="main.js?v=8" defer></script>', f'<script>\n{js}\n</script>')
 for p in ('privacy', 'terms', 'returns', 'shipping'):
     html = html.replace(f'href="{p}.html"', f'href="https://tilichocare.com/{p}.html"')
 open('tilicho-website.html', 'w', encoding='utf-8').write(html)

@@ -22,8 +22,7 @@ var TILICHO = {
   //   poster:  (optional) a still image shown before the video plays, e.g. 'videos/toilet-wand.jpg'
   //   youtube: just the video ID from the YouTube link, e.g. for https://youtu.be/AbC123xyz use 'AbC123xyz'
   videos: {
-    wand:  { mp4: '', poster: '', youtube: '' },
-    drain: { mp4: '', poster: '', youtube: '' }
+    wand:  { mp4: '', poster: '', youtube: '' }
   }
 
   // REELS ("Tilicho in real homes" section) are listed directly in index.html (section id="reels"),
@@ -46,10 +45,10 @@ var TILICHO = {
   /* ---------- WhatsApp messages ---------- */
   var MSG = {
     hello: 'Hello Tilicho! ',
-    wand: 'Hello Tilicho! I would like to order the Disposable Toilet Wand (box of 16 heads), NPR 1,800.\n' +
-      'Please include the free drain stick launch offer if still available.\nQuantity: 1\nName:\nDelivery address:',
-    drain: function (f) {
-      return 'Hello Tilicho! I would like to order Drain Cleaning Sticks, ' + f + ' fragrance (pack of 12 sticks), NPR 350.\n' +
+    wand: 'Hello Tilicho! I would like to order the Tilicho Toilet Wand starter kit (handle, caddy and 16 scrub heads), ' +
+      'launch offer NPR 1,440 (20% off NPR 1,800).\nQuantity: 1\nName:\nDelivery address:',
+    refill: function (f) {
+      return 'Hello Tilicho! I would like to order the Scrub Heads Refill (pack of 8), ' + f + ' fragrance, NPR 400.\n' +
         'Quantity: 1\nName:\nDelivery address:';
     },
     notify: function (x) { return 'Hello Tilicho! Please let me know when ' + x + ' is available.'; },
@@ -81,7 +80,13 @@ var TILICHO = {
     else if (type === 'email') a.href = 'mailto:' + C.email;
   });
   $$('[data-order="wand"]').forEach(function (a) { setWa(a, MSG.wand); });
-  $$('[data-order="drain"]').forEach(function (a) { setWa(a, MSG.drain(a.getAttribute('data-fragrance') || 'Pine')); });
+  $$('[data-order="refill"]').forEach(function (a) { setWa(a, MSG.refill(a.getAttribute('data-fragrance') || 'Blue Ocean')); });
+
+  /* Refill fragrance (CSS does the switching; this keeps older browsers without :has() in step) */
+  var refillBox = document.querySelector('.prod-refill');
+  if (refillBox) refillBox.addEventListener('change', function (e) {
+    if (e.target.name === 'refill-fragrance') refillBox.setAttribute('data-fragrance', e.target.value);
+  });
   $$('[data-notify]').forEach(function (a) { setWa(a, MSG.notify(a.getAttribute('data-notify'))); });
   $$('.dist .nojs-only').forEach(function (a) { setWa(a, MSG.dist); });
   // Social icons: link them when a profile URL is set, hide them otherwise (no dead buttons)
@@ -128,7 +133,7 @@ var TILICHO = {
       var key = pane.getAttribute('data-pane');
       var v = (C.videos && C.videos[key]) || {};
       var screen = pane.querySelector('.screen');
-      var label = key === 'wand' ? 'Tilicho disposable toilet wand' : 'Tilicho drain cleaning sticks';
+      var label = 'Tilicho toilet wand';
       if (v.mp4) {
         screen.innerHTML = '';
         var vid = document.createElement('video');

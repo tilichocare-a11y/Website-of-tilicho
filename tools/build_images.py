@@ -79,20 +79,17 @@ save(wand, 'wand-v2', [240, 400], q=85)
 save(crop_alpha(Image.open(os.path.join(SRC, 'hero-box-v3.png'))), 'hero-box-v3', [360], q=85)
 save(crop_white(Image.open(os.path.join(SRC, 'box-front-v2.jpg'))), 'box-front-v2', [360, 560], q=82)
 
-# New Pine pouch: front side only, cut from the print PDF (panel edges found at 200 dpi)
+# Scrub Heads Refill: the "REFILL PACK" panel from the box dieline's side (right) panel, rendered at 300 dpi.
+# Right panel starts at x=797pt, main band at y=382pt; the refill box sits at 20..1300 x 2610..3170 px inside it.
 import subprocess, tempfile
-PINE = os.path.join(SRC, 'pouch-pine-new.pdf')
-if os.path.exists(PINE):
+DIE = os.path.join(SRC, 'box-dieline.pdf')
+if os.path.exists(DIE):
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(['pdftoppm', '-r', '200', '-png', '-singlefile', PINE, os.path.join(tmp, 'pine')], check=True)
-        sheet = Image.open(os.path.join(tmp, 'pine.png')).convert('RGB')
-    front = sheet.crop((94, 189, 1418, 1740))          # front side, 16.8 x 19.7 cm
-    front = front.resize((360 * 2, round(front.height * 720 / front.width)), Image.LANCZOS)
-    save(front, 'pouch-pine-v2', [360, 600], q=82)
-
-if PDF:
-    sink = Image.open(os.path.join(PDF, 'hi-2.png')).convert('RGB').crop((60, 165, 510, 650))
-    save(sink, 'drain-sink', [400])
+        subprocess.run(['pdftoppm', '-r', '300', '-png', '-singlefile', '-x', str(797 * 300 // 72), '-y', str(382 * 300 // 72),
+                        '-W', str(316 * 300 // 72), '-H', str(896 * 300 // 72), DIE, os.path.join(tmp, 'right')], check=True)
+        right = Image.open(os.path.join(tmp, 'right.png')).convert('RGB')
+    refill = right.crop((20, 2610, 1300, 3170))
+    save(refill, 'refill-pack-v1', [640, 960], q=84)
 
 # Open Graph share image 1200x630
 og = Image.new('RGB', (1200, 630), (0, 56, 136))

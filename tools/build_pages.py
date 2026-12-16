@@ -32,7 +32,7 @@ def page(slug, title, desc, body, noindex=False):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 
 {analytics}
 
@@ -61,7 +61,7 @@ def page(slug, title, desc, body, noindex=False):
   <a class="wa-float" data-link="whatsapp" href="index.html#contact" aria-label="Chat with Tilicho on WhatsApp">
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
-  <script src="main.js?v=7" defer></script>
+  <script src="main.js?v=8" defer></script>
 </body>
 </html>
 '''
@@ -110,12 +110,11 @@ PAGES = {
       <h2>Orders</h2>
       <p>Orders are placed by contacting us on WhatsApp or our other channels. An order is accepted once we confirm it with you. We may decline or cancel an order, for example if a product is out of stock or the delivery details cannot be confirmed.</p>
       <h2>Launch offer</h2>
-      <p>A free drain stick is given with each Disposable Toilet Wand ordered by our first 500 customers. The offer ends once 500 customers have ordered, and it cannot be exchanged for cash.</p>
+      <p>Our first 500 customers get 20% off the Tilicho Toilet Wand starter kit (NPR 1,440 instead of NPR 1,800). The offer ends once 500 customers have ordered. It does not apply to Scrub Heads Refills and cannot be exchanged for cash.</p>
       <h2>Using our products safely</h2>
       <ul>
         <li>Always follow the instructions on the pack.</li>
         <li>Do not flush toilet wand heads. Throw used heads in the bin.</li>
-        <li>Keep drain sticks away from children, avoid contact with eyes, and do not mix them with other cleaners.</li>
       </ul>
       <h2>Returns</h2>
       <p>Please see our <a href="returns.html">Return &amp; Refund Policy</a>.</p>

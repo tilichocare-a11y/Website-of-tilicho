@@ -18,42 +18,40 @@ Orders happen on WhatsApp (pre-filled messages), so there is no cart or checkout
 | `--blue-700` | `#002a6a` | Hover/pressed blue |
 | `--blue-50` | `#eef4fc` | Pale tint for alternating section backgrounds |
 | `--blue-100` | `#dce8f8` | Light tint (illustrations, soft chips) |
-| `--red` | `#e8050f` | ONLY offers, prices, badges, Buy/Order buttons |
+| `--red` | `#e8050f` | ONLY offers, prices, badges ("20% off") |
+| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026). Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
 | `--red-700` | `#c0040c` | Hover for red buttons |
 | `--ink` | `#0d1b3e` | Body text (dark navy). Never red paragraphs |
 | `--ink-soft` | `#44506a` | Secondary text |
 
-Pine green `#1d7a4b` (`--pine`) is used only on the drain-stick section (the Pine fragrance dot and the soft circle behind the pouch).
+Refill fragrance colours (refill section and shop card dots only): Blue Ocean `#0779ad`, Scentless `#e7ecf2`, Forest `#1d7a4b`.
 
 Font: **Plus Jakarta Sans** 400–800 (one family for headings and body), via Google Fonts.
 
-### Design direction (v3, current): clean, premium storefront
-The owner rejected v1 (generic) and v2 (too busy/editorial). v3 takes cues from big cleaning brands' sites
-(Clorox, Scotch-Brite, Suvaam): lots of white, soft pale-blue panels, rounded product tiles, calm motion.
-Keep it calm: no marquees, contour lines, rotating stamps, giant watermark text or extra sections.
-Page order: announcement bar (offer) → sticky white header → hero panel (product on white plate, red "Free" badge)
-→ 4-item perks strip → "Shop our range" product cards (swipe row on phones) → "See how it works" video player
-→ toilet wand spotlight → drain sticks spotlight (fragrance switcher) → about → FAQ accordion
-→ distributor banner (form opens on "Apply now") → contact cards + form → footer.
+### Design direction (v4, current): one-product cleaning brand
+Clean, premium storefront (cues from Clorox / Scotch-Brite / Suvaam: white space, pale-blue panels, rounded tiles, calm
+motion) that focuses on ONE product: the Tilicho Toilet Wand, plus its Scrub Heads Refill. No other products.
+Page order: announcement bar (20% off offer) → sticky header (logo · menu: The wand / How it works / Refills / Videos /
+FAQ / Contact · offer price ≥1100px · green "Order now"; phone menu ends with offer price, green order button, phone)
+→ hero (box + wand on white plate, red "20% off" badge, struck price) → 4 perks → "Shop Tilicho" (2 cards: starter kit,
+refill) → "See how it works" (wand demo, no tabs) → starter kit section (#toilet-wand) → refill section (#refills,
+fragrance picker) → videos (#reels) → about ("One product, done properly") → FAQ → distributor → contact → footer.
 Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover, smooth accordion, pulse on offer badge.
 
 ## Products & prices
 | Product | Pack | Price |
 |---|---|---|
-| Disposable Toilet Wand (hero product) | 1 box = handle + storage caddy + **16 heads** | **NPR 1,800** |
-| Drain Cleaning Sticks | **12 sticks** per pack (each 9.8 × 0.5 cm) | **NPR 350** |
-| Bleach | coming soon | – |
-| Glass cleaner | coming soon | – |
+| Tilicho Toilet Wand starter kit (hero product) | handle + storage caddy + **16 heads** | **NPR 1,800 → NPR 1,440** (launch offer, 20% off) |
+| Scrub Heads Refill | **8 heads** per pack; fragrance **Blue Ocean, Scentless or Forest** | **NPR 400** |
 
-- Only ONE toilet wand size (16 heads). There are no 24/32-head packs.
+- **Launch offer:** 20% off the starter kit (NPR 1,440 instead of NPR 1,800) for the **first 500 customers**. Does NOT
+  apply to refills. Shown as a struck price + red "20% off" tag. (Replaced the old "free drain stick" offer.)
+- The fragrance choice is only for refills; the starter kit's 16 heads are standard.
+- Drain sticks, bleach and glass cleaner were REMOVED from the site (Dec 2026). Do not re-add other products.
 - A 16-head box usually lasts about 6–7 weeks.
 - Wand usage: click a fresh head onto the handle → scrub → press button to drop used head in the bin.
   **Box says "DO NOT FLUSH"**: heads go in the bin, never the toilet.
-- Drain sticks: **Pine fragrance only** (Himalayan pine). The owner removed Lemon, Lavender and Ocean (Dec 2026); no fragrance picker.
-  Use areas: kitchen sink, bathroom pipes, vanity basin, utility area. Drop one stick in the drain, run water / leave
-  to work, replace every **20 days** (owner instruction, Dec 2026; the printed Pine pouch still says 3 days). Pack claims: "Cleans • Deodorises • Keeps drains flowing".
-  Warning: keep away from children, avoid contact with eyes, do not mix with other cleaners.
-- **Launch offer:** free drain stick with every toilet wand, for the **first 500 customers**.
+- Refill image: the "REFILL PACK · 8 scrub heads per pack" panel from the box artwork (no real refill photo yet).
 
 ## Business details
 - Delivery: **all over Nepal**. Times and charges are confirmed per order (no fixed numbers published yet).
@@ -64,8 +62,7 @@ Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover
 - **Email:** tilichocare@gmail.com
 - **Instagram:** @tilicho_care (https://www.instagram.com/tilicho_care/): footer icon, contact card, footer link, JSON-LD `sameAs`.
 - ⚠ Open questions from the box artwork / video (not yet resolved with the owner):
-  the demo video says "Sale upto 20% off" (site shows no discount); the new Pine pouch back says MRP NPR 370 and
-  "replace every 3 days" (site: NPR 350, every 20 days); box mentions a **Refill pack (8 scrub heads)** that is not sold on the site; box says "Marketed by **Tilicho Care Pvt. Ltd.**"
+  box says "Marketed by **Tilicho Care Pvt. Ltd.**"
   while the site footer says Tilicho Cleaning Pvt. Ltd.; box bottom panel still has draft text (material, country of origin).
 
 ### Still placeholders (fill in `main.js` → `TILICHO` config at the top)
@@ -79,23 +76,21 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - Red is never used for paragraphs.
 
 ## Files
-- `index.html`: the whole one-page site (sections: hero, perks, #shop, #how (video player), #toilet-wand, #drain-sticks, #reels, #reviews (hidden), #about, #faq, #distributor, #contact).
-- **Videos:** `TILICHO.videos` in `main.js`: per product (`wand`, `drain`) set `mp4` (+ optional `poster`) for a file in
-  `videos/`, or `youtube` (video ID). When empty, the player shows a labelled **animated SVG demo** (CSS keyframes:
-  wand 7.5 s, drain 8 s) with the step list highlighting in sync. No real videos have been supplied yet.
+- `index.html`: the whole one-page site (sections: hero, perks, #shop, #how (video player), #toilet-wand, #refills, #reels, #reviews (hidden), #about, #faq, #distributor, #contact).
+- **Videos:** `TILICHO.videos.wand` in `main.js`: set `mp4` (+ optional `poster`) for a file in
+  `videos/`, or `youtube` (video ID). When empty, the player shows a labelled **animated SVG demo** (CSS keyframes, 7.5 s) with the step list highlighting in sync. No real videos have been supplied yet.
 - **Reels** (`#reels`, "Tilicho in real homes"): listed directly in `index.html`, one `<li class="reel-item">` per video
   (`data-type` review|product; `<a class="reel" href="videos/reels/x.mp4" data-reel data-title data-name data-poster>`;
   YouTube Short: add `data-youtube="ID"`; Instagram/TikTok link: plain link without `data-reel`). Without JS the link
   plays the file; with JS it opens the full-screen `<dialog>` player. Current reels: `tilicho-wand-demo.mp4` (product
   video: unboxing & how it works, 0:36, re-encoded from `images/src/reel-wand-demo-original.mp4`). The two customer slots
   are "coming soon" placeholders + a "send us your video" card. Never add fake or unpermitted customer videos.
-- **Product images:** `box-front-*` = flat box front
-  (`box-front-v2.jpg`), `wand-v2-*` = wand in caddy (`wand-product-v2.webp`, transparent). `pouch-pine-v2-*` = FRONT
-  side of the new Pine pouch, cut from `images/src/pouch-pine-new.pdf`.
+- **Product images:** `box-front-v2-*` = flat box front (`box-front-v2.jpg`), `wand-v2-*` = wand in caddy
+  (`wand-product-v2.webp`, transparent), `refill-pack-v1-*` = refill panel cut from `images/src/box-dieline.pdf`.
 - **Box photo (hero + toilet wand shop card + JSON-LD):** `hero-box-v3-360.webp` (from `images/src/hero-box-v3.png`).
   The older `box-3d-v2` render is no longer published.
 - **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
-  `tools/build_single.py` (currently `v=7`). Bump N in all three whenever styles.css or main.js change, otherwise
+  `tools/build_single.py` (currently `v=8`). Bump N in all three whenever styles.css or main.js change, otherwise
   returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
 - **Image file names are versioned** (`box-3d-v2-*`, `box-front-v2-*`, `wand-v2-*`, `pouch-pine-v2-*`) because `_headers`
   tells browsers/Cloudflare to cache images for 30 days. When an image changes, give it a NEW name (e.g. `-v3`) in
@@ -103,8 +98,8 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - The owner asked to REMOVE the 3D box preview (Dec 2026). Do not re-add it.
 - **Controls must work without scripts and without pop-ups** (in-app browsers such as the Claude viewer,
   Facebook/Instagram/TikTok may block both). So: order/notify/WhatsApp buttons are real `<a href="https://wa.me/...">`
-  links (static fallback in HTML, `main.js` adds the phone number); the "How it works" tabs and reel filters are radio
-  inputs styled with CSS `:has()` (JS only sets `data-current` as a fallback);
+  links (static fallback in HTML, `main.js` adds the phone number); the refill fragrance picker and the reel filters are radio inputs styled with CSS `:has()`
+  (JS only sets `data-fragrance` as a fallback); refill order buttons are one real link per fragrance;
   FAQ and the distributor form use `<details>`. `.js-only` / `.nojs-only` classes switch fallbacks.
   Test with `javaScriptEnabled: false` as well as normally, on a touch-phone viewport.
 - `tilicho-website.html`: single-file preview (everything inlined), generated by `python3 tools/build_single.py`. Not for hosting.
