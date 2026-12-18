@@ -9,6 +9,8 @@ cp index.html 404.html privacy.html terms.html returns.html shipping.html styles
    favicon.ico favicon-*.png apple-touch-icon.png og-image.jpg \
    robots.txt sitemap.xml site.webmanifest _headers dist/
 cp images/*.webp dist/images/
+mkdir -p dist/fonts && cp fonts/*.woff2 fonts/*.txt dist/fonts/
+[ -d blog ] && cp -r blog dist/blog
 # product videos and reels (if any were added), without the README notes
 if [ -d videos ]; then
   find videos -type f ! -name 'README.txt' | while read -r f; do

@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Page not found | Tilicho Cleaning</title>
+  <title>Page not found | Tilicho Care</title>
   <meta name="description" content="This page could not be found.">
   <meta name="robots" content="noindex">
   <base href="/">
   <meta name="theme-color" content="#003888">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tilicho Cleaning">
-  <meta property="og:title" content="Page not found | Tilicho Cleaning">
+  <meta property="og:site_name" content="Tilicho Care">
+  <meta property="og:title" content="Page not found | Tilicho Care">
   <meta property="og:description" content="This page could not be found.">
   <meta property="og:image" content="https://tilichocare.com/og-image.jpg">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="preload" href="fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=9">
 
   <!-- ===== ANALYTICS SLOT 1: paste your Meta (Facebook) Pixel code below this line ===== -->
 
@@ -68,14 +66,56 @@
       <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
-  <header class="site-header">
+  <!-- Announcement bar (moving ticker; the second copy makes the loop seamless) -->
+  <div class="announce" role="region" aria-label="Launch offer">
+    <div class="announce-marquee">
+      <div class="announce-track">
+        <ul class="announce-group">
+          <li><span class="announce-tag">Launch offer</span> <b>20% off</b> the Tilicho Toilet Wand</li>
+          <li>Now <b>NPR 1,440</b> <s>NPR 1,800</s></li>
+          <li>Only for our <b>first 500 customers</b></li>
+          <li>Delivery <b>all over Nepal</b></li>
+          <li>Scrub head refills <b>NPR 400</b> for 8</li>
+          <li>Order in seconds on <b>WhatsApp</b></li>
+        </ul>
+        <ul class="announce-group" aria-hidden="true">
+          <li><span class="announce-tag">Launch offer</span> <b>20% off</b> the Tilicho Toilet Wand</li>
+          <li>Now <b>NPR 1,440</b> <s>NPR 1,800</s></li>
+          <li>Only for our <b>first 500 customers</b></li>
+          <li>Delivery <b>all over Nepal</b></li>
+          <li>Scrub head refills <b>NPR 400</b> for 8</li>
+          <li>Order in seconds on <b>WhatsApp</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Tilicho Cleaning home">
-        <img src="images/logo-180.webp" srcset="images/logo-180.webp 180w, images/logo-320.webp 320w" sizes="120px" width="180" height="100" alt="Tilicho logo: a snow mountain over a lake inside a red and blue badge">
+      <a class="brand" href="index.html" aria-label="Tilicho home">
+        <img src="images/logo-180.webp" srcset="images/logo-180.webp 180w, images/logo-320.webp 320w" sizes="124px" width="180" height="100" alt="Tilicho logo: a snow mountain over a lake inside a red and blue badge">
       </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#toilet-wand">The wand</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="index.html#refills">Refills</a></li>
+          <li><a href="index.html#reels">Videos</a></li>
+          <li><a href="blog/">Cleaning tips</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <p class="nav-offer"><span class="was">NPR 1,800</span> <b>NPR 1,440</b> <span class="save-tag">20% off</span></p>
+          <a class="btn btn-wa btn-lg btn-block" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20order%20the%20Tilicho%20Toilet%20Wand%20starter%20kit%20%28handle%2C%20caddy%20and%2016%20scrub%20heads%29%2C%20launch%20offer%20NPR%201%2C440%20%2820%25%20off%20NPR%201%2C800%29.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Order on WhatsApp</a>
+          <p class="nav-help">Questions? Call or WhatsApp <a data-link="tel" href="tel:+9779763615816"><span data-fill="phoneDisplay">+977 9763615816</span></a></p>
+        </div>
+      </nav>
       <div class="header-actions">
-        <a class="btn btn-quiet btn-sm" href="index.html">Home</a>
-        <a class="btn btn-buy btn-sm" href="index.html#products">Buy now</a>
+        <p class="header-price" aria-label="Launch price NPR 1,440, normally NPR 1,800"><span class="was">NPR 1,800</span><b>NPR 1,440</b></p>
+        <a class="btn btn-wa btn-sm header-order" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20order%20the%20Tilicho%20Toilet%20Wand%20starter%20kit%20%28handle%2C%20caddy%20and%2016%20scrub%20heads%29%2C%20launch%20offer%20NPR%201%2C440%20%2820%25%20off%20NPR%201%2C800%29.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Order<span class="hide-xs"> now</span></span></a>
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -94,9 +134,9 @@
         <img src="images/logo-180.webp" srcset="images/logo-180.webp 180w, images/logo-320.webp 320w" sizes="120px" width="180" height="100" loading="lazy" alt="Tilicho logo">
         <p>Smarter cleaning. Easier living.</p>
         <div class="social-row">
-          <a class="social" data-social="facebook" href="index.html#contact" hidden aria-label="Tilicho on Facebook"><svg aria-hidden="true"><use href="index.html#i-facebook"/></svg></a>
-          <a class="social" data-social="instagram" href="https://www.instagram.com/tilicho_care/" target="_blank" rel="noopener" aria-label="Tilicho on Instagram"><svg aria-hidden="true"><use href="index.html#i-instagram"/></svg></a>
-          <a class="social" data-social="tiktok" href="index.html#contact" hidden aria-label="Tilicho on TikTok"><svg aria-hidden="true"><use href="index.html#i-tiktok"/></svg></a>
+          <a class="social" data-social="facebook" href="index.html#contact" hidden aria-label="Tilicho on Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a class="social" data-social="instagram" href="https://www.instagram.com/tilicho_care/" target="_blank" rel="noopener" aria-label="Tilicho on Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a class="social" data-social="tiktok" href="index.html#contact" hidden aria-label="Tilicho on TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
         </div>
       </div>
       <nav aria-label="Shop">
@@ -107,6 +147,7 @@
           <li><a href="index.html#how">How it works</a></li>
           <li><a href="index.html#reels">Videos</a></li>
           <li><a href="index.html#distributor">Become a distributor</a></li>
+          <li><a href="blog/">Cleaning tips blog</a></li>
         </ul>
       </nav>
       <nav aria-label="Help">
@@ -129,12 +170,10 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© <span data-year>2026</span> Tilicho Cleaning Pvt. Ltd.</p>
+      <p>© <span data-year>2026</span> Tilicho Care Pvt. Ltd.</p>
     </div>
   </footer>
-  <a class="wa-float" data-link="whatsapp" href="index.html#contact" aria-label="Chat with Tilicho on WhatsApp">
-    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
-  <script src="main.js?v=8" defer></script>
+  <a class="wa-float" data-link="whatsapp" href="https://wa.me/9779763615816" target="_blank" rel="noopener" aria-label="Chat with Tilicho on WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+  <script src="main.js?v=9" defer></script>
 </body>
 </html>

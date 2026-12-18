@@ -1,13 +1,11 @@
 """Regenerates privacy/terms/returns/shipping/404 pages from the text below,
 re-using the header, footer and icons from index.html.  Run: python3 tools/build_pages.py"""
-import os, re
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-sprite = re.search(r'(<svg width="0" height="0".*?</defs>\s*</svg>)', index, re.S).group(1)
-footer = re.search(r'(<footer class="site-footer">.*?</footer>)', index, re.S).group(1)
-footer = re.sub(r'href="#(?!contact")', 'href="index.html#', footer).replace('href="#contact"', 'href="index.html#contact"')
-analytics = re.search(r'(  <!-- ===== ANALYTICS SLOT 1.*?)\s*</head>', index, re.S).group(1)  # everything pasted into the slots
-UPDATED = 'Last updated: 24 November 2026'
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_chrome as C
+ROOT = C.ROOT
+analytics = C.ANALYTICS
+UPDATED = 'Last updated: 18 December 2026'
 
 def page(slug, title, desc, body, noindex=False):
     robots = "\n  <meta name=\"robots\" content=\"noindex\">\n  <base href=\"/\">" if noindex else ""
@@ -17,51 +15,31 @@ def page(slug, title, desc, body, noindex=False):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{title} | Tilicho Cleaning</title>
+  <title>{title} | Tilicho Care</title>
   <meta name="description" content="{desc}">{canonical}{robots}
   <meta name="theme-color" content="#003888">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tilicho Cleaning">
-  <meta property="og:title" content="{title} | Tilicho Cleaning">
+  <meta property="og:site_name" content="Tilicho Care">
+  <meta property="og:title" content="{title} | Tilicho Care">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://tilichocare.com/og-image.jpg">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
+{C.head_links('')}
 
 {analytics}
 
 </head>
 <body class="legal-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  {sprite}
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Tilicho Cleaning home">
-        <img src="images/logo-180.webp" srcset="images/logo-180.webp 180w, images/logo-320.webp 320w" sizes="120px" width="180" height="100" alt="Tilicho logo: a snow mountain over a lake inside a red and blue badge">
-      </a>
-      <div class="header-actions">
-        <a class="btn btn-quiet btn-sm" href="index.html">Home</a>
-        <a class="btn btn-buy btn-sm" href="index.html#products">Buy now</a>
-      </div>
-    </div>
-  </header>
+  {C.SPRITE}
+{C.top('')}
   <main id="main" class="legal">
     <div class="container container-narrow">
       <a class="back-link" href="index.html"><svg class="ico" style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-arrow"/></svg>Back to home</a>
 {body}
     </div>
   </main>
-  {footer}
-  <a class="wa-float" data-link="whatsapp" href="index.html#contact" aria-label="Chat with Tilicho on WhatsApp">
-    <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
-  </a>
-  <script src="main.js?v=8" defer></script>
+  {C.footer('')}
+{C.tail('')}
 </body>
 </html>
 '''
@@ -69,10 +47,10 @@ def page(slug, title, desc, body, noindex=False):
 CONTACT = '<p>Questions? Contact us on WhatsApp at <a data-link="whatsapp" href="index.html#contact"><span data-fill="phoneDisplay">+977 9763615816</span></a> or email <a data-link="email" href="mailto:tilichocare@gmail.com" data-fill="email">tilichocare@gmail.com</a>.</p>'
 
 PAGES = {
-'privacy': ('Privacy Policy', 'How Tilicho Cleaning collects, uses and protects your personal information.', f'''
+'privacy': ('Privacy Policy', 'How Tilicho Care collects, uses and protects your personal information.', f'''
       <h1>Privacy Policy</h1>
       <p class="updated">{UPDATED}</p>
-      <p>Tilicho Cleaning Pvt. Ltd. ("Tilicho", "we", "us") respects your privacy. This policy explains what information we collect when you visit tilichocare.com or order from us, and how we use it.</p>
+      <p>Tilicho Care Pvt. Ltd. ("Tilicho", "we", "us") respects your privacy. This policy explains what information we collect when you visit tilichocare.com or order from us, and how we use it.</p>
       <h2>Information we collect</h2>
       <ul>
         <li><strong>Details you give us:</strong> your name, phone number, delivery address and any message you send through our website forms, WhatsApp, Viber, email or social media.</li>
@@ -97,10 +75,10 @@ PAGES = {
       <p>You can ask us to show, correct or delete the personal information we hold about you, or to stop sending you updates, by contacting us.</p>
       <h2>Contact us</h2>
       {CONTACT}'''),
-'terms': ('Terms & Conditions', 'Terms and conditions for using tilichocare.com and buying Tilicho Cleaning products.', f'''
+'terms': ('Terms & Conditions', 'Terms and conditions for using tilichocare.com and buying Tilicho products.', f'''
       <h1>Terms &amp; Conditions</h1>
       <p class="updated">{UPDATED}</p>
-      <p>These terms apply when you use tilichocare.com or buy products from Tilicho Cleaning Pvt. Ltd. By placing an order you agree to them.</p>
+      <p>These terms apply when you use tilichocare.com or buy products from Tilicho Care Pvt. Ltd. By placing an order you agree to them.</p>
       <h2>Products and prices</h2>
       <ul>
         <li>All prices are in Nepali Rupees (NPR). Delivery charges, where they apply, are confirmed with you before dispatch.</li>
@@ -124,7 +102,7 @@ PAGES = {
       <p>These terms are governed by the laws of Nepal.</p>
       <h2>Contact us</h2>
       {CONTACT}'''),
-'returns': ('Return & Refund Policy', 'Tilicho Cleaning return and replacement policy for products that arrive damaged.', f'''
+'returns': ('Return & Refund Policy', 'Tilicho Care return and replacement policy for products that arrive damaged.', f'''
       <h1>Return &amp; Refund Policy</h1>
       <p class="updated">{UPDATED}</p>
       <p>We want every Tilicho order to reach you in perfect condition. If something arrives damaged, we'll make it right.</p>
@@ -144,7 +122,7 @@ PAGES = {
       </ul>
       <h2>Contact us</h2>
       {CONTACT}'''),
-'shipping': ('Shipping Policy', 'Tilicho Cleaning delivers all over Nepal. Delivery times and charges explained.', f'''
+'shipping': ('Shipping Policy', 'Tilicho Care delivers all over Nepal. Delivery times and charges explained.', f'''
       <h1>Shipping Policy</h1>
       <p class="updated">{UPDATED}</p>
       <h2>Where we deliver</h2>
