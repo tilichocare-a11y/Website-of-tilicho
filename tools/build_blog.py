@@ -10,8 +10,8 @@ OUT = os.path.join(ROOT, 'blog')
 P = '../'   # blog pages live one folder down
 MONTHS = 'January February March April May June July August September October November December'.split()
 WAND_LINK = ('https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20order%20the%20Tilicho%20Toilet%20Wand'
-             '%20starter%20kit%20%28handle%2C%20caddy%20and%2016%20scrub%20heads%29%2C%20launch%20offer%20NPR%201%2C440%20%2820%25%20off'
-             '%20NPR%201%2C800%29.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A')
+             '%20starter%20kit%20%28handle%2C%20caddy%20and%2016%20scrub%20heads%29%2C%20launch%20offer%20NPR%201%2C559%20%2820%25%20off'
+             '%20NPR%201%2C949%29.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A')
 
 
 def nice_date(d):
@@ -80,7 +80,7 @@ def cta():
   <div>
     <h2>Never touch a dirty toilet brush again</h2>
     <p>The Tilicho Toilet Wand: click on a fresh scrub head, clean, then press to drop it in the bin. Starter kit with handle, caddy and 16 heads.</p>
-    <p class="price-line"><span class="was">NPR 1,800</span> <span class="price">NPR 1,440</span> <span class="save-tag">20% off</span></p>
+    <p class="price-line"><span class="was">NPR 1,949</span> <span class="price">NPR 1,559</span> <span class="save-tag">20% off</span></p>
     <div class="btns">
       <a class="btn btn-wa" href="{WAND_LINK}" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Order on WhatsApp</a>
       <a class="btn btn-quiet" href="{P}index.html#how">See how it works</a>

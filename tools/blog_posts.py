@@ -138,6 +138,7 @@ POSTS = [
 'desc': 'An honest comparison of a regular toilet brush and a disposable toilet wand: hygiene, cost per clean, ease of use, storage and waste, to help you choose.',
 'cat': 'Buying guide',
 'date': '2026-12-18',
+'updated': '2026-12-21',
 'lead': 'Both tools clean a toilet bowl. The real difference is what happens after you finish scrubbing. Here is an honest look at the pros and cons of each.',
 'toc': True,
 'body': '''
@@ -172,7 +173,7 @@ POSTS = [
 </div>
 
 <h2 id="cost">What does a disposable wand cost per clean?</h2>
-<p>Using Tilicho prices as an example: a refill pack of 8 scrub heads costs NPR 400, so each clean costs about <strong>NPR 50</strong>. The starter kit comes with 16 heads, which usually lasts about six to seven weeks in a typical home.</p>
+<p>Using Tilicho prices as an example: refill packs cost NPR 399 for 8 heads, NPR 1,099 for 24 heads and NPR 1,399 for 32 heads, so each clean costs between about <strong>NPR 44 and NPR 50</strong>. Bigger packs cost less per head, and the 32-head pack ships free anywhere in Nepal. The starter kit comes with 16 heads, which usually lasts about six to seven weeks in a typical home.</p>
 
 <h2 id="choose">Which one should you choose?</h2>
 <ul>
@@ -184,6 +185,7 @@ POSTS = [
 'faq': [
   ('Are disposable toilet wand heads flushable?', 'Tilicho scrub heads are not. The box says DO NOT FLUSH: put used heads in the bin to avoid blocked pipes.'),
   ('How long does a box of 16 heads last?', 'If you clean a few times a week, a 16-head box usually lasts about six to seven weeks.'),
+  ('How much do refill heads cost?', 'Tilicho refills cost NPR 399 for 8 heads, NPR 1,099 for 24 heads or NPR 1,399 for 32 heads, which works out at about NPR 44 to NPR 50 per head.'),
   ('Can I use my own toilet cleaner with a wand?', 'Yes. Squeeze your usual toilet cleaner into the bowl, then scrub with a fresh head. Never mix different cleaners together.'),
 ],
 'sources': [

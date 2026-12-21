@@ -41,11 +41,23 @@ Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover
 ## Products & prices
 | Product | Pack | Price |
 |---|---|---|
-| Tilicho Toilet Wand starter kit (hero product) | handle + storage caddy + **16 heads** | **NPR 1,800 → NPR 1,440** (launch offer, 20% off) |
-| Scrub Heads Refill | **8 heads** per pack; fragrance **Blue Ocean, Scentless or Forest** | **NPR 400** |
+| Tilicho Toilet Wand starter kit (hero product) | handle + storage caddy + **16 heads** | **NPR 1,949 → NPR 1,559** (launch offer, 20% off; owner set NPR 1,949 on 21 Dec 2026) |
+| Scrub Heads Refill "Try pack" | 8 heads | **NPR 399** (NPR 50/head, ~3 weeks, ~NPR 19/day), delivery charge applies |
+| Scrub Heads Refill "Most popular" (default) | 24 heads | **NPR 1,099** (NPR 46/head, ~10 weeks, ~NPR 16/day), free delivery inside the valley |
+| Scrub Heads Refill "Best value" | 32 heads | **NPR 1,399** (NPR 44/head, ~3 months, ~NPR 15/day), free delivery anywhere in Nepal |
+| Refill Club (members, WhatsApp reorder reminder) | 24 heads | **NPR 999**, free delivery inside the valley |
+| Checkout add-on (one-time, with the wand) | 24 heads | **NPR 999**, ships with the set |
 
-- **Launch offer:** 20% off the starter kit (NPR 1,440 instead of NPR 1,800) for the **first 500 customers**. Does NOT
-  apply to refills. Shown as a struck price + red "20% off" tag. (Replaced the old "free drain stick" offer.)
+All refill packs come in **Blue Ocean, Scentless or Forest**.
+
+- **Launch offer:** 20% off the starter kit (NPR 1,559 instead of NPR 1,949) for the **first 500 customers**. Does NOT
+  apply to refills. Shown as a struck price + red "20% off" tag.
+- **Refill picker** (`#refills`): pack radios `name="refill-pack"` (8/24/32, 24 checked) + fragrance radios. There is one
+  real WhatsApp link per pack × fragrance (`.refill-order[data-pick="24|Blue Ocean"]`, 9 links); CSS `:has()` shows the
+  matching one, JS sets `data-pick` on `.prod-refill` as a fallback, and without both the default (24, Blue Ocean) shows.
+  Refill Club panel (`data-order="club"`) sits under the refill section; the add-on (`data-order="addon"`) is in `#toilet-wand`.
+- ⚠ Refill Club membership rules (who can join, how it ends) are not yet defined by the owner; the terms page says members
+  can leave any time by messaging us.
 - The fragrance choice is only for refills; the starter kit's 16 heads are standard.
 - Drain sticks, bleach and glass cleaner were REMOVED from the site (Dec 2026). Do not re-add other products.
 - A 16-head box usually lasts about 6–7 weeks.

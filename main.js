@@ -46,11 +46,16 @@ var TILICHO = {
   var MSG = {
     hello: 'Hello Tilicho! ',
     wand: 'Hello Tilicho! I would like to order the Tilicho Toilet Wand starter kit (handle, caddy and 16 scrub heads), ' +
-      'launch offer NPR 1,440 (20% off NPR 1,800).\nQuantity: 1\nName:\nDelivery address:',
-    refill: function (f) {
-      return 'Hello Tilicho! I would like to order the Scrub Heads Refill (pack of 8), ' + f + ' fragrance, NPR 400.\n' +
+      'launch offer NPR 1,559 (20% off NPR 1,949).\nQuantity: 1\nName:\nDelivery address:',
+    refill: function (n, f) {
+      var price = { '8': '399', '24': '1,099', '32': '1,399' }[n] || '1,099';
+      return 'Hello Tilicho! I would like to order the Scrub Heads Refill, ' + n + ' heads, ' + f + ' fragrance, NPR ' + price + '.\n' +
         'Quantity: 1\nName:\nDelivery address:';
     },
+    club: 'Hello Tilicho! I would like to join the Refill Club: 24 scrub heads for NPR 999, with a WhatsApp reminder when it\'s time to reorder.\n' +
+      'Fragrance (Blue Ocean / Scentless / Forest):\nName:\nDelivery address:',
+    addon: 'Hello Tilicho! I would like to order the Tilicho Toilet Wand starter kit at the launch offer NPR 1,559 (20% off NPR 1,949), ' +
+      'plus the 24-head add-on for NPR 999 (total NPR 2,558).\nRefill fragrance (Blue Ocean / Scentless / Forest):\nName:\nDelivery address:',
     notify: function (x) { return 'Hello Tilicho! Please let me know when ' + x + ' is available.'; },
     share: 'Hello Tilicho! I would like to share a video review of my Tilicho product.',
     dist: 'Hello Tilicho! I am interested in becoming a Tilicho distributor.\nName:\nBusiness:\nCity/District:'
@@ -80,13 +85,23 @@ var TILICHO = {
     else if (type === 'email') a.href = 'mailto:' + C.email;
   });
   $$('[data-order="wand"]').forEach(function (a) { setWa(a, MSG.wand); });
-  $$('[data-order="refill"]').forEach(function (a) { setWa(a, MSG.refill(a.getAttribute('data-fragrance') || 'Blue Ocean')); });
-
-  /* Refill fragrance (CSS does the switching; this keeps older browsers without :has() in step) */
-  var refillBox = document.querySelector('.prod-refill');
-  if (refillBox) refillBox.addEventListener('change', function (e) {
-    if (e.target.name === 'refill-fragrance') refillBox.setAttribute('data-fragrance', e.target.value);
+  $$('[data-order="refill"]').forEach(function (a) {
+    setWa(a, MSG.refill(a.getAttribute('data-pack') || '24', a.getAttribute('data-fragrance') || 'Blue Ocean'));
   });
+  $$('[data-order="club"]').forEach(function (a) { setWa(a, MSG.club); });
+  $$('[data-order="addon"]').forEach(function (a) { setWa(a, MSG.addon); });
+
+  /* Refill pack + fragrance (CSS :has() does the switching; this keeps older browsers in step) */
+  var refillBox = document.querySelector('.prod-refill');
+  function syncRefill() {
+    var pack = refillBox.querySelector('input[name="refill-pack"]:checked');
+    var frag = refillBox.querySelector('input[name="refill-fragrance"]:checked');
+    var p = pack ? pack.value : '24', f = frag ? frag.value : 'Blue Ocean';
+    refillBox.setAttribute('data-fragrance', f);
+    refillBox.setAttribute('data-pack', p);
+    refillBox.setAttribute('data-pick', p + '|' + f);
+  }
+  if (refillBox) { syncRefill(); refillBox.addEventListener('change', syncRefill); }
   $$('[data-notify]').forEach(function (a) { setWa(a, MSG.notify(a.getAttribute('data-notify'))); });
   $$('.dist .nojs-only').forEach(function (a) { setWa(a, MSG.dist); });
   // Social icons: link them when a profile URL is set, hide them otherwise (no dead buttons)

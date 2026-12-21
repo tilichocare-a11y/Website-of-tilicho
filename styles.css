@@ -561,16 +561,12 @@ button.reel:hover .reel-play { transform: scale(1.08); background: rgba(255, 255
 .variant input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
 .frag-desc { margin: 12px 0 0; font-size: .92rem; color: var(--muted); min-height: 1.5em; }
 .frag-desc b { color: var(--ink); }
-.frag-desc span, .frag-order { display: none; }
+.frag-desc span { display: none; }
 .frag-desc [data-frag="Blue Ocean"] { display: inline; }
-.frag-order[data-frag="Blue Ocean"] { display: inline-flex; }
-:is(.prod-refill[data-fragrance]:not([data-fragrance="Blue Ocean"]), .prod-refill:has(.variant input:checked:not([value="Blue Ocean"]))) .frag-desc [data-frag="Blue Ocean"], :is(.prod-refill[data-fragrance]:not([data-fragrance="Blue Ocean"]), .prod-refill:has(.variant input:checked:not([value="Blue Ocean"]))) .frag-order[data-frag="Blue Ocean"] { display: none; }
+:is(.prod-refill[data-fragrance]:not([data-fragrance="Blue Ocean"]), .prod-refill:has(input[name="refill-fragrance"]:checked:not([value="Blue Ocean"]))) .frag-desc [data-frag="Blue Ocean"] { display: none; }
 :is(.prod-refill[data-fragrance="Blue Ocean"], .prod-refill:has(input[value="Blue Ocean"]:checked)) .frag-desc [data-frag="Blue Ocean"] { display: inline; }
-:is(.prod-refill[data-fragrance="Blue Ocean"], .prod-refill:has(input[value="Blue Ocean"]:checked)) .frag-order[data-frag="Blue Ocean"] { display: inline-flex; }
-:is(.prod-refill[data-fragrance="Scentless"], .prod-refill:has(input[value="Scentless"]:checked)) .frag-desc [data-frag="Scentless"] { display: inline; }
-:is(.prod-refill[data-fragrance="Scentless"], .prod-refill:has(input[value="Scentless"]:checked)) .frag-order[data-frag="Scentless"] { display: inline-flex; }
+:is(.prod-refill[data-fragrance="Blue Ocean"], .prod-refill:has(input[value="Blue Ocean"]:checked)) :is(.prod-refill[data-fragrance="Scentless"], .prod-refill:has(input[value="Scentless"]:checked)) .frag-desc [data-frag="Scentless"] { display: inline; }
 :is(.prod-refill[data-fragrance="Forest"], .prod-refill:has(input[value="Forest"]:checked)) .frag-desc [data-frag="Forest"] { display: inline; }
-:is(.prod-refill[data-fragrance="Forest"], .prod-refill:has(input[value="Forest"]:checked)) .frag-order[data-frag="Forest"] { display: inline-flex; }
 
 @media (max-width: 959px) { .badge-sub { display: none; } .hero-badge b { font-size: 1.2rem; } }
 @media (max-width: 400px) and (max-height: 800px) { .hero-panel .hero-visual { width: min(100%, 210px); } .hero-panel h1 { font-size: 1.8rem; } .hero-panel .hero-lead { font-size: .98rem; margin-bottom: 14px; } .hero-panel .hero-price { margin-bottom: 14px; } }
@@ -679,7 +675,7 @@ h3, h4 { font-weight: 650; letter-spacing: -.018em; }
 .btn-buy { box-shadow: 0 1px 2px rgba(120, 0, 5, .18), 0 6px 14px -8px rgba(232, 5, 15, .5); }
 .wa-float { width: 52px; height: 52px; }
 .wa-float svg { width: 26px; height: 26px; }
-@media (min-width: 600px) { .hero-ctas .btn, .frag-order, .buy-row .btn { flex: 0 0 auto; width: auto; } }
+@media (min-width: 600px) { .hero-ctas .btn, .refill-order, .buy-row .btn { flex: 0 0 auto; width: auto; } }
 
 /* Hero offer badge: all text bold */
 .hero-badge { font-weight: 800; letter-spacing: .01em; }
@@ -772,3 +768,66 @@ h3, h4 { font-weight: 650; letter-spacing: -.018em; }
 .main-nav a.btn-wa::after { display: none; }
 .nav-help a { border: 0; padding: 0 4px; }
 .nav-help a::after { display: none; }
+
+/* ---------- Refill packs (8 / 24 / 32 heads), Refill Club, wand add-on ---------- */
+.packs { margin-bottom: 22px; }
+.pack-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pack { position: relative; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.pack input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.pack-in { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 30px 14px 14px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); transition: border-color .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease); }
+.pack:hover .pack-in { border-color: var(--blue-300); }
+.pack input:checked + .pack-in { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-50), var(--shadow-sm); }
+.pack input:focus-visible + .pack-in { outline: 3px solid var(--blue); outline-offset: 2px; }
+.pack-label { position: absolute; top: -1px; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); background: var(--blue-50); border: 1px solid var(--blue-100); padding: 3px 9px; border-radius: 999px; }
+.pack-pop .pack-label { background: var(--blue); color: #fff; border-color: var(--blue); }
+.pack-n { font-size: .95rem; color: var(--ink); }
+.pack-n b { font-size: 1.5rem; font-weight: 750; letter-spacing: -.03em; }
+.pack-price { color: var(--red); font-weight: 750; font-size: 1.12rem; letter-spacing: -.01em; }
+.pack-meta { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.pack-ship { margin-top: 6px; font-size: .76rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.pack-ship.free { color: var(--wa); }
+@media (max-width: 559px) {
+  .pack-list { grid-template-columns: 1fr; gap: 14px; }
+  .pack-in { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; padding: 18px 16px 14px; }
+  .pack-label { left: 16px; transform: translateY(-50%); }
+  .pack-n { grid-row: span 2; align-self: center; text-align: center; line-height: 1.1; min-width: 56px; }
+  .pack-n b { display: block; font-size: 1.7rem; }
+  .pack-price, .pack-meta, .pack-ship { grid-column: 2; }
+  .pack-meta + .pack-meta { display: none; }
+  .pack-ship { margin-top: 2px; }
+}
+.pack-sum > span { flex-direction: column; }
+.pack-sum .price-sub::first-letter { text-transform: uppercase; }
+.refill-order, .pack-sum > span { display: none; }
+.refill-order.is-default { display: inline-flex; }
+.pack-sum > span.is-default { display: flex; }
+:is(.prod-refill:has(input[name="refill-pack"]:checked:not([value="24"])), .prod-refill:has(input[name="refill-fragrance"]:checked:not([value="Blue Ocean"])), .prod-refill[data-pick]:not([data-pick="24|Blue Ocean"])) .refill-order.is-default { display: none; }
+:is(.prod-refill:has(input[name="refill-pack"]:checked:not([value="24"])), .prod-refill[data-pack]:not([data-pack="24"])) .pack-sum > span.is-default { display: none; }
+:is(.prod-refill:has(input[name="refill-pack"][value="8"]:checked), .prod-refill[data-pack="8"]) .pack-sum > span[data-pack="8"] { display: flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="8"]:checked):has(input[name="refill-fragrance"][value="Blue Ocean"]:checked), .prod-refill[data-pick="8|Blue Ocean"]) .refill-order[data-pick="8|Blue Ocean"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="8"]:checked):has(input[name="refill-fragrance"][value="Scentless"]:checked), .prod-refill[data-pick="8|Scentless"]) .refill-order[data-pick="8|Scentless"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="8"]:checked):has(input[name="refill-fragrance"][value="Forest"]:checked), .prod-refill[data-pick="8|Forest"]) .refill-order[data-pick="8|Forest"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="24"]:checked), .prod-refill[data-pack="24"]) .pack-sum > span[data-pack="24"] { display: flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="24"]:checked):has(input[name="refill-fragrance"][value="Blue Ocean"]:checked), .prod-refill[data-pick="24|Blue Ocean"]) .refill-order[data-pick="24|Blue Ocean"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="24"]:checked):has(input[name="refill-fragrance"][value="Scentless"]:checked), .prod-refill[data-pick="24|Scentless"]) .refill-order[data-pick="24|Scentless"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="24"]:checked):has(input[name="refill-fragrance"][value="Forest"]:checked), .prod-refill[data-pick="24|Forest"]) .refill-order[data-pick="24|Forest"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="32"]:checked), .prod-refill[data-pack="32"]) .pack-sum > span[data-pack="32"] { display: flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="32"]:checked):has(input[name="refill-fragrance"][value="Blue Ocean"]:checked), .prod-refill[data-pick="32|Blue Ocean"]) .refill-order[data-pick="32|Blue Ocean"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="32"]:checked):has(input[name="refill-fragrance"][value="Scentless"]:checked), .prod-refill[data-pick="32|Scentless"]) .refill-order[data-pick="32|Scentless"] { display: inline-flex; }
+:is(.prod-refill:has(input[name="refill-pack"][value="32"]:checked):has(input[name="refill-fragrance"][value="Forest"]:checked), .prod-refill[data-pick="32|Forest"]) .refill-order[data-pick="32|Forest"] { display: inline-flex; }
+.addon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--tint); border: 1px dashed var(--blue-100); }
+.addon p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.addon .was { font-size: .85rem; margin-left: 4px; }
+.addon-tag { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--red); padding: 2px 8px; border-radius: 999px; margin-right: 4px; vertical-align: 1px; }
+.addon-sub { color: var(--muted); font-size: .84rem; }
+.addon .btn { flex: 0 0 auto; }
+@media (max-width: 599px) { .addon .btn { width: 100%; } }
+.club { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 48px; padding: 28px 30px; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--blue-100); box-shadow: var(--shadow-sm); }
+.club-copy { flex: 1 1 420px; }
+.club h3 { font-size: 1.35rem; margin-bottom: 8px; }
+.club p { margin: 0; color: var(--muted); }
+.club .eyebrow { margin-bottom: 8px; }
+.club b { color: var(--ink); }
+@media (max-width: 599px) { .club { padding: 22px 18px; margin-top: 32px; } .club .btn { width: 100%; } }
+/* without scripts the phone menu is always open, so the header must not stick and cover the page */
+@media (max-width: 899px) { html:not(.js) .site-header { position: relative; } }

@@ -37,11 +37,11 @@ def img(m):
 # images (src) and reel video files / posters (href, data-poster)
 html = re.sub(r'(src|data-poster)="((?:images|videos)/[^"]+\.(?:webp|png|jpg))"', img, html)
 html = re.sub(r'(href)="(videos/[^"]+\.mp4)"', lambda m: m.group(1) + '="' + uri(m.group(2)) + '"', html)
-html = html.replace('<link rel="stylesheet" href="styles.css?v=9">',
+html = html.replace('<link rel="stylesheet" href="styles.css?v=10">',
                     f'<link rel="icon" type="image/png" href="{uri("favicon-32.png")}">\n  <style>\n{css}\n  </style>')
 left = re.findall(r'["\' ](?:images|videos)/[\w./-]+\.(?:webp|png|jpg|mp4)', html)   # page only (main.js has example paths in comments)
 assert not left, left
-html = html.replace('<script src="main.js?v=9" defer></script>', f'<script>\n{js}\n</script>')
+html = html.replace('<script src="main.js?v=10" defer></script>', f'<script>\n{js}\n</script>')
 for p in ('privacy', 'terms', 'returns', 'shipping'):
     html = html.replace(f'href="{p}.html"', f'href="https://tilichocare.com/{p}.html"')
 html = html.replace('href="blog/"', 'href="https://tilichocare.com/blog/"')

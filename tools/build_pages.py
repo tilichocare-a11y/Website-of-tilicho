@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_chrome as C
 ROOT = C.ROOT
 analytics = C.ANALYTICS
-UPDATED = 'Last updated: 18 December 2026'
+UPDATED = 'Last updated: 21 December 2026'
 
 def page(slug, title, desc, body, noindex=False):
     robots = "\n  <meta name=\"robots\" content=\"noindex\">\n  <base href=\"/\">" if noindex else ""
@@ -88,7 +88,13 @@ PAGES = {
       <h2>Orders</h2>
       <p>Orders are placed by contacting us on WhatsApp or our other channels. An order is accepted once we confirm it with you. We may decline or cancel an order, for example if a product is out of stock or the delivery details cannot be confirmed.</p>
       <h2>Launch offer</h2>
-      <p>Our first 500 customers get 20% off the Tilicho Toilet Wand starter kit (NPR 1,440 instead of NPR 1,800). The offer ends once 500 customers have ordered. It does not apply to Scrub Heads Refills and cannot be exchanged for cash.</p>
+      <p>Our first 500 customers get 20% off the Tilicho Toilet Wand starter kit (NPR 1,559 instead of NPR 1,949). The offer ends once 500 customers have ordered. It does not apply to Scrub Heads Refills and cannot be exchanged for cash.</p>
+      <h2>Refill packs, Refill Club and add-on</h2>
+      <ul>
+        <li>Scrub Heads Refills come in packs of 8 heads (NPR 399), 24 heads (NPR 1,099) and 32 heads (NPR 1,399).</li>
+        <li><strong>Add-on offer:</strong> when you buy the Tilicho Toilet Wand, you can add one 24-head refill pack for NPR 999. It ships with your set and is a one-time offer per wand order.</li>
+        <li><strong>Refill Club:</strong> members can reorder 24-head packs for NPR 999 each, with free delivery inside the valley. We send a WhatsApp reminder when it's time to reorder. You can leave the club at any time by messaging us.</li>
+      </ul>
       <h2>Using our products safely</h2>
       <ul>
         <li>Always follow the instructions on the pack.</li>
@@ -130,7 +136,12 @@ PAGES = {
       <h2>Delivery time</h2>
       <p>Delivery time depends on your location. When you order, we'll tell you the estimated delivery date for your address.</p>
       <h2>Delivery charges</h2>
-      <p>Delivery charges depend on your location. We always confirm the charge with you before we dispatch your order.</p>
+      <ul>
+        <li><strong>32-head refill packs:</strong> free delivery anywhere in Nepal.</li>
+        <li><strong>24-head refill packs and Refill Club orders:</strong> free delivery inside the valley.</li>
+        <li><strong>A refill add-on bought with the wand</strong> ships with your set.</li>
+        <li><strong>All other orders:</strong> the charge depends on your location. We always confirm it with you before we dispatch your order.</li>
+      </ul>
       <h2>Your delivery details</h2>
       <ul>
         <li>Please give a complete address and a phone number that is reachable on the delivery day.</li>
