@@ -101,7 +101,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Box photo (hero + toilet wand shop card + JSON-LD):** `hero-box-v3-360.webp` (from `images/src/hero-box-v3.png`).
   The older `box-3d-v2` render is no longer published.
 - **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
-  `tools/build_single.py` (currently `v=9`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
+  `tools/build_single.py` (currently `v=11`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
   returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
 - **Image file names are versioned** (`box-3d-v2-*`, `box-front-v2-*`, `wand-v2-*`, `pouch-pine-v2-*`) because `_headers`
   tells browsers/Cloudflare to cache images for 30 days. When an image changes, give it a NEW name (e.g. `-v3`) in
