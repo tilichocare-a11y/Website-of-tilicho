@@ -831,3 +831,47 @@ h3, h4 { font-weight: 650; letter-spacing: -.018em; }
 @media (max-width: 599px) { .club { padding: 22px 18px; margin-top: 32px; } .club .btn { width: 100%; } }
 /* without scripts the phone menu is always open, so the header must not stick and cover the page */
 @media (max-width: 899px) { html:not(.js) .site-header { position: relative; } }
+
+/* ---------- 20% offer pop-up ---------- */
+.offer-pop { width: min(460px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 34px 28px 22px; border: 0; border-radius: 22px; background: #fff; color: var(--ink); text-align: center; box-shadow: 0 30px 80px -20px rgba(0, 20, 60, .45); overflow: auto; }
+.offer-pop::backdrop { background: rgba(10, 22, 52, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.offer-pop[open] { animation: offerIn .45s var(--ease) both; }
+.offer-pop[open]::backdrop { animation: fadeIn .35s ease both; }
+@keyframes offerIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .offer-pop[open], .offer-pop[open]::backdrop { animation: none; } }
+.offer-pop form { margin: 0; }
+.offer-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--blue); cursor: pointer; transition: background-color .25s; }
+.offer-x:hover { background: var(--blue-50); }
+.offer-x svg { width: 22px; height: 22px; }
+.offer-logo { width: 104px; margin: 0 auto 14px; }
+.offer-kicker { margin: 0 0 8px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.offer-pop:focus, .offer-pop h2:focus { outline: none; }
+.offer-pop h2 { margin: 0 0 14px; color: var(--blue); font-size: clamp(1.45rem, 5.9vw, 2.05rem); line-height: 1.12; letter-spacing: -.03em; }
+.offer-price { margin: 0 0 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; }
+.offer-price .was { font-size: 1rem; }
+.offer-price .price { font-size: 1.5rem; }
+.offer-sub { flex-basis: 100%; font-size: .86rem; color: var(--blue); opacity: .8; }
+.offer-claim { background: var(--blue); color: #fff; font-size: 1.02rem; border-radius: 12px; box-shadow: 0 10px 22px -12px rgba(0, 56, 136, .7); }
+.offer-claim:hover { background: var(--blue-700); color: #fff; }
+.offer-no { display: inline-block; min-height: 44px; margin-top: 6px; padding: 8px 18px; border: 0; background: none; color: var(--blue); font: 600 .95rem/1.2 var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0, 56, 136, .35); }
+.offer-no:hover { text-decoration-color: var(--blue); }
+.offer-fine { margin: 6px 0 0; font-size: .76rem; color: var(--muted); }
+@media (max-width: 380px) { .offer-pop { padding: 30px 20px 18px; } }
+
+/* ---------- Phone header while scrolling: logo centred, no order button (the bottom bar has it) ---------- */
+@media (max-width: 899px) {
+  .header-inner { position: relative; }
+  html.js .brand { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); transition: left .45s var(--ease), transform .45s var(--ease); }
+  html.js .brand img { transition: width .35s var(--ease); }
+  html.js .header-actions { margin-left: auto; }
+  html.js .site-header.is-scrolled .brand { left: 50%; transform: translate(-50%, -50%); }
+  .header-order { transition: opacity .3s var(--ease), visibility 0s; }
+  .site-header.is-scrolled .header-order { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease), visibility 0s .25s; }
+}
+@media (max-width: 599px) { html.js .brand { left: 16px; } }
+@media (min-width: 600px) and (max-width: 899px) { html.js .brand { left: 24px; } }
+
+/* "Send my video" on the blue card: white pill, blue text */
+.reel-share .btn-white { color: var(--blue); background: #fff; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35); }
+.reel-share .btn-white:hover { background: var(--blue-50); }

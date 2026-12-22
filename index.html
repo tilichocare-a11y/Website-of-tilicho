@@ -28,7 +28,7 @@
 
   <link rel="preload" href="fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/hero-box-v3-360.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 
   <script type="application/ld+json">
   {
@@ -446,6 +446,14 @@
         </div>
         <ul class="reel-row reveal" id="reel-row" aria-label="Video reels">
           <li class="reel-item" data-type="product">
+            <a class="reel" href="videos/reels/tilicho-launch-film.mp4" data-reel data-title="Meet the Tilicho Toilet Wand" data-name="Launch film" data-poster="videos/reels/tilicho-launch-film.webp" aria-label="Play product video: Meet the Tilicho Toilet Wand, launch film">
+              <span class="reel-media"><img src="videos/reels/tilicho-launch-film.webp" width="576" height="1024" alt="" loading="lazy" decoding="async"></span>
+              <span class="reel-tag">Launch film</span>
+              <span class="reel-play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
+              <span class="reel-cap"><b>Meet the Tilicho Toilet Wand</b><span>Scrub · toss · done · 0:20</span></span>
+            </a>
+          </li>
+          <li class="reel-item" data-type="product">
             <a class="reel" href="videos/reels/tilicho-wand-demo.mp4" data-reel data-title="Unboxing &amp; how it works" data-name="Tilicho Toilet Wand" data-poster="videos/reels/tilicho-wand-demo.webp" aria-label="Play product video: Tilicho Toilet Wand unboxing and how it works">
               <span class="reel-media"><img src="videos/reels/tilicho-wand-demo.webp" width="576" height="1024" alt="" loading="lazy" decoding="async"></span>
               <span class="reel-tag">Product video</span>
@@ -455,7 +463,7 @@
           </li>
           <li class="reel-item" data-type="review"><div class="reel reel-empty"><span class="reel-tag">Customer review</span><span class="reel-empty-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="reel-cap"><b>Customer reels coming soon</b></span></div></li>
           <li class="reel-item" data-type="review"><div class="reel reel-empty"><span class="reel-tag">Customer review</span><span class="reel-empty-ico"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span class="reel-cap"><b>Customer reels coming soon</b></span></div></li>
-          <li class="reel-item" data-type="all"><div class="reel reel-share"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>Love Tilicho?</b><span>Send us a short video review on WhatsApp and you could be featured here.</span><a class="btn btn-wa btn-sm" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20share%20a%20video%20review%20of%20my%20Tilicho%20product." target="_blank" rel="noopener" data-share-reel>Send my video</a></div></li>
+          <li class="reel-item" data-type="all"><div class="reel reel-share"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>Love Tilicho?</b><span>Send us a short video review on WhatsApp and you could be featured here.</span><a class="btn btn-white btn-sm" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20share%20a%20video%20review%20of%20my%20Tilicho%20product." target="_blank" rel="noopener" data-share-reel>Send my video</a></div></li>
         </ul>
       </div>
     </section>
@@ -668,8 +676,20 @@
     <a class="btn btn-wa" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20order%20the%20Tilicho%20Toilet%20Wand%20starter%20kit%20%28handle%2C%20caddy%20and%2016%20scrub%20heads%29%2C%20launch%20offer%20NPR%201%2C559%20%2820%25%20off%20NPR%201%2C949%29.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Order now</a>
   </div>
 
+  <!-- 20% offer pop-up: opens once (then not again for 3 days) after the visitor has scrolled and spent 4 seconds on the page -->
+  <dialog class="offer-pop" id="offer-pop" aria-labelledby="offer-pop-title" aria-describedby="offer-pop-desc">
+    <form method="dialog"><button class="offer-x" value="close" aria-label="Close offer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    <img class="offer-logo" src="images/logo-180.webp" width="180" height="100" alt="Tilicho">
+    <p class="offer-kicker">Launch offer · first 500 customers</p>
+    <h2 id="offer-pop-title" tabindex="-1" autofocus>Enjoy 20% OFF<br>your Tilicho Toilet Wand</h2>
+    <p class="offer-price" id="offer-pop-desc"><span class="was">NPR 1,949</span> <span class="price">NPR 1,559</span><span class="offer-sub">Starter kit: handle, caddy &amp; 16 scrub heads · Delivery all over Nepal</span></p>
+    <a class="btn btn-lg btn-block offer-claim" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20claim%20the%2020%25%20launch%20offer%20on%20the%20Tilicho%20Toilet%20Wand%20starter%20kit%3A%20NPR%201%2C559%20instead%20of%20NPR%201%2C949.%0AQuantity%3A%201%0AName%3A%0ADelivery%20address%3A" target="_blank" rel="noopener" data-order="claim">Claim discount</a>
+    <form method="dialog"><button class="offer-no" value="no">No thanks</button></form>
+    <p class="offer-fine">Claim opens WhatsApp with your discount message ready to send.</p>
+  </dialog>
+
   <a class="wa-float" data-link="whatsapp" href="https://wa.me/9779763615816" target="_blank" rel="noopener" aria-label="Chat with Tilicho on WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
-  <script src="main.js?v=10" defer></script>
+  <script src="main.js?v=11" defer></script>
 </body>
 </html>

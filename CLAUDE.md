@@ -19,7 +19,7 @@ Orders happen on WhatsApp (pre-filled messages), so there is no cart or checkout
 | `--blue-50` | `#eef4fc` | Pale tint for alternating section backgrounds |
 | `--blue-100` | `#dce8f8` | Light tint (illustrations, soft chips) |
 | `--red` | `#e8050f` | ONLY offers, prices, badges ("20% off") |
-| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026). Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
+| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026), except two the owner chose (22 Dec 2026): the reels "Send my video" pill is **white with blue text**, and the offer pop-up's "Claim discount" is **blue with white text**. Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
 | `--red-700` | `#c0040c` | Hover for red buttons |
 | `--ink` | `#0d1b3e` | Body text (dark navy). Never red paragraphs |
 | `--ink-soft` | `#44506a` | Secondary text |
@@ -93,7 +93,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Reels** (`#reels`, "Tilicho in real homes"): listed directly in `index.html`, one `<li class="reel-item">` per video
   (`data-type` review|product; `<a class="reel" href="videos/reels/x.mp4" data-reel data-title data-name data-poster>`;
   YouTube Short: add `data-youtube="ID"`; Instagram/TikTok link: plain link without `data-reel`). Without JS the link
-  plays the file; with JS it opens the full-screen `<dialog>` player. Current reels: `tilicho-wand-demo.mp4` (product
+  plays the file; with JS it opens the full-screen `<dialog>` player. Current reels: `tilicho-launch-film.mp4` (20 s launch film, first in the row; 720p re-encode of `images/src/reel-launch-20s-original.mp4`, cover = 2 s frame), `tilicho-wand-demo.mp4` (product
   video: unboxing & how it works, 0:36, re-encoded from `images/src/reel-wand-demo-original.mp4`). The two customer slots
   are "coming soon" placeholders + a "send us your video" card. Never add fake or unpermitted customer videos.
 - **Product images:** `box-front-v2-*` = flat box front (`box-front-v2.jpg`), `wand-v2-*` = wand in caddy
@@ -123,6 +123,12 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
   BlogPosting + Breadcrumb + FAQPage JSON-LD, a table of contents, a product box and a cited sources list. Facts must come
   from cited sources; no germ-kill or health claims about Tilicho products. After editing index.html header/footer, re-run
   build_pages.py AND build_blog.py.
+- **20% offer pop-up** (`<dialog id="offer-pop">` at the end of index.html, logic at the end of `main.js`): opens once the
+  visitor has scrolled (>120 px) AND 4 s have passed since load; not while a dialog/menu is open or a field is focused.
+  Blue text, blue "Claim discount" (WhatsApp link with the claim message, `data-order="claim"`), "No thanks", ✕, tap outside
+  closes. Remembered in `localStorage['tilicho-offer-shown']` for 3 days. No email capture (there is no backend).
+- **Phone header (≤899 px) while scrolled:** logo slides to the centre and the "Order now" button fades out (the bottom
+  buybar has the order button); back to normal at the top. Needs JS (`is-scrolled`).
 - **Announcement bar** is a CSS ticker (two copies of the list, second `aria-hidden`); pauses on hover, static with reduced motion. Edit text in that script, then re-run it.
 - `images/src/`: original images. `tools/build_images.py`: rebuilds the WebP sizes, favicons and `og-image.jpg`
   (pass the folder with rendered PDF pages `hi-1.png … hi-8.png` to rebuild the pouch/sink images).

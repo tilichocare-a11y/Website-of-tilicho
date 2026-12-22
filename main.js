@@ -57,6 +57,7 @@ var TILICHO = {
     addon: 'Hello Tilicho! I would like to order the Tilicho Toilet Wand starter kit at the launch offer NPR 1,559 (20% off NPR 1,949), ' +
       'plus the 24-head add-on for NPR 999 (total NPR 2,558).\nRefill fragrance (Blue Ocean / Scentless / Forest):\nName:\nDelivery address:',
     notify: function (x) { return 'Hello Tilicho! Please let me know when ' + x + ' is available.'; },
+    claim: 'Hello Tilicho! I would like to claim the 20% launch offer on the Tilicho Toilet Wand starter kit: NPR 1,559 instead of NPR 1,949.\nQuantity: 1\nName:\nDelivery address:',
     share: 'Hello Tilicho! I would like to share a video review of my Tilicho product.',
     dist: 'Hello Tilicho! I am interested in becoming a Tilicho distributor.\nName:\nBusiness:\nCity/District:'
   };
@@ -88,6 +89,7 @@ var TILICHO = {
   $$('[data-order="refill"]').forEach(function (a) {
     setWa(a, MSG.refill(a.getAttribute('data-pack') || '24', a.getAttribute('data-fragrance') || 'Blue Ocean'));
   });
+  $$('[data-order="claim"]').forEach(function (a) { setWa(a, MSG.claim); });
   $$('[data-order="club"]').forEach(function (a) { setWa(a, MSG.club); });
   $$('[data-order="addon"]').forEach(function (a) { setWa(a, MSG.addon); });
 
@@ -365,4 +367,37 @@ var TILICHO = {
   } else {
     $$('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  /* ---------- 20% offer pop-up ---------- */
+  (function () {
+    var pop = document.getElementById('offer-pop');
+    if (!pop || typeof pop.showModal !== 'function') return;
+    var KEY = 'tilicho-offer-shown', DAYS = 3;
+    try { var last = +localStorage.getItem(KEY); if (last && Date.now() - last < DAYS * 864e5) return; } catch (e) {}
+    var start = Date.now(), timer = null, done = false;
+    function busy() {
+      var el = document.activeElement;
+      return document.querySelector('dialog[open]') || (nav && nav.classList.contains('is-open')) ||
+        (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    }
+    function show() {
+      if (done) return;
+      var wait = 4000 - (Date.now() - start);
+      clearTimeout(timer);
+      if (wait > 0) { timer = setTimeout(show, wait); return; }
+      if (busy()) { timer = setTimeout(show, 3000); return; }
+      done = true;
+      pop.showModal();
+      try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    }
+    function onScrollOnce() {
+      if (window.scrollY < 120) return;
+      window.removeEventListener('scroll', onScrollOnce);
+      show();
+    }
+    window.addEventListener('scroll', onScrollOnce, { passive: true });
+    pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });   // tap outside the card closes it
+    var claim = pop.querySelector('.offer-claim');
+    if (claim) claim.addEventListener('click', function () { setTimeout(function () { pop.close(); }, 300); });
+  })();
 })();

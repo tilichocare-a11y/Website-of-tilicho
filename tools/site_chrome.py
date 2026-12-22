@@ -3,7 +3,7 @@ so the policy pages and the blog always match the homepage. Used by build_pages.
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = '10'   # cache-busting number for styles.css / main.js (keep in sync with index.html)
+VERSION = '11'   # cache-busting number for styles.css / main.js (keep in sync with index.html)
 SITE = 'https://tilichocare.com'
 _index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
