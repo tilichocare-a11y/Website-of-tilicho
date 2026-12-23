@@ -3,6 +3,101 @@ Rules (see CLAUDE.md): no invented reviews, awards, certifications or germ-kill 
 
 POSTS = [
 {
+'slug': 'disposable-toilet-brush-nepal',
+'title': 'Disposable Toilet Brush in Nepal: How It Works, Price and Where to Buy',
+'seo_title': 'Disposable Toilet Brush in Nepal: Price, How It Works & Where to Buy',
+'desc': 'Everything about the disposable toilet brush (toilet wand) in Nepal: how it works, pros and cons, price and cost per clean, how to choose one, and where to buy with delivery all over Nepal.',
+'cat': 'Buying guide',
+'date': '2026-12-23',
+'lead': 'A disposable toilet brush lets you clean the toilet without ever touching, rinsing or storing a dirty brush. Here is how it works, what it costs in Nepal, and what to look for before you buy one.',
+'toc': True,
+'body': '''
+<h2 id="what-is">What is a disposable toilet brush?</h2>
+<p>A disposable toilet brush is a toilet cleaning tool with a <strong>reusable handle</strong> and small <strong>disposable scrub heads</strong>. Instead of one brush that you keep for months, you use a fresh head for each clean and throw it away afterwards.</p>
+<p>You may also see it called a:</p>
+<ul>
+  <li><strong>toilet wand</strong> (the most common name),</li>
+  <li>disposable toilet scrubber,</li>
+  <li>toilet brush with replaceable heads, or</li>
+  <li>toilet cleaning wand.</li>
+</ul>
+<p>They all mean the same thing: a handle that holds a throw-away scrubbing head.</p>
+
+<h2 id="how-it-works">How does a disposable toilet brush work?</h2>
+<ol>
+  <li><strong>Click on a fresh head.</strong> Push the end of the handle into a new scrub head until it clicks.</li>
+  <li><strong>Scrub the bowl.</strong> Add your usual toilet cleaner if you like, then scrub the bowl, under the rim and the waterline.</li>
+  <li><strong>Drop the head in the bin.</strong> Press the release button and the used head falls into the bin. Your hands never touch it.</li>
+</ol>
+<p>The clean, dry handle then goes back into its storage caddy. You can watch this in our <a href="../index.html#how">how it works demo</a>.</p>
+<div class="note warn"><p><strong>Do not flush the heads.</strong> Even small heads can block pipes and septic tanks. Always put used heads in the bin.</p></div>
+
+<h2 id="pros-cons">Pros and cons (an honest look)</h2>
+<h3>Why people switch</h3>
+<ul>
+  <li><strong>A fresh head every clean.</strong> You never scrub with yesterday's dirty bristles.</li>
+  <li><strong>Nothing wet to store.</strong> A normal brush sits wet in its holder, where dirty water collects.</li>
+  <li><strong>No rinsing or disinfecting the brush.</strong> The dirty part goes in the bin.</li>
+  <li><strong>Neat and compact.</strong> The handle and heads live in one slim caddy.</li>
+</ul>
+<h3>What to keep in mind</h3>
+<ul>
+  <li><strong>Ongoing cost.</strong> You need to keep buying refill heads.</li>
+  <li><strong>Waste.</strong> Each clean uses one head that goes in the bin.</li>
+  <li><strong>Higher upfront price</strong> than a basic toilet brush.</li>
+</ul>
+<p>For a detailed side-by-side table, read <a href="toilet-brush-vs-disposable-toilet-wand.html">normal toilet brush vs disposable toilet brush</a>.</p>
+
+<h2 id="price">Disposable toilet brush price in Nepal</h2>
+<p>Here is what the Tilicho disposable toilet brush costs, so you can compare it with other options:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Pack</th><th>Price</th><th>Per head</th><th>Lasts about</th><th>Delivery</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Starter kit</strong>: handle, caddy and 16 heads</td><td>NPR 1,949<br><strong>NPR 1,559</strong> launch offer</td><td>-</td><td>6 to 7 weeks</td><td>All over Nepal</td></tr>
+    <tr><td>Refill, 8 heads</td><td>NPR 399</td><td>NPR 50</td><td>3 weeks</td><td>Charge applies</td></tr>
+    <tr><td>Refill, 24 heads</td><td>NPR 1,099</td><td>NPR 46</td><td>10 weeks</td><td>Free inside the valley</td></tr>
+    <tr><td>Refill, 32 heads</td><td>NPR 1,399</td><td>NPR 44</td><td>3 months</td><td>Free anywhere in Nepal</td></tr>
+  </tbody>
+</table>
+</div>
+<p>That works out at roughly <strong>NPR 15 to NPR 19 a day</strong> for a typical home. The launch price of NPR 1,559 (20% off) is for our first 500 customers.</p>
+
+<h2 id="choose">How to choose a disposable toilet brush</h2>
+<ul>
+  <li><strong>Refills you can actually buy.</strong> A wand is only useful if replacement heads are easy to get in Nepal. Check the refill price and delivery before you buy the handle.</li>
+  <li><strong>A hands-free release button</strong>, so you never touch the used head.</li>
+  <li><strong>A storage caddy</strong> that keeps the handle and spare heads tidy.</li>
+  <li><strong>A handle long enough</strong> to reach under the rim comfortably.</li>
+  <li><strong>Fragrance options</strong>, including a scentless choice if anyone at home dislikes strong smells.</li>
+  <li><strong>Clear disposal instructions.</strong> The pack should say whether heads can be flushed. Tilicho heads cannot: they go in the bin.</li>
+</ul>
+
+<h2 id="use-safely">Using it safely</h2>
+<ul>
+  <li>Use one toilet cleaner at a time and never mix bleach with other cleaners. See <a href="cleaning-products-you-should-never-mix.html">cleaning products you should never mix</a>.</li>
+  <li>Keep a bin with a lid near the toilet for used heads.</li>
+  <li>Wash your hands after cleaning, even though you didn't touch the head.</li>
+  <li>For a full routine, follow our <a href="how-to-clean-a-toilet.html">step-by-step toilet cleaning guide</a>.</li>
+</ul>
+
+<h2 id="where-to-buy">Where to buy a disposable toilet brush in Nepal</h2>
+<p>You can order the <a href="../index.html">Tilicho disposable toilet brush</a> directly on our website: tap <strong>Order on WhatsApp</strong>, send the ready-made message, and we confirm your order and delivery date. We deliver <strong>all over Nepal</strong>, and refill heads come in Blue Ocean, Scentless or Forest fragrance.</p>
+''',
+'faq': [
+  ('What is the difference between a toilet wand and a disposable toilet brush?', 'There is no real difference. "Toilet wand" and "disposable toilet brush" are two names for the same tool: a reusable handle with disposable scrub heads.'),
+  ('How much is a disposable toilet brush in Nepal?', 'The Tilicho starter kit costs NPR 1,949, or NPR 1,559 with the launch offer for our first 500 customers. Refill heads cost from NPR 399 for 8.'),
+  ('Can you flush disposable toilet brush heads?', 'Tilicho heads must not be flushed. Put used heads in the bin to avoid blocked pipes and septic tanks.'),
+  ('How long does a pack of heads last?', 'With a few cleans a week, the 16 heads in the starter kit usually last about 6 to 7 weeks, and a 32-head refill about 3 months.'),
+],
+'sources': [
+  ("Tom's Guide: How often should you change your toilet brush to keep it hygienic?", 'https://www.tomsguide.com/home/how-often-should-you-change-your-toilet-brush-to-keep-it-hygienic'),
+  ('Ideal Home: How to clean a toilet brush', 'https://www.idealhome.co.uk/house-manual/cleaning/how-to-clean-a-toilet-brush'),
+  ('Health Canada: Never mix bleach with other cleaning products', 'https://recalls-rappels.canada.ca/en/alert-recall/reduce-your-risk-toxic-gases-never-mix-bleach-other-cleaning-products'),
+],
+},
+
+{
 'slug': 'how-to-clean-a-toilet',
 'title': 'How to Clean a Toilet Properly: A Step-by-Step Guide',
 'seo_title': 'How to Clean a Toilet Properly (Step-by-Step Guide)',
@@ -42,7 +137,7 @@ POSTS = [
 <p>Flushing throws tiny water droplets into the air, called a "toilet plume". Researchers have found that closing the lid reduces this spray but does not stop it completely, because droplets can still escape through the gap under the seat. Closing the lid is still a good habit.</p>
 
 <h3>5. Deal with your scrubber</h3>
-<p>A toilet brush must be rinsed in the clean flush water, shaken off, and left to dry before it goes back in its holder. Disinfect it regularly. If you use a toilet wand with disposable heads, simply drop the used head <strong>in the bin</strong>. Never flush scrub heads, because they can block your pipes.</p>
+<p>A toilet brush must be rinsed in the clean flush water, shaken off, and left to dry before it goes back in its holder. Disinfect it regularly. If you use a <a href="disposable-toilet-brush-nepal.html">disposable toilet brush</a> (toilet wand), simply drop the used head <strong>in the bin</strong>. Never flush scrub heads, because they can block your pipes.</p>
 
 <h3>6. Take off your gloves and wash your hands</h3>
 <p>Wash your gloves or leave them to dry, then wash your hands with soap for at least 20 seconds.</p>
@@ -108,7 +203,7 @@ POSTS = [
 
 <h2 id="toilet-brush">How often should you replace a toilet brush?</h2>
 <p>Cleaning experts usually say <strong>every six to twelve months</strong> if you rinse and disinfect the brush regularly, and around <strong>every three months</strong> if you only rinse it. Replace it straight away if you see mould, discoloured or falling-out bristles, or a smell that stays after cleaning.</p>
-<p>This is one reason some families switch to a toilet wand with disposable heads: you use a fresh head each time and there is no wet brush to keep. We compare both in <a href="toilet-brush-vs-disposable-toilet-wand.html">toilet brush vs disposable toilet wand</a>.</p>
+<p>This is one reason some families switch to a <a href="disposable-toilet-brush-nepal.html">disposable toilet brush</a> (toilet wand): you use a fresh head each time and there is no wet brush to keep. We compare both in <a href="toilet-brush-vs-disposable-toilet-wand.html">toilet brush vs disposable toilet wand</a>.</p>
 
 <h2 id="make-it-easy">How to make the routine easy</h2>
 <ul>
@@ -133,9 +228,9 @@ POSTS = [
 
 {
 'slug': 'toilet-brush-vs-disposable-toilet-wand',
-'title': 'Toilet Brush vs Disposable Toilet Wand: Which Is Better for Your Home?',
-'seo_title': 'Toilet Brush vs Disposable Toilet Wand: Honest Comparison',
-'desc': 'An honest comparison of a regular toilet brush and a disposable toilet wand: hygiene, cost per clean, ease of use, storage and waste, to help you choose.',
+'title': 'Toilet Brush vs Disposable Toilet Brush (Toilet Wand): Which Is Better?',
+'seo_title': 'Normal vs Disposable Toilet Brush: Honest Comparison',
+'desc': 'An honest comparison of a regular toilet brush and a disposable toilet brush (toilet wand): hygiene, cost per clean, ease of use, storage and waste, to help you choose.',
 'cat': 'Buying guide',
 'date': '2026-12-18',
 'updated': '2026-12-21',
@@ -152,8 +247,8 @@ POSTS = [
   <li>replace it every six to twelve months, or about every three months if you only rinse it.</li>
 </ul>
 
-<h2 id="wand">The disposable toilet wand</h2>
-<p>A toilet wand has a reusable handle and small disposable scrub heads. You click a fresh head onto the handle, scrub the bowl, and then press a button to drop the used head into the bin. Your hands never touch the head, and there is no wet brush to store.</p>
+<h2 id="wand">The disposable toilet brush (toilet wand)</h2>
+<p>A disposable toilet brush, usually called a toilet wand, has a reusable handle and small disposable scrub heads. You click a fresh head onto the handle, scrub the bowl, and then press a button to drop the used head into the bin. Your hands never touch the head, and there is no wet brush to store.</p>
 <p>The trade-offs are honest ones: you need to keep buying refill heads, and each head becomes waste. Used heads must go <strong>in the bin, never down the toilet</strong>.</p>
 
 <h2 id="compare">Side-by-side comparison</h2>

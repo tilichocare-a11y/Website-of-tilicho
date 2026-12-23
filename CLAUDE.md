@@ -81,6 +81,16 @@ All refill packs come in **Blue Ocean, Scentless or Forest**.
 (address: also replace the hidden fallback text `[Your address], Nepal` in index.html). If the phone number changes, update `main.js` AND the
 static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `tools/build_pages.py`.
 
+## SEO (search terms)
+- People search for **"disposable toilet brush"** as well as "toilet wand". Keep both names on the page: title
+  ("Disposable Toilet Brush in Nepal | Tilicho Toilet Wand"), the hero H1 keyword line (`.h1-kicker`), image alt text,
+  section headings, FAQ and JSON-LD (`alternateName`, `category: Toilet brushes`, FAQPage). Related terms used naturally:
+  toilet brush with replaceable heads, disposable toilet scrubber, replacement / refill heads, toilet brush price in Nepal.
+  Don't keyword-stuff; write for people first.
+- Landing article for that search: `blog/disposable-toilet-brush-nepal.html` (first entry in `tools/blog_posts.py`),
+  linked from the homepage FAQ and from other posts.
+- One FAQ item is in Nepali (`lang="ne"`) for Nepali-language searches.
+
 ## Content rules
 - Do NOT invent customer reviews, awards, certifications, or product claims (e.g. "kills 99% germs").
 - The reviews section exists in `index.html` with the `hidden` attribute; only enable with real reviews.
@@ -101,7 +111,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Box photo (hero + toilet wand shop card + JSON-LD):** `hero-box-v3-360.webp` (from `images/src/hero-box-v3.png`).
   The older `box-3d-v2` render is no longer published.
 - **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
-  `tools/build_single.py` (currently `v=11`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
+  `tools/build_single.py` (currently `v=12`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
   returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
 - **Image file names are versioned** (`box-3d-v2-*`, `box-front-v2-*`, `wand-v2-*`, `pouch-pine-v2-*`) because `_headers`
   tells browsers/Cloudflare to cache images for 30 days. When an image changes, give it a NEW name (e.g. `-v3`) in

@@ -875,3 +875,6 @@ h3, h4 { font-weight: 650; letter-spacing: -.018em; }
 /* "Send my video" on the blue card: white pill, blue text */
 .reel-share .btn-white { color: var(--blue); background: #fff; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35); }
 .reel-share .btn-white:hover { background: var(--blue-50); }
+
+/* SEO: keyword line inside the hero H1, styled like the eyebrow it replaced */
+.h1-kicker { display: block; margin-bottom: 14px; line-height: 1.4; font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }

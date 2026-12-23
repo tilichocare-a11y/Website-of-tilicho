@@ -79,7 +79,7 @@ def cta():
   <img src="{P}images/wand-v2-240.webp" width="240" height="885" alt="Tilicho Toilet Wand in its storage caddy" loading="lazy">
   <div>
     <h2>Never touch a dirty toilet brush again</h2>
-    <p>The Tilicho Toilet Wand: click on a fresh scrub head, clean, then press to drop it in the bin. Starter kit with handle, caddy and 16 heads.</p>
+    <p>The Tilicho Toilet Wand is a disposable toilet brush: click on a fresh scrub head, clean, then press to drop it in the bin. Starter kit with handle, caddy and 16 heads.</p>
     <p class="price-line"><span class="was">NPR 1,949</span> <span class="price">NPR 1,559</span> <span class="save-tag">20% off</span></p>
     <div class="btns">
       <a class="btn btn-wa" href="{WAND_LINK}" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Order on WhatsApp</a>
