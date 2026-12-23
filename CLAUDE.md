@@ -82,14 +82,15 @@ All refill packs come in **Blue Ocean, Scentless or Forest**.
 static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `tools/build_pages.py`.
 
 ## SEO (search terms)
-- People search for **"disposable toilet brush"** as well as "toilet wand". Keep both names on the page: title
-  ("Disposable Toilet Brush in Nepal | Tilicho Toilet Wand"), the hero H1 keyword line (`.h1-kicker`), image alt text,
-  section headings, FAQ and JSON-LD (`alternateName`, `category: Toilet brushes`, FAQPage). Related terms used naturally:
+- People search for **"disposable toilet brush"** as well as "toilet wand". Owner (23 Dec 2026): **"toilet wand" is the main
+  name**, used much more often; "disposable toilet brush" appears only in a few key spots: title
+  ("Tilicho Toilet Wand | Disposable Toilet Brush in Nepal"), meta description, the hero H1 keyword line (`.h1-kicker`),
+  one image alt, the first FAQ answer and JSON-LD (`alternateName`, `category: Toilet brushes`, FAQPage). Related terms used naturally:
   toilet brush with replaceable heads, disposable toilet scrubber, replacement / refill heads, toilet brush price in Nepal.
   Don't keyword-stuff; write for people first.
 - Landing article for that search: `blog/disposable-toilet-brush-nepal.html` (first entry in `tools/blog_posts.py`),
   linked from the homepage FAQ and from other posts.
-- One FAQ item is in Nepali (`lang="ne"`) for Nepali-language searches.
+- The homepage FAQ has exactly **5 questions** (owner request); keep it short. FAQPage JSON-LD must match them.
 
 ## Content rules
 - Do NOT invent customer reviews, awards, certifications, or product claims (e.g. "kills 99% germs").
