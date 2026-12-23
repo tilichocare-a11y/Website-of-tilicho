@@ -84,7 +84,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 ## SEO (search terms)
 - People search for **"disposable toilet brush"** as well as "toilet wand". Owner (23 Dec 2026): **"toilet wand" is the main
   name**, used much more often; "disposable toilet brush" appears only in a few key spots: title
-  ("Tilicho Toilet Wand | Disposable Toilet Brush in Nepal"), meta description, the hero H1 keyword line ,
+  ("Tilicho Toilet Wand | Disposable Toilet Brush in Nepal"), meta description,
   one image alt, the first FAQ answer and JSON-LD (`alternateName`, `category: Toilet brushes`, FAQPage). Related terms used naturally:
   toilet brush with replaceable heads, disposable toilet scrubber, replacement / refill heads, toilet brush price in Nepal.
   Don't keyword-stuff; write for people first.
