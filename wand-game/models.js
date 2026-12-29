@@ -94,6 +94,26 @@ function makeWand() {
   const g = new T.Group(); g.add(lower, upper); upper.position.y = LOW; shadow(g);
   return { g, lower, upper, slider, latch, windowHole, prongs, tip, head: null };
 }
+/* ---- the old way: bristle brush with the same interface as the wand, and its wet holder ---- */
+function makeBrush() {
+  const lower = new T.Group(), upper = new T.Group(), slider = new T.Group(), g = new T.Group(), plastic = mat(0xdedacd, .5), bend = y => -.62 * y * y;
+  mesh(loft([[-.012, .008, .008, .008], [.0, .012, .012, .012], [.075, .012, .012, .012], [.095, .008, .008, .008], [.2, .0068, .0068, .0068], [LOW, .0085, .0085, .0085]], { rows: 24 }), plastic, 0, 0, 0, lower);
+  const n = 1500, bristle = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .75 }), im = new T.InstancedMesh(new T.CylinderGeometry(.00055, .0008, 1, 4), bristle, n), o = new T.Object3D(), clean = [], c = new T.Color();
+  for (let i = 0; i < n; i++) {               // tufts that spread out and splay a little, as a used brush does
+    const t = (i + .5) / n, a = Math.round(i * 2.39996 / .2618) * .2618 + (Math.random() - .5) * .16, y = -.01 + t * .088, tilt = (t - .5) * -.9 + (Math.random() - .5) * .34, L = .027 * (1 - .28 * Math.abs(t - .45) * 2) * (.86 + Math.random() * .2);
+    const d = V(Math.cos(a), -tilt * .8, Math.sin(a)).normalize(); o.position.set(Math.cos(a) * .009, y, Math.sin(a) * .009).addScaledVector(d, L / 2); o.quaternion.setFromUnitVectors(V(0, 1, 0), d); o.scale.set(1.5, L, 1.5); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    clean.push(c.setHSL(.12, .16, .74 + Math.random() * .1).clone()); im.setColorAt(i, clean[i]);
+  }
+  lower.add(im); const mud = [new T.Color(0x6b4b20), new T.Color(0x8a6a34), new T.Color(0x4f3a1c)];
+  const dirty = k => { for (let i = 0; i < n; i++) im.setColorAt(i, c.copy(clean[i]).lerp(mud[i % 3], clamp(k * (.55 + (i * 7 % 10) / 14), 0, .92))); im.instanceColor.needsUpdate = true; };
+  mesh(loft([[0, .0095, .0095, .0095], [.02, .0135, .0135, .0135], [.08, .0148, .0146, .0146, 0, bend(.08)], [.15, .0146, .0142, .0142, 0, bend(.15)], [.185, .011, .009, .009, 0, bend(.185)], [.196, .005, .004, .004, 0, bend(.196)]], { rows: 24 }), plastic, 0, 0, 0, upper);
+  g.add(lower, upper); upper.position.y = LOW; shadow(g); dirty(.35); return { g, lower, upper, slider, head: null, dirty };
+}
+function makeHolder() {
+  const g = new T.Group(), pl = mat(0xd9d5c8, .5), C = (y, r) => [y, r, r, r];
+  mesh(loft([C(0, .062), C(.01, .064), C(.05, .054), C(.13, .058), C(.136, .06)], { rows: 10, capB: false }), pl, 0, 0, 0, g); mesh(loft([C(.136, .06), C(.137, .055), C(.12, .053), C(.02, .048)], { capA: false }), mat(0xa99b7c, .8), 0, 0, 0, g);
+  const w = mesh(new T.CircleGeometry(.053, 32).rotateX(-Math.PI / 2), new T.MeshPhysicalMaterial({ color: 0x5a4a22, roughness: .08, clearcoat: 1 }), 0, .085, 0, g); shadow(g); w.castShadow = false; return g;
+}
 const SCENTS = { blue: { foam: 0x56c5f5, line: 0x0b84c6 }, none: { foam: 0xf4faff, line: 0x9fb2c6 }, forest: { foam: 0x74dba0, line: 0x1d8a4f } };
 const hexSec = (y, r) => [y, r, r * .92, r * .92];
 function hexPad(r, h, seg = 84) {              // rounded hexagon cushion with enough vertices for real displacement

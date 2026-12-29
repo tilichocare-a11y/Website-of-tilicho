@@ -7,13 +7,17 @@ const LEVELS = [
   { germs: 6, move: 0, dirt: .75, time: 75 },
   { germs: 9, move: .035, dirt: 1, time: 60 },
   { germs: 13, move: .07, dirt: 1.35, time: 60 },
-  { germs: 10, move: .05, dirt: 1.1, time: 60, squat: true }
+  { germs: 10, move: .05, dirt: 1.1, time: 60, squat: true },
+  { germs: 8, move: .03, dirt: 1.1, time: 60, versus: true, toss: 1 }     // old brush first, then the ToiletWand
 ];
 const TEXT = {
   en: {
-    title: 'ToiletWand simulator', intro: 'Guests in ten minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['First clean', 'Guests are coming', 'Festival deep clean', 'Squat toilet'], best: 'Best', loading: 'Setting up the bathroom',
+    title: 'ToiletWand simulator', intro: 'Guests in ten minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['First clean', 'Guests are coming', 'Festival deep clean', 'Squat toilet', 'Old brush vs ToiletWand'], best: 'Best', loading: 'Setting up the bathroom',
     move: 'Tap the button to walk, or drag to move freely.', keys: 'W A S D works too.',
     call: ['Ring ring', 'Phone', 'Aama is calling.', 'Answer the phone'], skip: 'Skip', sound: 'Best with sound on', names: { asha: 'Asha', aama: 'Aama' },
+    versus: 'Old problem, Tilicho solution', oldGo: 'Take the old brush', oldBack: 'Put the brush back', stuck: 'Stuck!', drip: 'Drip!', problem: 'Old problem', solution: 'Tilicho solution',
+    old: ['Old problem', 'Old brush', 'The brush waits in its wet holder.', ''], scrubO: ['Old problem', 'Scrub', 'Scrub with the old brush and watch the bristles.', 'Switch view'], back: ['Old problem', 'Now what?', 'The brush is wet and dirty. Carry it back to the holder.', ''], swap: ['Same toilet, same stains', 'Tilicho way', 'Now clean it again with the ToiletWand.', ''],
+    vs: [['', 'Old brush', 'ToiletWand'], ['After scrubbing', 'The brush stays dirty', 'Used head goes in the bin'], ['Storage', 'Wet brush in a holder', 'Clean handle in the caddy'], ['Next time', 'Same brush again', 'A fresh head']],
     box: ['3-in-1 starter kit', 'Unbox', 'Your Tilicho kit is on the counter.', 'Open the box'],
     lock: ['Two parts, one click', 'Lock', 'Drag the top half onto the lower half. Push until the latch clicks.', 'Do it for me'],
     load: ['A fresh head', 'Click', 'Drag down to press the wand onto a scrub head.', 'Do it for me'], loadGo: 'Get a fresh head',
@@ -29,9 +33,12 @@ const TEXT = {
     offer: 'Now do it at home', kit: 'Wand, storage caddy and 16 scrub heads. Delivery all over Nepal.', order: 'Order on WhatsApp', orCall: 'or call', visit: 'tilichocare.com', left: 'heads left', scents: { blue: 'Blue Ocean', none: 'Scentless', forest: 'Forest' }, scentNote: 'Try a fragrance. All three come as refill packs.'
   },
   ne: {
-    title: 'ToiletWand सिमुलेटर', intro: 'दश मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पहिलो सफाइ', 'पाहुना आउँदैछन्', 'चाडपर्वको सफाइ', 'स्क्वाट टोइलेट'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
+    title: 'ToiletWand सिमुलेटर', intro: 'दश मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पहिलो सफाइ', 'पाहुना आउँदैछन्', 'चाडपर्वको सफाइ', 'स्क्वाट टोइलेट', 'पुरानो ब्रस vs ToiletWand'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
     move: 'हिँड्न बटन थिच्नुहोस्, वा स्क्रिनमा तान्नुहोस्।', keys: 'W A S D पनि चल्छ।',
     call: ['फोन आयो', 'हेलो!', 'आमाको फोन आयो।', 'फोन उठाउनुहोस्'], skip: 'छोड्नुहोस्', sound: 'आवाज खोलेर खेल्नुहोस्', names: { asha: 'आशा', aama: 'आमा' },
+    versus: 'पुरानो समस्या, Tilicho समाधान', oldGo: 'पुरानो ब्रस लिनुहोस्', oldBack: 'ब्रस फेरि राख्नुहोस्', stuck: 'टाँसियो!', drip: 'चुहियो!', problem: 'पुरानो समस्या', solution: 'Tilicho समाधान',
+    old: ['पुरानो समस्या', 'पुरानो ब्रस', 'ब्रस भिजेको होल्डरमै बसेको छ।', ''], scrubO: ['पुरानो समस्या', 'रगडौं', 'पुरानो ब्रसले रगड्नुहोस्, अनि ब्रस हेर्नुहोस्।', 'दृश्य बदल्नुहोस्'], back: ['पुरानो समस्या', 'अब के गर्ने?', 'ब्रस भिजेको र फोहोर छ। होल्डरमा फर्काउनुहोस्।', ''], swap: ['उही टोइलेट, उही दाग', 'Tilicho तरिका', 'अब ToiletWand ले फेरि सफा गरौं।', ''],
+    vs: [['', 'पुरानो ब्रस', 'ToiletWand'], ['रगडेपछि', 'ब्रस फोहोरै रहन्छ', 'प्रयोग भएको हेड डस्टबिनमा'], ['भण्डारण', 'भिजेको ब्रस होल्डरमा', 'सफा ह्यान्डल क्याडीमा'], ['अर्को पटक', 'उही ब्रस फेरि', 'नयाँ हेड']],
     box: ['३-इन-१ स्टार्टर किट', 'बक्स खोलौं', 'तपाईंको Tilicho किट काउन्टरमा छ।', 'बक्स खोल्नुहोस्'],
     lock: ['दुई भाग, एक क्लिक', 'जोडौं', 'माथिल्लो भाग तानेर तल्लो भागमा क्लिक आवाज नआएसम्म घुसाउनुहोस्।', 'आफैं जोड्नुहोस्'],
     load: ['नयाँ स्क्रब हेड', 'क्लिक', 'वान्डलाई तल तानेर स्क्रब हेडमा थिच्नुहोस्।', 'आफैं जोड्नुहोस्'], loadGo: 'नयाँ हेड लिनुहोस्',

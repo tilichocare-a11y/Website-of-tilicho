@@ -93,6 +93,8 @@ h1{font:400 clamp(32px,5vw,52px)/1.08 Anton,Mukta,sans-serif;margin:0 0 6px;text
 p{margin:0}
 #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
 #levels button{min-height:72px;padding:8px;border-radius:14px;background:#0d46b2;font-weight:700;font-size:14px;line-height:1.2}
+#levels button:nth-child(5){grid-column:1/-1;min-height:54px}
+#hud.old #lg,#hud.old #gm,#hud.old #lt,#hud.old #tm{display:none}
 #levels small{display:block;font-weight:500;font-size:13px;margin-top:3px}
 #start{width:100%}
 #end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px;align-items:center}
@@ -112,6 +114,11 @@ p{margin:0}
 #order{width:100%}
 .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-size:14px;font-weight:700;margin-top:10px}
 .alt a{padding:4px 0}
+.versus .nums{display:none}
+#vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:14px;line-height:1.25;color:var(--navy);background:#fff;border-radius:14px;overflow:hidden}
+#vs th,#vs td{padding:7px 10px;text-align:left;vertical-align:top;border-top:1px solid #d6e4f7}
+#vs tr:first-child th{border:0;font-weight:800;background:#e4e8ef}#vs tr:first-child th:last-child{background:#ffd21f}
+#vs th[scope=row]{font-weight:700;width:27%}#vs td:last-child{font-weight:700;background:#eef5ff}
 .acts{display:flex;gap:10px;margin-top:14px}
 .acts button{flex:1;min-height:48px;border-radius:14px;background:#0d46b2;font-weight:700}
 .acts #next{background:#fff;color:var(--navy)}
@@ -122,7 +129,7 @@ p{margin:0}
 #play{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}#go{grid-row:auto;grid-column:auto;width:100%}#go.quiet{min-height:44px}
 #word{display:inline-block;margin:0 0 0 10px;font-size:30px;vertical-align:middle}#pill{vertical-align:middle}#hint{font-size:14px;min-height:40px}
 #home,#end{grid-template-columns:minmax(0,1fr);gap:10px}
-#end{max-height:66dvh;overflow-y:auto;padding-bottom:4px}#stars svg{width:34px;height:34px}.nums b{font-size:24px}.acts{margin-top:10px}#offer{padding:12px 14px}
+.versus #stars{display:none}#vs{margin-top:6px;font-size:13px}#vs th,#vs td{padding:5px 8px}#end{max-height:66dvh;overflow-y:auto;padding-bottom:4px}#stars svg{width:34px;height:34px}.nums b{font-size:24px}.acts{margin-top:10px}#offer{padding:12px 14px}
 #levels{grid-template-columns:repeat(2,minmax(0,1fr))}#levels button{font-size:14px;min-height:54px}#hud{width:170px}#scents{gap:6px}#scents span{width:100%}#scents button{padding:0 10px;font-size:13px}#scents button::before{margin-right:5px}
 }
 @media(max-height:480px){#play{min-height:0}#word{font-size:26px}#hint{font-size:13px}#logo{width:80px}}
@@ -144,24 +151,24 @@ p{margin:0}
   <svg id="wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C180-8 330 4 520 20S860 38 1000 8V40H0z" fill="#8fd3f7"/><path d="M0 24C180 4 340 14 520 28S860 42 1000 18V41H0z" fill="#1257d6"/></svg>
   <section id="play" class="in" hidden><div><span id="pill"></span><div id="word"></div><p id="hint" aria-live="polite"></p></div><button id="go" type="button"></button><div id="scents" hidden></div></section>
   <section id="home" class="in"><div><h1 id="hTitle">ToiletWand simulator</h1><p id="hIntro">Unbox it, click it together, scrub, and never touch the dirty part.</p></div><div><div id="levels"></div><button id="start" class="cta" type="button">Play</button><p id="sndNote">Best with sound on</p><p id="credit">Nepali voices built from Google's <a href="https://www.openslr.org/43/" target="_blank" rel="noopener">OpenSLR 43</a> data, CC BY-SA 4.0</p></div></section>
-  <section id="end" class="in" hidden><div><h1 id="rTitle"></h1><ul id="stars"></ul><div class="nums"><div><b id="rScore"></b><span id="rScoreL"></span></div><div><b>0</b><span id="rTouchL"></span></div><div><b id="rHeads"></b><span id="rHeadsL"></span></div></div><div class="acts"><button id="back" type="button"></button><button id="next" type="button"></button></div></div>
+  <section id="end" class="in" hidden><div><h1 id="rTitle"></h1><ul id="stars"></ul><div class="nums"><div><b id="rScore"></b><span id="rScoreL"></span></div><div><b>0</b><span id="rTouchL"></span></div><div><b id="rHeads"></b><span id="rHeadsL"></span></div></div><table id="vs" hidden></table><div class="acts"><button id="back" type="button"></button><button id="next" type="button"></button></div></div>
   <div id="offer"><h2 id="oTitle"></h2><p id="oKit"></p><p class="price"><b id="oNow"></b><s id="oWas"></s></p><a id="order" class="cta" target="_blank" rel="noopener"></a><div class="alt"><span id="oCall"></span><a id="site" target="_blank" rel="noopener"></a></div></div></section>
 </footer>
-<script src="assets/textures.js?v=1"></script>
+<script src="assets/textures.js?v=2"></script>
 <script>document.getElementById('splash').src = ART.full;</script>
-<script src="assets/engine.js?v=1"></script>
-<script src="assets/light.js?v=1"></script>
-<script src="assets/materials.js?v=1"></script>
-<script src="assets/human.js?v=1"></script>
-<script src="assets/sounds.js?v=1"></script>
-<script src="assets/voice-en.js?v=1"></script>
-<script src="assets/voice-ne.js?v=1"></script>
-<script src="config.js?v=1"></script>
-<script src="dialogue.js?v=1"></script>
-<script src="models.js?v=1"></script>
-<script src="character.js?v=1"></script>
-<script src="audio.js?v=1"></script>
-<script src="render.js?v=1"></script>
-<script src="game.js?v=1"></script>
+<script src="assets/engine.js?v=2"></script>
+<script src="assets/light.js?v=2"></script>
+<script src="assets/materials.js?v=2"></script>
+<script src="assets/human.js?v=2"></script>
+<script src="assets/sounds.js?v=2"></script>
+<script src="assets/voice-en.js?v=2"></script>
+<script src="assets/voice-ne.js?v=2"></script>
+<script src="config.js?v=2"></script>
+<script src="dialogue.js?v=2"></script>
+<script src="models.js?v=2"></script>
+<script src="character.js?v=2"></script>
+<script src="audio.js?v=2"></script>
+<script src="render.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

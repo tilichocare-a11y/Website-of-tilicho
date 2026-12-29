@@ -143,7 +143,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Announcement bar** is a CSS ticker (two copies of the list, second `aria-hidden`); pauses on hover, static with reduced motion. Edit text in that script, then re-run it.
 - **Old game address** (`game/index.html`): the first game was removed (owner request, 29 Dec 2026). The page only redirects to `/wand-game/`,
   because `/game/` was made for the Instagram bio.
-- **Tilicho Wand Game** (`wand-game/`, live at `/wand-game/`): the realistic, voiced 3D game (English/Nepali, 4 levels). Owner (29 Dec 2026):
+- **Tilicho Wand Game** (`wand-game/`, live at `/wand-game/`): the realistic, voiced 3D game (English/Nepali, 5 levels; level 5 is "Old brush vs ToiletWand": old problem, then Tilicho solution, ending in a factual comparison table, `vs` in `config.js`). Owner (29 Dec 2026):
   linked from the home page with a single "Play Tilicho Wand Game" button in `#how` (`.game-link`); the owner asked for the button only, no picture card.
   Self-contained; own fonts in `wand-game/fonts/`. Prices, phone and WhatsApp text are in `wand-game/config.js`: update them when the offer
   changes. Bump `?v=N` on the scripts in `wand-game/index.html` when any of its JS changes. Keep the Nepali voice credit on its start screen (CC BY-SA 4.0).

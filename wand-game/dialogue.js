@@ -29,5 +29,12 @@ const LINES = {
   "start2":  {"who": "asha", "mood": "shock", "en": "Guests are coming. I have one minute!", "ne": "पाहुना आउँदैछन्। एक मिनेट मात्र छ!"},
   "start3":  {"who": "asha", "mood": "smile", "en": "Festival cleaning day. Let's make it shine.", "ne": "चाडपर्व आयो। बाथरुम टल्काऔं!"},
   "start4":  {"who": "asha", "mood": "smile", "en": "Squat toilet? No problem. Same wand.", "ne": "स्क्वाट टोइलेट? केही छैन। यही वान्डले हुन्छ।"},
-  "scent":   {"who": "asha", "mood": "happy", "en": "Mmm, smells so fresh.", "ne": "आहा, कति मिठो बास्ना।"}
+  "scent":   {"who": "asha", "mood": "happy", "en": "Mmm, smells so fresh.", "ne": "आहा, कति मिठो बास्ना।"},
+  "start5":  {"who": "asha", "mood": "smile", "en": "Old brush, or Tilicho? Let's try both.", "ne": "पुरानो ब्रस कि तिलिचो? दुवै चलाएर हेरौं।"},
+  "old1":    {"who": "asha", "mood": "yuck", "en": "First, the old brush. Look, it sits in dirty water.", "ne": "पहिले पुरानो ब्रस। हेर त, फोहोर पानीमै बसेको छ।"},
+  "old2":    {"who": "asha", "mood": "yuck", "en": "Eww. The dirt sticks to the brush.", "ne": "छ्या! फोहोर त ब्रसमै टाँसियो।"},
+  "old3":    {"who": "asha", "mood": "shock", "en": "Oh no, it's dripping on my floor!", "ne": "ओहो! भुइँभरि पानी चुहियो!"},
+  "old4":    {"who": "asha", "mood": "yuck", "en": "And back it goes, wet and dirty. Every single time.", "ne": "अनि भिजेको, फोहोर ब्रस फेरि यहीं राख्ने। सधैं यस्तै।"},
+  "sol1":    {"who": "asha", "mood": "happy", "en": "Enough of that. Now, the Tilicho way.", "ne": "अब पुग्यो। अब तिलिचोको तरिका!"},
+  "sol2":    {"who": "asha", "mood": "happy", "en": "No dirty brush to keep. That's the difference.", "ne": "फोहोर ब्रस राख्नै पर्दैन। फरक यही हो।"}
 };

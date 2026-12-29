@@ -16,7 +16,7 @@ const sky = new T.DirectionalLight(0xbfe0ff, .55); sky.position.set(-1.3, 2.2, -
 const hemi = new T.HemisphereLight(0xe6f2ff, 0xc9b9a0, .35); scene.add(hemi);
 const ROOM = makeRoom(scene), phone = ROOM.phone; progress(.45); await breathe();
 
-const POS = { toilet: V(.35, 0, -1.2), caddy: V(-.36, 0, -1.3), bin: V(1.12, 0, -1.12), counter: V(-1.15, .863, -1.4) };
+const POS = { toilet: V(.35, 0, -1.2), caddy: V(-.36, 0, -1.3), bin: V(1.12, 0, -1.12), old: V(.73, 0, -1.26), counter: V(-1.15, .863, -1.4) };
 const western = Object.assign(makeToilet(), { squat: false, top: .42, stand: V(-.03, 0, -.78), hip: .77, lean: .42, reach: .98, near: [[.45, 1.14, -.78], [.35, .28, -1.13]], far: [[.78, 1.3, -.5], [.27, .43, -1.12]] });
 const squat = Object.assign(makeSquat(), { squat: true, top: .2, stand: V(.06, 0, -.7), hip: .68, lean: .8, reach: .72, near: [[.48, .95, -.82], [.34, .08, -1.2]], far: [[.86, 1.22, -.52], [.25, .3, -1.14]] });
 let toilet = western; for (const t of [western, squat]) { t.g.position.copy(POS.toilet); scene.add(t.g); } squat.g.visible = false;
@@ -24,7 +24,7 @@ const fit = () => { toilet = LEVELS[level].squat ? squat : western; western.g.vi
 const bin = makeBin(); bin.position.copy(POS.bin); scene.add(bin);
 const box = makeBox(); box.g.position.copy(POS.counter).add(V(-.12, 0, .02)); box.g.rotation.y = .12; scene.add(box.g);
 const caddy = makeCaddy(16); caddy.g.scale.setScalar(.001); scene.add(caddy.g);
-const wand = makeWand(); scene.add(wand.g);
+const tilicho = makeWand(), brush = makeBrush(), holder = makeHolder(); scene.add(tilicho.g, brush.g, holder); let wand = tilicho;     // wand: whatever is in the hand
 const kitUpper = V(), kitQ = new T.Quaternion();
 progress(.6); await breathe(); const me = makePlayer(scene); me.onStep = () => sfx.step(); progress(.8); await breathe();
 const marker = new T.Group(); scene.add(marker);
@@ -40,7 +40,8 @@ const paper = pool(140, new T.PlaneGeometry(1, .6), new T.MeshStandardMaterial({
 const col = h => new T.Color(h), rnd = (a = 1) => (Math.random() - .5) * 2 * a;
 const spark = (p, n = 10, r = .1, s = .022) => { for (let i = 0; i < n; i++) sparks.add(p.clone().add(V(rnd(r), rnd(r), rnd(r * .6))), V(rnd(.08), .06 + Math.random() * .1, rnd(.05)), s * (.5 + Math.random()), .5 + Math.random() * .7, col([0xffffff, 0x9be7ff, 0xffffff][i % 3])); };
 const confetti = p => { if (calm) return; for (let i = 0; i < 130; i++) paper.add(p.clone().add(V(rnd(.5), rnd(.15), rnd(.3))), V(rnd(.9), 1.2 + Math.random() * 1.6, rnd(.7)), .018 + Math.random() * .016, 2.4 + Math.random() * 1.6, col([0xe11b22, 0x1257d6, 0xffffff, 0x35c3f3, 0xffc91f][i % 5]), 2.3, 5); };
-const pops = $('pops'), say = (txt, p, big) => { const e = document.createElement('b'), q = p.clone().project(cam); e.textContent = txt; e.style.left = clamp((q.x + 1) * 50, 14, 86) + '%'; e.style.top = clamp((1 - q.y) * 50, 14, 88) + '%'; if (big) e.className = 'big'; pops.append(e); setTimeout(() => e.remove(), big ? 1500 : 900); };
+const pops = $('pops'), say = (txt, p, big) => { const e = document.createElement('b'), q = p.clone().project(cam); e.textContent = txt; e.style.left = clamp((q.x + 1) * 50, 14, 86) + '%'; e.style.top = clamp((1 - q.y) * 50, 14, 88) + '%'; if (big) e.className = 'big'; pops.append(e); { const half = e.offsetWidth / 2 + 14, w = pops.clientWidth; e.style.left = clamp(parseFloat(e.style.left) / 100 * w, Math.min(half, w / 2), Math.max(w - half, w / 2)) + 'px'; }     // keep long words on screen
+  setTimeout(() => e.remove(), big ? 1500 : 900); };
 
 /* ================= timing helpers ================= */
 const jobs = new Set(); let now = 0;
@@ -87,8 +88,9 @@ const ray = new T.Raycaster(), hit = V();
 let card = null;
 const show = (key, goText, extra = '') => { card = [key, goText, extra]; const t = L[key]; $('pill').textContent = t[0]; $('word').textContent = t[1]; $('hint').textContent = t[2]; const g = goText === undefined ? t[3] : goText ? L[goText] : ''; $('go').textContent = g; $('go').hidden = !g; $('go').className = extra; $('play').hidden = false; $('home').hidden = $('end').hidden = true; dock.className = ''; $('scents').hidden = key !== 'load'; };
 const hint = t => { $('hint').textContent = t; };
+const TOLD = () => LEVELS[level].versus;
 const STEPS = ['call', 'box', 'lock', 'load', 'scrub', 'flush', 'toss'];
-const step = k => { const a = level && stepsSkipped ? STEPS.slice(3) : STEPS; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
+const step = k => { const b = level && stepsSkipped ? STEPS.slice(3) : STEPS, a = TOLD() ? ['old', 'back', ...b.filter(s => s !== 'call')] : b; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
 let stepsSkipped = false;
 
 /* ================= dialogue: voice, subtitles, lip sync, expression ================= */
@@ -102,7 +104,7 @@ async function talk(id) {
 let resting = 'calm'; const chat = id => { if (!speaking && !spoken.has(id)) talk(id); }, hush = () => { lineNo++; speaking = false; me.talk = null; $('sub').hidden = true; Sound.stopVoice(); };
 
 /* ================= walking ================= */
-const STAND = { phone: V(-.84, 0, -.76), box: V(-1.12, 0, -.74), caddy: V(-.46, 0, -.76), toilet: V(-.03, 0, -.78), bin: V(.74, 0, -.7) };
+const STAND = { old: V(.62, 0, -.74), phone: V(-.84, 0, -.76), box: V(-1.12, 0, -.74), caddy: V(-.46, 0, -.76), toilet: V(-.03, 0, -.78), bin: V(.74, 0, -.7) };
 const turn = (d, dt, k = 9) => { let a = d - me.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); me.yaw += a * (1 - Math.exp(-dt * k)); return Math.abs(a); };
 const BOUNDS = p => { p.x = clamp(p.x, -1.6, 1.55); p.z = clamp(p.z, -.8, 1.7); };
 async function walkTo(spot, faceP) {
@@ -161,6 +163,7 @@ const add = (n, p, t) => { S.score += n; if (p) say(t || '+' + n, p, !!t); };
 const hud = () => { $('cl').style.width = Math.min(100, cleaned / DONE * 100) + '%'; $('clT').textContent = Math.min(100, Math.floor(cleaned / DONE * 100)) + '%'; $('gm').textContent = S.killed + '/' + LEVELS[level].germs; const r = Math.max(0, Math.ceil(LEVELS[level].time - S.time)); $('tm').textContent = '0:' + String(r % 60).padStart(2, '0').replace(/^/, '') ; if (r >= 60) $('tm').textContent = '1:' + String(r - 60).padStart(2, '0'); $('tm').className = r < 11 ? 'low' : ''; };
 
 function resetWorld(first) {
+  setOld(false);
   W.grip = .455; me.Rq = me.Lq = null;
   jobs.clear(); mode = null; act = null; Object.assign(S, { score: 0, killed: 0, time: 0, perfect: false, combo: 0 }); S.germs.forEach(g => scene.remove(g.o)); S.germs = [];
   if (wand.head) { wand.lower.remove(wand.head); wand.head = null; } wand.slider.position.y = 0; W.carry = false; W.k = 0; me.wL = me.wR = 0; me.lean = 0; me.hip = .87; me.look = null; me.speed = 0; $('hud').hidden = true; pops.innerHTML = '';
@@ -254,11 +257,11 @@ const chips = () => { $('scents').hidden = false; $('scents').innerHTML = `<span
 /* ---- step: scrub ---- */
 let close = true;
 const scrubView = () => close ? view(...toilet.near, 5) : view(...toilet.far, 4);
-async function stepScrub() {
-  const sk = toilet.squat ? 'scrubS' : 'scrub', tip = L[sk][2]; step('scrub'); show(sk, 'scrubGo'); me.look = POS.toilet.clone().add(V(0, toilet.top, 0)); await walkTo(STAND.toilet, V(.3, 0, -1.3)); show(sk, undefined, 'quiet'); $('hud').hidden = false; resting = 'focus'; talk('scrub1'); W.carry = false; W.k = 16; W.grip = .455; scrubView(); tw(.5, k => { me.lean = toilet.lean * k; me.hip = lerp(.87, toilet.hip, k); });
+async function stepScrub(old) {
+  const sk = old ? 'scrubO' : toilet.squat ? 'scrubS' : 'scrub', tip = L[sk][2]; step(old ? 'old' : 'scrub'); show(sk, 'scrubGo'); me.look = POS.toilet.clone().add(V(0, toilet.top, 0)); await walkTo(STAND.toilet, V(.3, 0, -1.3)); show(sk, undefined, 'quiet'); $('hud').hidden = false; resting = 'focus'; $('hud').className = old ? 'old' : ''; if (!old) talk('scrub1'); W.carry = false; W.k = 16; W.grip = .455; scrubView(); tw(.5, k => { me.lean = toilet.lean * k; me.hip = lerp(.87, toilet.hip, k); });
   let u = .6, v = .35, tu = u, tv = v, lastP = bowlW(u, v), speed = 0, warned = false, tipT = 0; const lv = LEVELS[level], n = V(), rep = () => { act = () => { close = !close; scrubView(); rep(); }; }; rep(); hud();
   await new Promise(done => mode = { tick(dt) {
-    S.time += dt; if (!warned && S.time > lv.time) { warned = true; if (level === 1) { sfx.bell(); hint(L.guests); wait(.9).then(() => talk('late')); } else sfx.bad(); }
+    if (!old) S.time += dt; if (!warned && S.time > lv.time) { warned = true; if (level === 1) { sfx.bell(); hint(L.guests); wait(.9).then(() => talk('late')); } else sfx.bad(); }
     const a = axis(), using = ptr.down || a.lengthSq() > 0;
     if (a.lengthSq()) { tu += a.x * dt * .28 * (Math.sin(tu * 6.283) > 0 ? -1 : 1); tv = clamp(tv + a.z * dt * .5 * (Math.sin(tu * 6.283) > .2 ? -1 : 1), .13, .66); }
     else if (ptr.down || !ptr.touch) {
@@ -272,19 +275,21 @@ async function stepScrub() {
     const wob = using ? Math.sin(now * 42) * .0022 * clamp(speed * 3, 0, 1) : 0, base = p.clone().addScaledVector(n, using ? .024 : .05), hand = me.shoulder(1).clone().lerp(POS.toilet.clone().add(V(-.12, toilet.reach, .3)), .55), dir = hand.sub(base).normalize().lerp(UP, .25).addScaledVector(n, .12); place(base.add(V(wob, wob, 0)), dir, V(.3, .2, 1));
     Sound.scrub(speed, using && speed > .03);
     if (using && mv > .0006) {
-      const was = cleaned; wipe(((u % 1) + 1) % 1, v, clamp(mv / .035, .03, .6)); S.score += Math.round((cleaned - was) * 1000);
+      const was = cleaned; wipe(((u % 1) + 1) % 1, v, clamp(mv / .035, .03, .6)); if (!old) S.score += Math.round((cleaned - was) * 1000); else { brush.dirty(.35 + clamp(cleaned * 1.7, 0, .65)); if (Math.random() < clamp(speed, 0, .5)) bubbles.add(p, V(rnd(.35), .35 + Math.random() * .4, rnd(.3) + .1), .003 + Math.random() * .003, .7, col(0x7a5a28), 2.6); }
       if (Math.random() < clamp(speed * 1.6, 0, .9)) { const c = Math.random() < .5 ? 0xffffff : SCENTS[scent].foam; bubbles.add(p.clone().addScaledVector(n, .012).add(V(rnd(.045), rnd(.02), rnd(.045))), n.clone().multiplyScalar(.04 + Math.random() * .08).add(V(0, .05, 0)), .004 + Math.random() * .009, .5 + Math.random() * .8, col(c), .12); }
       if (Math.random() < .2) buzz(3);
       for (let i = 0; i < 5; i++) if (Math.random() < clamp(speed * 2, 0, .9)) { const du = rnd(.045) / circ(v), dv = rnd(.055), q = bowlW(u + du, clamp(v + dv, .08, .68)), r = .0018 + Math.random() ** 2 * .0058; suds.add(q.addScaledVector(n, r * .35), V(0, -.0012 - Math.random() * .002, 0), r, 7 + Math.random() * 9, col(Math.random() < .3 ? SCENTS[scent].foam : 0xffffff).lerp(col(0xffffff), .55)); }
-      if (cleaned > .4) chat('scrub2');
+      if (cleaned > .4 && !old) chat('scrub2'); if (old && cleaned > .18) chat('old2');
     }
     S.comboT -= dt; if (S.comboT < 0) S.combo = 0;
-    for (const g of S.germs) if (!g.dead && using) { const q = bowlW(g.u, g.v); if (q.distanceTo(p) < .058) { g.dead = true; S.killed++; S.combo++; S.comboT = 2.2; sfx.pop(S.combo); if (S.combo === 3) chat('germ3'); else if (S.killed === 1) chat('germ1'); else if (S.killed === lv.germs) chat('germ2'); add(100 * S.combo, q, '+' + 100 * S.combo + (S.combo > 1 ? ' ×' + S.combo : '')); for (let i = 0; i < 9; i++) bubbles.add(q, V(rnd(.3), Math.random() * .35, rnd(.3)), .005 + Math.random() * .005, .5, g.o.userData.body.material.color, .9); const s0 = g.o.scale.x; tw(.16, k => g.o.scale.setScalar(s0 * (1 + k * .7) * (k < 1 ? 1 : 0)), t => t).then(() => scene.remove(g.o)); } }
-    toilet.water.material.color.lerp(col(CLEAR), dt * .22 * clamp(speed, 0, 1)); { const st = toilet.water.userData.uStir; st.value = lerp(st.value, using ? clamp(speed * (.35 + v), 0, .8) : 0, 1 - Math.exp(-dt * 3)); } dimTo(cleaned * .8); hud();
+    for (const g of S.germs) if (!g.dead && using) { const q = bowlW(g.u, g.v); if (old) { if (q.distanceTo(p) < .06) stick(g, q); } else if (q.distanceTo(p) < .058) { g.dead = true; S.killed++; S.combo++; S.comboT = 2.2; sfx.pop(S.combo); if (S.combo === 3) chat('germ3'); else if (S.killed === 1) chat('germ1'); else if (S.killed === lv.germs) chat('germ2'); add(100 * S.combo, q, '+' + 100 * S.combo + (S.combo > 1 ? ' ×' + S.combo : '')); for (let i = 0; i < 9; i++) bubbles.add(q, V(rnd(.3), Math.random() * .35, rnd(.3)), .005 + Math.random() * .005, .5, g.o.userData.body.material.color, .9); const s0 = g.o.scale.x; tw(.16, k => g.o.scale.setScalar(s0 * (1 + k * .7) * (k < 1 ? 1 : 0)), t => t).then(() => scene.remove(g.o)); } }
+    toilet.water.material.color.lerp(col(CLEAR), dt * .22 * clamp(speed, 0, 1)); { const st = toilet.water.userData.uStir; st.value = lerp(st.value, using ? clamp(speed * (.35 + v), 0, .8) : 0, 1 - Math.exp(-dt * 3)); } if (!old) dimTo(cleaned * .8); hud(); if (old && cleaned > .5) { mode = null; done(); }
     tipT += dt; if (cleaned > .72 && tipT > 1.2) { tipT = 0; let top = 0; for (let i = 0; i < GU * 4; i++) top += grid[i]; if (top > GU * .6) { hint(toilet.squat ? L.edge : L.rim); chat(toilet.squat ? 'edge' : 'rim'); } let m = 0, q = -1; for (let i = 0; i < grid.length; i++) { const z = grid[i] + Math.random() * .3; if (grid[i] > .3 && z > m) { m = z; q = i; } } if (q >= 0) spark(bowlW((q % GU + .5) / GU, V0 + ((q / GU | 0) + .5) / GV * (V1 - V0)), 3, .01, .02); }
     if (cleaned >= DONE && (S.killed === lv.germs || S.time > lv.time)) { mode = null; done(); } else if (cleaned >= DONE && tipT > .9) { tipT = 0; hint(`${L.germs}: ${lv.germs - S.killed}`); S.germs.filter(g => !g.dead).forEach(g => spark(bowlW(g.u, g.v), 2, .02)); }
   } });
-  act = null; $('go').hidden = true; Sound.scrub(0, false); resting = 'smile'; cleaned = 1; hud();
+  act = null; $('go').hidden = true; Sound.scrub(0, false);
+  if (old) { $('hud').hidden = true; resting = 'yuck'; W.k = 7; place(V(.05, .62, -.84), V(-.2, 1, .25)); await tw(.5, k => { me.lean = toilet.lean * (1 - k); me.hip = lerp(toilet.hip, .87, k); }); W.carry = true; return; }
+  resting = 'smile'; cleaned = 1; hud();
   const c = POS.toilet.clone().add(V(0, toilet.top, 0)); sfx.sparkle(); talk('shine'); say(L.sparkle, c, true); spark(c, 26, .2, .03); W.k = 7; place(V(-.1, .58, -.86), V(-.2, 1, .25)); await tw(.6, k => { toilet.dirt.m.material.opacity = 1 - k; }); S.germs.forEach(g => { if (!g.dead) scene.remove(g.o); });
 }
 /* ---- step: flush ---- */
@@ -316,12 +321,44 @@ async function stepFlush() {
   await tw(2.9, (e, k) => { const s = Math.sin(k * Math.PI); toilet.swirl.rotation.y = k * k * 26; toilet.swirl.material.opacity = s * .22; toilet.foam.m.material.opacity = .95 * clamp(1 - k * 1.7, 0, 1); toilet.water.position.y = WATER_Y + Math.sin(k * 6.2832) * .028; toilet.water.scale.set(.086 + Math.sin(k * 6.2832) * .014, 1, .11 + Math.sin(k * 6.2832) * .016); toilet.water.material.color.copy(c0).lerp(col(CLEAR), k); toilet.water.userData.uSpin.value = s * (1 + k * 3); toilet.water.userData.uStir.value = s; rinse(k); if (k < .7) for (let i = 0; i < 3; i++) { const u = Math.random(); wet.copy(bowlW(u, .06 + k * .7)); bubbles.add(wet, V(0, -.28, 0), .004 + Math.random() * .005, .45, col(0xdff5ff), .5); } }, t => t);
   toilet.water.userData.uSpin.value = 0; toilet.water.userData.uStir.value = .12; dimTo(1); sfx.sparkle(); for (let i = 0; i < 9; i++) spark(bowlW(i / 9, .2), 2, .02, .034); add(150, POS.toilet.clone().add(V(0, .45, 0))); await wait(.7); tw(.4, k => { me.lean = .55 * (1 - k); me.hip = .77 + .1 * k; }); W.carry = true; await wait(.3);
 }
+/* ---- "old brush vs ToiletWand": the old problem first ---- */
+const puddles = new T.Group(), PUD = new T.CircleGeometry(1, 20).rotateX(-Math.PI / 2), PUDM = new T.MeshPhysicalMaterial({ color: 0x4a3514, roughness: .05, clearcoat: 1, transparent: true, opacity: .8, depthWrite: false }); scene.add(puddles);
+const OLDTOP = V(0, .05, 0), oldDock = () => { W.hold = false; const p = POS.old.clone().add(OLDTOP); brush.g.position.copy(p); brush.g.quaternion.copy(basis(V(-.05, 1, .06), V(0, 0, 1))); W.p.copy(p); W.q.copy(brush.g.quaternion); };
+function setOld(on) {
+  for (const g of [...brush.lower.children]) if (g.userData.germ) brush.lower.remove(g);
+  puddles.clear(); PUDM.opacity = .8; brush.g.visible = holder.visible = on; brush.g.scale.setScalar(1); holder.scale.setScalar(1); holder.position.copy(POS.old); brush.dirty(.35); wand = on ? brush : tilicho; if (on) { oldDock(); tilicho.g.visible = caddy.g.visible = false; }
+}
+function stick(g, q) {                           // germs cling to the bristles and come along
+  g.dead = true; sfx.drip(); Sound.play('plop', { v: .5, rate: 1.5 }); say(L.stuck, q); const o = g.o, a = Math.random() * 6.3; brush.lower.attach(o); o.userData.germ = true; const p0 = o.position.clone(), p1 = V(Math.cos(a) * .034, .004 + Math.random() * .06, Math.sin(a) * .034), s = o.scale.x; tw(.25, k => { o.position.lerpVectors(p0, p1, k); o.scale.setScalar(s * (1 - .25 * k)); }); chat('old2');
+}
+function puddle(p, r) { const m = mesh(PUD, PUDM, p.x, .0035 + puddles.children.length * .00002, p.z, puddles); m.receiveShadow = true; tw(.3, k => m.scale.set(r * k, 1, r * k * (.8 + (puddles.children.length % 3) * .15)), out); }
+function dripping() {                            // drops fall from the brush while it is carried
+  let t = .1, n = 0, on = true; const j = () => { if (!on) return jobs.delete(j); if (now < t) return; t = now + .09 + Math.random() * .1; const p = V(rnd(.02), -.01, rnd(.02)).applyQuaternion(brush.g.quaternion).add(brush.g.position), h = Math.max(.05, p.y), fall = Math.sqrt(2 * h / 6);
+    bubbles.add(p, V(0, 0, 0), .0055, fall, col(0x7a5f2c), 6); const q = p.clone(); wait(fall).then(() => { puddle(q.clone().add(V(rnd(.05), 0, rnd(.05))), .014 + Math.random() ** 2 * .03); sfx.drip(); if (n++ % 6 === 1) say(L.drip, q.setY(.05)); }); }; jobs.add(j); return () => { on = false; };
+}
+async function stepOld() {
+  const top = POS.old.clone().add(OLDTOP); step('old'); show('old', 'oldGo'); me.look = POS.old.clone().add(V(0, .3, 0)); wait(.9).then(() => say(L.problem, POS.old.clone().add(V(0, .75, 0)), true));
+  await walkTo(STAND.old, POS.old); while (speaking) await wait(.1); view([1.34, 1.02, -.36], [.66, .33, -1.2], 4); talk('old1'); tw(.45, k => { me.lean = .26 * k; me.hip = .87 - .04 * k; });
+  W.p.copy(brush.g.position); W.q.copy(brush.g.quaternion); W.grip = .455; me.Rq = brush.g.quaternion; brush.g.updateMatrixWorld(true); me.R.copy(gripWorld(brush.upper, W.grip - LOW, true)); await grab(1, .5); W.hold = true; W.k = 6;
+  Sound.play('gurgle', { v: .5, rate: 1.3 }); place(top.clone().add(V(-.02, .27, .03)), V(-.1, 1, .16)); for (let i = 0; i < 14; i++) { await wait(.11); bubbles.add(brush.g.position.clone().add(V(rnd(.02), -.01, rnd(.02))), V(0, -.1, 0), .0055, .3, col(0x7a5f2c), 6); if (i % 3 === 0) sfx.drip(); }
+  while (speaking) await wait(.1); tw(.4, k => { me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); W.carry = true;
+  await stepScrub(true);
+  step('back'); show('back', 'oldBack'); const stop = dripping(); wait(.9).then(() => { hush(); talk('old3'); }); me.look = POS.old.clone(); const way = walkTo(STAND.old, POS.old); view([1.3, 1.2, .62], [.32, .42, -.8], 4); await way; while (speaking) await wait(.1);
+  view([1.34, 1.02, -.36], [.66, .33, -1.2], 4); W.carry = false; W.k = 8; tw(.45, k => { me.lean = .26 * k; me.hip = .87 - .04 * k; }); place(top.clone().add(V(-.01, .22, .02)), V(-.05, 1, .06), V(0, 0, 1)); await wait(.55); talk('old4'); place(top, V(-.05, 1, .06), V(0, 0, 1)); await wait(.35); stop(); sfx.plop(); for (let i = 0; i < 12; i++) bubbles.add(top.clone().add(V(rnd(.04), .09, rnd(.04))), V(rnd(.25), .4 + Math.random() * .3, rnd(.25)), .004 + Math.random() * .003, .6, col(0x7a5f2c), 3);
+  for (let i = 0; i < 7; i++) puddle(POS.old.clone().add(V(Math.cos(i * .9) * .11, 0, Math.sin(i * .9) * .11)), .014 + Math.random() * .022); oldDock(); tw(.5, k => { me.wR = 1 - k; me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); await wait(.6); while (speaking) await wait(.1);
+}
+async function stepSwap(first) {                 // same toilet, same stains, new tool
+  show('swap', ''); follow(); resting = 'happy'; me.look = null; talk('sol1'); sfx.whoosh(); await tw(.55, k => { brush.g.scale.setScalar(1 - k * .999); holder.scale.setScalar(1 - k * .999); PUDM.opacity = .8 * (1 - k); }); spark(POS.old.clone().add(V(0, .2, 0)), 22, .16, .03); sfx.sparkle(); setOld(false); soilPreview();
+  view([.5, 1.5, .75], [.05, .55, -1.2], 3); say(L.solution, V(.05, 1.15, -1), true); sfx.chime();
+  if (!first) { docked(); const c = POS.caddy, d = DOCK.p(); caddy.g.visible = wand.g.visible = true; const lift = k => { const y = (1 - k) * .5; caddy.g.position.set(c.x, y, c.z); caddy.g.scale.setScalar(.2 + .8 * k); wand.g.position.copy(d).setY(d.y + y); wand.g.scale.setScalar(.2 + .8 * k); }; await tw(.6, lift, out); docked(); sfx.thud(); spark(c.clone().add(V(0, .4, .1)), 18, .16); }
+  await wait(.7); while (speaking) await wait(.1);
+}
 /* ---- step: press the release over the bin ---- */
 async function stepToss() {
   step('toss'); $('hud').hidden = true; show('toss', 'tossGo'); me.look = POS.bin.clone().add(V(0, .3, 0)); await walkTo(STAND.bin, POS.bin); W.carry = false; W.k = 12; view([1.62, 1.42, -.12], [1.0, .56, -1.1], 4); tw(.4, k => { me.lean = .16 * k; }); talk('toss1');
   const c = POS.bin.clone().add(V(0, .47, 0)); let ok = false;
   while (!ok) {
-    show('toss', undefined, 'release'); let x = 0, t = 1.2; act = null; const sp = 1.7 + level * .45;
+    show('toss', undefined, 'release'); let x = 0, t = 1.2; act = null; const sp = 1.7 + (LEVELS[level].toss ?? level) * .45;
     const rel = pressed(); mode = { tick(dt) { t += dt; x = Math.sin(t * sp) * .25; place(c.clone().add(V(x, .03 * Math.abs(x) * 4, 0)), V(-x * .5 - .1, 1, .32), V(.2, 0, 1)); $('go').classList.toggle('good', Math.abs(wand.g.position.x - POS.bin.x) < .1); }, down() { press(); } };
     await rel; mode = null; const X = wand.g.position.x - POS.bin.x; ok = Math.abs(X) < .115; $('go').hidden = true;
     const s0 = wand.slider.position.y; tw(.1, k => { wand.slider.position.y = lerp(s0, -.024, k); }); sfx.release(); const h = wand.head; scene.attach(h); wand.head = null; const p0 = h.position.clone(), r0 = h.rotation.clone(), y1 = ok ? .13 : .03, dur = .42;
@@ -339,7 +376,7 @@ async function stepStore() {
   const yw = Math.atan2(-(b.x - a.x), -(b.z - a.z)); await tw(1.15, (e, k) => { me.pos.lerpVectors(a, b, e); me.speed = k < .9 ? 1.15 : 0; turn(k < .8 ? yw : 0, 1 / 60, 9); }, t => t); me.speed = 0; me.yaw = 0;
   W.carry = false; W.k = 9; tw(.35, k => { me.lean = .24 * k; }); place(DOCK.p().add(V(0, .2, .04)), DOCK.y, V(0, 0, 1)); await wait(.4); place(DOCK.p(), DOCK.y, V(0, 0, 1)); await wait(.35); sfx.thud(); talk('store'); docked(); spark(DOCK.p().add(V(0, .35, 0)), 12, .12); me.look = null; await tw(.4, k => { me.wR = 1 - k; me.lean = .24 * (1 - k); });
   view([.12, 1.5, 1.6], [-.13, .95, -.9], 2.6); const y0 = me.yaw, p0 = me.pos.clone(); await tw(.7, k => { me.yaw = lerp(y0, Math.PI * 1.06, k); me.speed = Math.sin(k * Math.PI) * .7; me.pos.lerpVectors(p0, V(-.02, 0, -.42), k); }); me.speed = 0; me.look = shot.p.clone(); resting = me.mood = 'happy';
-  me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); sfx.bell(); await wait(.5); resting = 'happy'; await talk('end1'); wait(.4).then(() => talk('end2'));
+  me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); sfx.bell(); await wait(.5); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); wait(.4).then(() => talk('end2'));
 }
 function finish() { document.body.classList.remove('playing');
   const lv = LEVELS[level], ok = [true, S.killed >= lv.germs, S.time <= lv.time], n = ok.filter(Boolean).length; S.score += Math.max(0, Math.round((lv.time - S.time) * 10)); const rec = S.score > (best[level] || 0); if (rec) { best[level] = S.score; store.set('best', best); }
@@ -349,13 +386,15 @@ let endState = null;
 const STAR = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2c2 13 7 19 22 22-15 3-20 9-22 22C22 33 17 27 2 24 17 21 22 15 24 2z"/></svg>';
 function drawEnd() {
   const { ok, n, rec } = endState; $('play').hidden = $('home').hidden = true; $('end').hidden = false; dock.className = 'tall'; $('rTitle').textContent = L.result[n - 1]; $('stars').innerHTML = [L.starDone, L.starGerm, L.starTime].map((t, i) => `<li class="${ok[i] ? 'on' : ''}">${STAR}<span>${t}</span></li>`).join('');
+  $('end').classList.toggle('versus', !!TOLD()); $('vs').hidden = !TOLD(); $('vs').innerHTML = L.vs.map((r, i) => `<tr>${r.map((t, j) => i && j ? `<td>${t}</td>` : `<th scope="${i ? 'row' : 'col'}">${t}</th>`).join('')}</tr>`).join('');
   $('rScore').textContent = S.score.toLocaleString('en-US'); $('rScoreL').textContent = L.score + (rec ? ', ' + L.newbest.toLowerCase() : ''); $('rTouchL').textContent = L.touched; $('rHeads').textContent = S.heads; $('rHeadsL').textContent = L.left;
   $('oTitle').textContent = L.offer; $('oKit').textContent = L.kit; $('oNow').textContent = SHOP.price; $('oWas').textContent = SHOP.was; $('order').textContent = L.order; $('order').href = SHOP.order; $('oCall').textContent = L.orCall + ' ' + SHOP.phone; $('site').textContent = L.visit; $('site').href = SHOP.site; $('next').textContent = level < LEVELS.length - 1 ? L.next : L.again; $('back').textContent = L.home;
 }
 let running = false, played = false;
 async function play(lv) {
   if (running) return; running = true; Sound.unlock(); sfx.chime(); Sound.preload(lang, Object.keys(LINES));  level = lv; const first = !played; stepsSkipped = !first; trash.splice(0).forEach(h => scene.remove(h)); if (S.heads < 1) S.heads = 16; resetWorld(first); me.pos.set(.1, 0, 1.35); me.yaw = 0; camYaw = 0; $('home').hidden = $('end').hidden = true; document.body.classList.add('playing');
-  if (first) { await stepCall(); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk('start' + (lv + 1))); await stepLoad(true); }
+  if (TOLD()) { setOld(true); wait(.4).then(() => talk('start5')); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
+  else if (first) { await stepCall(); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk('start' + (lv + 1))); await stepLoad(true); }
   await stepScrub(); await stepFlush(); await stepToss(); await stepStore(); finish(); running = false;
 }
 function home() {
@@ -363,7 +402,7 @@ function home() {
   wand.g.visible = true; wand.windowHole.visible = false; wand.latch.position.z = .0128; W.hold = true; W.k = 0; W.grip = .4; me.wR = 1; const hd = wand.head = makeHead('blue'); hd.position.y = -.013; hd.userData.stud.visible = false; wand.lower.add(hd);
   mode = { tick() { const s = Math.sin(now * 1.8); place(me.pos.clone().add(V(-.46 - s * .02, .92, .33)), V(.1 + s * .05, 1, -.22), V(-.35, 0, 1)); } }; $('steps').hidden = true; $('play').hidden = $('end').hidden = true; $('home').hidden = false; dock.className = 'tall'; drawHome();
 }
-function drawHome() { $('sndNote').textContent = L.sound; $('hTitle').textContent = L.title; $('hIntro').textContent = L.intro; $('start').textContent = L.play; $('levels').innerHTML = L.levels.map((t, i) => `<button id="level-${i}" aria-pressed="${i === level}">${t}<small>${best[i] ? L.best + ' ' + best[i].toLocaleString('en-US') : LEVELS[i].germs + ' ' + L.germs.toLowerCase()}</small></button>`).join(''); L.levels.forEach((_, i) => $('level-' + i).onclick = () => { level = i; soilPreview(); drawHome(); $('level-' + i).focus();  sfx.tap(); }); }
+function drawHome() { $('sndNote').textContent = L.sound; $('hTitle').textContent = L.title; $('hIntro').textContent = L.intro; $('start').textContent = L.play; $('levels').innerHTML = L.levels.map((t, i) => `<button id="level-${i}" aria-pressed="${i === level}">${t}<small>${best[i] ? L.best + ' ' + best[i].toLocaleString('en-US') : LEVELS[i].versus ? L.versus : LEVELS[i].germs + ' ' + L.germs.toLowerCase()}</small></button>`).join(''); L.levels.forEach((_, i) => $('level-' + i).onclick = () => { level = i; soilPreview(); drawHome(); $('level-' + i).focus();  sfx.tap(); }); }
 const soilPreview = () => { fit(); S.germs.forEach(g => scene.remove(g.o)); S.germs = []; soil(LEVELS[level].dirt); seedGerms(); };
 $('start').onclick = () => play(level); $('next').onclick = () => play(Math.min(LEVELS.length - 1, level + 1)); $('back').onclick = () => { mode = null; home(); };
 const drawTop = () => { $('snd').setAttribute('aria-pressed', Sound.on); $('lang').textContent = lang === 'en' ? 'नेपाली' : 'English'; document.documentElement.lang = lang; $('lc').textContent = L.clean; $('lg').textContent = L.germs; $('lt').textContent = L.time; };
@@ -383,6 +422,6 @@ function frame(ms) {
 marker.visible = false; $('logo').src = ART.logo; drawTop(); me.update(.016, 0); size(); home(); cp.copy(shot.p); cl.copy(shot.l);
 await Promise.race([Promise.all([...texOf.all, document.fonts?.ready]), new Promise(r => setTimeout(r, 8000))]); progress(.9); await breathe(); const seen = new Set(); scene.traverse(o => { const m = o.material; if (m && !seen.has(m) && m.envMapIntensity !== undefined) { seen.add(m); m.envMapIntensity *= .7; } });
 for (const t of [western, squat]) t.g.visible = true; rdr.compile(scene, cam); fit(); progress(1);
-window.TILICHO = { S, me, cam, wand, caddy, POS, GFX, Sound, spoken, talk, clean: () => cleaned, setPlayed: v => played = v, busy: () => !!mode };   // handy for debugging
+window.TILICHO = { S, me, cam, get wand() { return wand; }, caddy, POS, GFX, Sound, spoken, talk, clean: () => cleaned, setPlayed: v => played = v, busy: () => !!mode };   // handy for debugging
 last = performance.now(); requestAnimationFrame(frame); setTimeout(() => { $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 700); }, 250);
 })().catch(e => { console.error(e); const l = document.getElementById('load'); if (l) l.querySelector('p').textContent = 'This phone or browser cannot show 3D. Please try Chrome or Safari.'; });
