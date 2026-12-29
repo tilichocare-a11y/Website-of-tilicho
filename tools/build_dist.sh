@@ -11,6 +11,8 @@ cp index.html 404.html privacy.html terms.html returns.html shipping.html styles
 cp images/*.webp dist/images/
 mkdir -p dist/fonts && cp fonts/*.woff2 fonts/*.txt dist/fonts/
 [ -d blog ] && cp -r blog dist/blog
+# the toilet wand game (own page at /game/, not linked from the home page)
+[ -d game ] && cp -r game dist/game
 # product videos and reels (if any were added), without the README notes
 if [ -d videos ]; then
   find videos -type f ! -name 'README.txt' | while read -r f; do

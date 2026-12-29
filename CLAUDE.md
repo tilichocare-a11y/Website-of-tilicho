@@ -141,6 +141,10 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Phone header (≤899 px) while scrolled:** logo slides to the centre and the "Order now" button fades out (the bottom
   buybar has the order button); back to normal at the top. Needs JS (`is-scrolled`).
 - **Announcement bar** is a CSS ticker (two copies of the list, second `aria-hidden`); pauses on hover, static with reduced motion. Edit text in that script, then re-run it.
+- **Game** (`game/`, live at `/game/`): "Guests are coming", a 3D game about using the toilet wand. Made for the Instagram bio.
+  Owner (29 Dec 2026): keep it a separate page and do NOT link it from the home page. Self-contained (own font, three.js, sounds);
+  it does not use styles.css or main.js. The win screen shows the starter kit price (NPR 1,559 / 1,949): update `game/index.html`
+  when the offer changes. Bump `?v=N` on its scripts when `brand.js`, `sound.js` or `people.js` change.
 - `images/src/`: original images. `tools/build_images.py`: rebuilds the WebP sizes, favicons and `og-image.jpg`
   (pass the folder with rendered PDF pages `hi-1.png … hi-8.png` to rebuild the pouch/sink images).
 - `sitemap.xml`, `robots.txt`, `site.webmanifest`, `_headers` (cache rules for Netlify/Cloudflare Pages).
