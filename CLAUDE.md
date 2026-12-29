@@ -112,7 +112,7 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Box photo (hero + toilet wand shop card + JSON-LD):** `hero-box-v3-360.webp` (from `images/src/hero-box-v3.png`).
   The older `box-3d-v2` render is no longer published.
 - **CSS/JS are cache-busted** with `styles.css?v=N` / `main.js?v=N` in `index.html`, `tools/build_pages.py` and
-  `tools/build_single.py` (currently `v=13`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
+  `tools/build_single.py` (currently `v=14`; `tools/site_chrome.py` holds the number for generated pages). Bump N in all three whenever styles.css or main.js change, otherwise
   returning visitors get the new page with an old cached stylesheet (this once hid the Pine pouch).
 - **Image file names are versioned** (`box-3d-v2-*`, `box-front-v2-*`, `wand-v2-*`, `pouch-pine-v2-*`) because `_headers`
   tells browsers/Cloudflare to cache images for 30 days. When an image changes, give it a NEW name (e.g. `-v3`) in
@@ -141,12 +141,10 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
 - **Phone header (≤899 px) while scrolled:** logo slides to the centre and the "Order now" button fades out (the bottom
   buybar has the order button); back to normal at the top. Needs JS (`is-scrolled`).
 - **Announcement bar** is a CSS ticker (two copies of the list, second `aria-hidden`); pauses on hover, static with reduced motion. Edit text in that script, then re-run it.
-- **Game** (`game/`, live at `/game/`): "Guests are coming", a 3D game about using the toilet wand. Made for the Instagram bio.
-  Owner (29 Dec 2026): keep it a separate page and do NOT link it from the home page. Self-contained (own font, three.js, sounds);
-  it does not use styles.css or main.js. The win screen shows the starter kit price (NPR 1,559 / 1,949): update `game/index.html`
-  when the offer changes. Bump `?v=N` on its scripts when `brand.js`, `sound.js` or `people.js` change.
+- **Old game address** (`game/index.html`): the first game was removed (owner request, 29 Dec 2026). The page only redirects to `/wand-game/`,
+  because `/game/` was made for the Instagram bio.
 - **Tilicho Wand Game** (`wand-game/`, live at `/wand-game/`): the realistic, voiced 3D game (English/Nepali, 4 levels). Owner (29 Dec 2026):
-  linked from the home page with the "Play Tilicho Wand Game" card in `#how` (`.game-card`). Separate from `game/`, which stays unlinked.
+  linked from the home page with a single "Play Tilicho Wand Game" button in `#how` (`.game-link`); the owner asked for the button only, no picture card.
   Self-contained; own fonts in `wand-game/fonts/`. Prices, phone and WhatsApp text are in `wand-game/config.js`: update them when the offer
   changes. Bump `?v=N` on the scripts in `wand-game/index.html` when any of its JS changes. Keep the Nepali voice credit on its start screen (CC BY-SA 4.0).
 - `images/src/`: original images. `tools/build_images.py`: rebuilds the WebP sizes, favicons and `og-image.jpg`

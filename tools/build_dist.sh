@@ -11,7 +11,7 @@ cp index.html 404.html privacy.html terms.html returns.html shipping.html styles
 cp images/*.webp dist/images/
 mkdir -p dist/fonts && cp fonts/*.woff2 fonts/*.txt dist/fonts/
 [ -d blog ] && cp -r blog dist/blog
-# the toilet wand game (own page at /game/, not linked from the home page)
+# old game address: only a redirect to /wand-game/ (it was shared in the Instagram bio)
 [ -d game ] && cp -r game dist/game
 # the Tilicho Wand Game (/wand-game/, linked from "See how it works" on the home page)
 [ -d wand-game ] && cp -r wand-game dist/wand-game
