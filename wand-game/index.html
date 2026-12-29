@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tilicho Wand Game | Play and learn the toilet wand</title>
+<meta name="description" content="Play the free Tilicho Wand Game: lock the wand, click on a fresh head, scrub the toilet and drop the used head in the bin. English and Nepali.">
+<meta property="og:title" content="Tilicho Wand Game">
+<meta property="og:description" content="Guests in ten minutes. Can you get the bathroom ready?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tilichocare.com/wand-game/">
+<meta property="og:image" content="https://tilichocare.com/wand-game/preview.jpg">
+<link rel="canonical" href="https://tilichocare.com/wand-game/">
+<meta name="theme-color" content="#003888">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- ANALYTICS SLOT: paste the same Meta Pixel / Google Analytics code as index.html here -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Mukta;font-weight:500;font-display:swap;src:url(fonts/mukta-devanagari-500-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Mukta;font-weight:800;font-display:swap;src:url(fonts/mukta-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+
+:root{color-scheme:light;--blue:#1257d6;--navy:#0b2a86;--red:#e11b22;--sky:#8fd3f7}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:#fff;font:500 16px/1.4 Montserrat,Mukta,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;cursor:pointer}
+:focus-visible{outline:3px solid #ffd21f;outline-offset:2px}
+#stage{position:relative;flex:1;min-height:0;background:#cfe6f6;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:var(--navy);font-weight:700;text-align:center;z-index:5;transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+#splash{width:min(420px,72vw);height:auto;display:block;margin:auto}
+.lb{width:min(260px,56vw);height:8px;margin:18px auto 10px;border-radius:4px;background:#d6e4f7;overflow:hidden}
+#loadBar{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+#sub{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(clamp(26px,4.600vw,48px) + 30px);width:max-content;max-width:min(620px,92%);padding:9px 18px 10px;border-radius:14px;background:#081c5ce6;font-size:17px;line-height:1.35;text-align:center;pointer-events:none;text-wrap:balance}
+#who{display:block;font-size:13px;color:#ffd21f}
+#sub.aama #who{color:#8fd3f7}
+#credit{text-align:center;font-size:11px;margin-top:4px;opacity:.85}#credit a{color:inherit}
+#sndNote{text-align:center;font-size:14px;margin-top:8px}
+#top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+#logo{width:clamp(92px,15vw,150px);height:auto;margin-right:auto}
+#top button{pointer-events:auto;height:44px;min-width:44px;padding:0 14px;border-radius:22px;background:#fff;color:var(--navy);font-weight:700;font-size:14px;box-shadow:0 2px 0 #0b2a8633}
+#snd{padding:0 11px!important}
+#snd svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+#hud{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));right:12px;width:min(220px,44vw);display:grid;grid-template-columns:1fr auto;gap:3px 12px;background:#fff;color:var(--navy);border-radius:14px;padding:8px 13px;font-weight:700;font-size:14px;pointer-events:none;font-variant-numeric:tabular-nums}
+#hud .bar{grid-column:1/-1;height:10px;border-radius:5px;background:#cfe0f7;overflow:hidden}
+#cl{height:100%;width:0;background:var(--blue);border-radius:5px}
+#hud b{text-align:right}
+#tm.low{color:var(--red)}
+#pops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pops b{position:absolute;transform:translate(-50%,-50%);font:400 24px/1 Anton,Mukta,sans-serif;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;animation:up .9s ease-out forwards;white-space:nowrap}
+#pops .big{font-size:clamp(44px,8vw,76px);-webkit-text-stroke:9px var(--red);animation:big 1.5s ease-out forwards}
+@keyframes up{to{transform:translate(-50%,-160%);opacity:0}}
+@keyframes big{0%{transform:translate(-50%,-50%) scale(.3) rotate(-7deg)}14%{transform:translate(-50%,-55%) scale(1.12) rotate(-5deg)}24%,72%{transform:translate(-50%,-55%) rotate(-5deg);opacity:1}100%{transform:translate(-50%,-105%) rotate(-5deg);opacity:0}}
+#drag{position:absolute;left:36%;top:30%;width:60px;pointer-events:none;animation:drag 1.5s ease-in-out infinite;filter:none}
+#drag.down{left:62%;top:24%;animation-name:dragD}
+#drag svg{width:60px;display:block}
+@keyframes drag{0%{transform:none;opacity:0}20%{opacity:1}80%{transform:translate(90px,44px);opacity:1}100%{transform:translate(90px,44px);opacity:0}}
+@keyframes dragD{0%{transform:none;opacity:0}20%{opacity:1}80%{transform:translateY(110px);opacity:1}100%{transform:translateY(110px);opacity:0}}
+#dock{position:relative;flex:none;background:var(--blue);border-bottom:10px solid var(--red);padding:6px max(18px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+#wave{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(20px,4vw,40px);display:block;pointer-events:none}
+.in{max-width:1080px;margin:auto}
+#play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;min-height:88px}
+#pill{display:inline-block;background:var(--red);border-radius:7px;padding:2px 10px;font-weight:700;font-size:14px}
+#word{font:400 clamp(30px,4vw,42px)/1.1 Anton,Mukta,sans-serif;margin:3px 0 1px}
+:lang(ne) #word,:lang(ne) h1,:lang(ne) #offer h2{line-height:1.4}
+#hint{margin:0;max-width:56ch;font-size:15px}
+.cta{background:var(--red);color:#fff;font-weight:800;font-size:17px;min-height:54px;padding:10px 26px;border-radius:14px;box-shadow:0 4px 0 #8f0c12;text-decoration:none;display:inline-grid;place-items:center;text-align:center}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0c12}
+#go{grid-row:1;grid-column:2;background:var(--red);font-weight:800;font-size:17px;min-height:56px;padding:10px 24px;border-radius:14px;box-shadow:0 4px 0 #8f0c12}
+#go[hidden]{display:block!important;visibility:hidden}
+#go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f0c12}
+#go.quiet{background:#fff;color:var(--navy);box-shadow:0 4px 0 #0b2a86;font-size:15px;min-height:48px}
+#go.release{background:#ead9bd;color:#4a3716;box-shadow:0 6px 0 #b39a6b;min-height:72px;min-width:150px;font-size:20px}
+#go.good{background:#fff;box-shadow:0 6px 0 #ffd21f}
+#scents{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+#scents button{min-height:44px;padding:0 14px;border-radius:22px;background:#0d46b2;font-weight:700}
+#scents button::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;margin-right:7px;vertical-align:-1px}
+#scents button[aria-pressed=true],#levels button[aria-pressed=true]{background:#fff;color:var(--navy)}
+#steps{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(26px,4.6vw,48px);display:flex;gap:6px;pointer-events:none;background:#0b2a86;border-radius:9px;padding:5px 7px}
+#steps i{width:16px;height:7px;border-radius:4px;background:#4d74c9}
+#steps .did{background:#fff}#steps .now{background:#ffd21f;width:30px}
+#home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 40px;align-items:center;padding-bottom:4px}
+h1{font:400 clamp(32px,5vw,52px)/1.08 Anton,Mukta,sans-serif;margin:0 0 6px;text-wrap:balance}
+p{margin:0}
+#levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#levels button{min-height:72px;padding:8px;border-radius:14px;background:#0d46b2;font-weight:700;font-size:14px;line-height:1.2}
+#levels small{display:block;font-weight:500;font-size:13px;margin-top:3px}
+#start{width:100%}
+#end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 40px;align-items:center}
+#stars{list-style:none;display:flex;gap:10px;margin:0;padding:0}
+#stars li{flex:1;text-align:center;font-size:13px;line-height:1.2;opacity:.5}
+#stars svg{width:44px;height:44px;display:block;margin:0 auto 3px;fill:#0b2a86}
+#stars .on{opacity:1}#stars .on svg{fill:#ffd21f}
+.nums{display:grid;grid-template-columns:auto 1fr auto;gap:0 20px;margin:12px 0 0}
+.nums div{font-size:13px;line-height:1.2}
+.nums b{display:block;font:400 30px/1.1 Anton,sans-serif}
+#offer{background:#fff;color:var(--navy);border-radius:18px;padding:16px 18px}
+#offer h2{font:400 26px/1.1 Anton,Mukta,sans-serif;margin:0 0 4px}
+#offer p{font-size:15px}
+.price{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px!important}
+.price b{font:400 34px/1 Anton,sans-serif;color:var(--red)}
+.price s{font-weight:700}
+#order{width:100%}
+.alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;font-size:14px;font-weight:700;margin-top:10px}
+.alt a{padding:4px 0}
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts button{flex:1;min-height:48px;border-radius:14px;background:#0d46b2;font-weight:700}
+.acts #next{background:#fff;color:var(--navy)}
+#dock.tall{max-height:78%;overflow:visible}
+@media(max-width:1000px){#levels{grid-template-columns:repeat(2,minmax(0,1fr))}#levels button{min-height:54px}}
+@media(max-width:640px){
+#dock{padding-inline:16px}
+#play{grid-template-columns:minmax(0,1fr);gap:8px;min-height:0}#go{grid-row:auto;grid-column:auto;width:100%}#go.quiet{min-height:44px}
+#word{display:inline-block;margin:0 0 0 10px;font-size:30px;vertical-align:middle}#pill{vertical-align:middle}#hint{font-size:14px;min-height:40px}
+#home,#end{grid-template-columns:minmax(0,1fr);gap:10px}
+#end{max-height:66dvh;overflow-y:auto;padding-bottom:4px}#stars svg{width:34px;height:34px}.nums b{font-size:24px}.acts{margin-top:10px}#offer{padding:12px 14px}
+#levels{grid-template-columns:repeat(2,minmax(0,1fr))}#levels button{font-size:14px;min-height:54px}#hud{width:170px}#scents{gap:6px}#scents span{width:100%}#scents button{padding:0 10px;font-size:13px}#scents button::before{margin-right:5px}
+}
+@media(max-height:480px){#play{min-height:0}#word{font-size:26px}#hint{font-size:13px}#logo{width:80px}}
+@media(prefers-reduced-motion:reduce){#drag,#pops b{animation-duration:1.5s}#drag{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="3D bathroom game view"></canvas>
+  <div id="load"><div><img id="splash" alt="Tilicho. Smarter cleaning. Easier living."><div class="lb"><i id="loadBar"></i></div><p>Setting up the bathroom</p></div></div>
+  <div id="pops" aria-live="polite"></div>
+  <div id="sub" hidden aria-live="polite"><b id="who"></b><span id="line"></span></div>
+  <div id="drag" hidden><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="24" cy="20" r="15" fill="none" stroke="#fff" stroke-width="5"/><circle cx="24" cy="20" r="15" fill="none" stroke="#e11b22" stroke-width="2.5"/><path d="M20 20a4 4 0 0 1 8 0v13l12 3c5 1.300 7 4 6 9l-2 11H26L14 42c-2-3 2-6 5-4l1 1z" fill="#fff" stroke="#0b2a86" stroke-width="2.500" stroke-linejoin="round"/></svg></div>
+  <header id="top"><img id="logo" alt="Tilicho"><button id="lang" type="button">नेपाली</button><button id="snd" type="button" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></header>
+  <div id="hud" hidden><span id="lc">Clean</span><b id="clT">0%</b><div class="bar"><div id="cl"></div></div><span id="lg">Germs</span><b id="gm"></b><span id="lt">Time</span><b id="tm"></b></div>
+  <div id="steps" hidden></div>
+</main>
+<footer id="dock">
+  <svg id="wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C180-8 330 4 520 20S860 38 1000 8V40H0z" fill="#8fd3f7"/><path d="M0 24C180 4 340 14 520 28S860 42 1000 18V41H0z" fill="#1257d6"/></svg>
+  <section id="play" class="in" hidden><div><span id="pill"></span><div id="word"></div><p id="hint" aria-live="polite"></p></div><button id="go" type="button"></button><div id="scents" hidden></div></section>
+  <section id="home" class="in"><div><h1 id="hTitle">ToiletWand simulator</h1><p id="hIntro">Unbox it, click it together, scrub, and never touch the dirty part.</p></div><div><div id="levels"></div><button id="start" class="cta" type="button">Play</button><p id="sndNote">Best with sound on</p><p id="credit">Nepali voices built from Google's <a href="https://www.openslr.org/43/" target="_blank" rel="noopener">OpenSLR 43</a> data, CC BY-SA 4.0</p></div></section>
+  <section id="end" class="in" hidden><div><h1 id="rTitle"></h1><ul id="stars"></ul><div class="nums"><div><b id="rScore"></b><span id="rScoreL"></span></div><div><b>0</b><span id="rTouchL"></span></div><div><b id="rHeads"></b><span id="rHeadsL"></span></div></div><div class="acts"><button id="back" type="button"></button><button id="next" type="button"></button></div></div>
+  <div id="offer"><h2 id="oTitle"></h2><p id="oKit"></p><p class="price"><b id="oNow"></b><s id="oWas"></s></p><a id="order" class="cta" target="_blank" rel="noopener"></a><div class="alt"><span id="oCall"></span><a id="site" target="_blank" rel="noopener"></a></div></div></section>
+</footer>
+<script src="assets/textures.js?v=1"></script>
+<script>document.getElementById('splash').src = ART.full;</script>
+<script src="assets/engine.js?v=1"></script>
+<script src="assets/light.js?v=1"></script>
+<script src="assets/materials.js?v=1"></script>
+<script src="assets/human.js?v=1"></script>
+<script src="assets/sounds.js?v=1"></script>
+<script src="assets/voice-en.js?v=1"></script>
+<script src="assets/voice-ne.js?v=1"></script>
+<script src="config.js?v=1"></script>
+<script src="dialogue.js?v=1"></script>
+<script src="models.js?v=1"></script>
+<script src="character.js?v=1"></script>
+<script src="audio.js?v=1"></script>
+<script src="render.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

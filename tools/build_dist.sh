@@ -13,6 +13,8 @@ mkdir -p dist/fonts && cp fonts/*.woff2 fonts/*.txt dist/fonts/
 [ -d blog ] && cp -r blog dist/blog
 # the toilet wand game (own page at /game/, not linked from the home page)
 [ -d game ] && cp -r game dist/game
+# the Tilicho Wand Game (/wand-game/, linked from "See how it works" on the home page)
+[ -d wand-game ] && cp -r wand-game dist/wand-game
 # product videos and reels (if any were added), without the README notes
 if [ -d videos ]; then
   find videos -type f ! -name 'README.txt' | while read -r f; do
