@@ -1,7 +1,7 @@
 (async () => {
 const $ = id => document.getElementById(id), stage = $('stage'), dock = $('dock');
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('tilicho-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('tilicho-' + k, JSON.stringify(v)); } catch {} } };
-let lang = store.get('lang', 'en'), L = TEXT[lang], best = store.get('best', []), level = 0, scent = 'blue';
+let lang = store.get('lang', 'en'), L = TEXT[lang], best = store.get('best3', []), level = 0, scent = 'blue';
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 Sound.on = store.get('sound', true);
@@ -90,7 +90,7 @@ const show = (key, goText, extra = '') => { card = [key, goText, extra]; const t
 const hint = t => { $('hint').textContent = t; };
 const TOLD = () => LEVELS[level].versus;
 const STEPS = ['call', 'box', 'lock', 'load', 'scrub', 'flush', 'toss'];
-const step = k => { const b = level && stepsSkipped ? STEPS.slice(3) : STEPS, a = TOLD() ? ['old', 'back', ...b.filter(s => s !== 'call')] : b; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
+const step = k => { const b = stepsSkipped ? STEPS.slice(3) : STEPS, a = !TOLD() ? b : stepsSkipped ? ['old', 'back', ...b] : ['call', 'old', 'back', ...b.slice(1)]; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
 let stepsSkipped = false;
 
 /* ================= dialogue: voice, subtitles, lip sync, expression ================= */
@@ -261,7 +261,7 @@ async function stepScrub(old) {
   const sk = old ? 'scrubO' : toilet.squat ? 'scrubS' : 'scrub', tip = L[sk][2]; step(old ? 'old' : 'scrub'); show(sk, 'scrubGo'); me.look = POS.toilet.clone().add(V(0, toilet.top, 0)); await walkTo(STAND.toilet, V(.3, 0, -1.3)); show(sk, undefined, 'quiet'); $('hud').hidden = false; resting = 'focus'; $('hud').className = old ? 'old' : ''; if (!old) talk('scrub1'); W.carry = false; W.k = 16; W.grip = .455; scrubView(); tw(.5, k => { me.lean = toilet.lean * k; me.hip = lerp(.87, toilet.hip, k); });
   let u = .6, v = .35, tu = u, tv = v, lastP = bowlW(u, v), speed = 0, warned = false, tipT = 0; const lv = LEVELS[level], n = V(), rep = () => { act = () => { close = !close; scrubView(); rep(); }; }; rep(); hud();
   await new Promise(done => mode = { tick(dt) {
-    if (!old) S.time += dt; if (!warned && S.time > lv.time) { warned = true; if (level === 1) { sfx.bell(); hint(L.guests); wait(.9).then(() => talk('late')); } else sfx.bad(); }
+    if (!old) S.time += dt; if (!warned && S.time > lv.time) { warned = true; if (lv.guests) { sfx.bell(); hint(L.guests); wait(.9).then(() => talk('late')); } else sfx.bad(); }
     const a = axis(), using = ptr.down || a.lengthSq() > 0;
     if (a.lengthSq()) { tu += a.x * dt * .28 * (Math.sin(tu * 6.283) > 0 ? -1 : 1); tv = clamp(tv + a.z * dt * .5 * (Math.sin(tu * 6.283) > .2 ? -1 : 1), .13, .66); }
     else if (ptr.down || !ptr.touch) {
@@ -358,7 +358,7 @@ async function stepToss() {
   step('toss'); $('hud').hidden = true; show('toss', 'tossGo'); me.look = POS.bin.clone().add(V(0, .3, 0)); await walkTo(STAND.bin, POS.bin); W.carry = false; W.k = 12; view([1.62, 1.42, -.12], [1.0, .56, -1.1], 4); tw(.4, k => { me.lean = .16 * k; }); talk('toss1');
   const c = POS.bin.clone().add(V(0, .47, 0)); let ok = false;
   while (!ok) {
-    show('toss', undefined, 'release'); let x = 0, t = 1.2; act = null; const sp = 1.7 + (LEVELS[level].toss ?? level) * .45;
+    show('toss', undefined, 'release'); let x = 0, t = 1.2; act = null; const sp = 1.7 + LEVELS[level].toss * .45;
     const rel = pressed(); mode = { tick(dt) { t += dt; x = Math.sin(t * sp) * .25; place(c.clone().add(V(x, .03 * Math.abs(x) * 4, 0)), V(-x * .5 - .1, 1, .32), V(.2, 0, 1)); $('go').classList.toggle('good', Math.abs(wand.g.position.x - POS.bin.x) < .1); }, down() { press(); } };
     await rel; mode = null; const X = wand.g.position.x - POS.bin.x; ok = Math.abs(X) < .115; $('go').hidden = true;
     const s0 = wand.slider.position.y; tw(.1, k => { wand.slider.position.y = lerp(s0, -.024, k); }); sfx.release(); const h = wand.head; scene.attach(h); wand.head = null; const p0 = h.position.clone(), r0 = h.rotation.clone(), y1 = ok ? .13 : .03, dur = .42;
@@ -379,7 +379,7 @@ async function stepStore() {
   me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); sfx.bell(); await wait(.5); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); wait(.4).then(() => talk('end2'));
 }
 function finish() { document.body.classList.remove('playing');
-  const lv = LEVELS[level], ok = [true, S.killed >= lv.germs, S.time <= lv.time], n = ok.filter(Boolean).length; S.score += Math.max(0, Math.round((lv.time - S.time) * 10)); const rec = S.score > (best[level] || 0); if (rec) { best[level] = S.score; store.set('best', best); }
+  const lv = LEVELS[level], ok = [true, S.killed >= lv.germs, S.time <= lv.time], n = ok.filter(Boolean).length; S.score += Math.max(0, Math.round((lv.time - S.time) * 10)); const rec = S.score > (best[level] || 0); if (rec) { best[level] = S.score; store.set('best3', best); }
   endState = { ok, n, rec }; drawEnd();
 }
 let endState = null;
@@ -393,8 +393,8 @@ function drawEnd() {
 let running = false, played = false;
 async function play(lv) {
   if (running) return; running = true; Sound.unlock(); sfx.chime(); Sound.preload(lang, Object.keys(LINES));  level = lv; const first = !played; stepsSkipped = !first; trash.splice(0).forEach(h => scene.remove(h)); if (S.heads < 1) S.heads = 16; resetWorld(first); me.pos.set(.1, 0, 1.35); me.yaw = 0; camYaw = 0; $('home').hidden = $('end').hidden = true; document.body.classList.add('playing');
-  if (TOLD()) { setOld(true); wait(.4).then(() => talk('start5')); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
-  else if (first) { await stepCall(); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk('start' + (lv + 1))); await stepLoad(true); }
+  if (TOLD()) { setOld(true); if (first) await stepCall(); wait(.4).then(() => talk(LEVELS[lv].start)); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
+  else if (first) { await stepCall(); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk(LEVELS[lv].start)); await stepLoad(true); }
   await stepScrub(); await stepFlush(); await stepToss(); await stepStore(); finish(); running = false;
 }
 function home() {

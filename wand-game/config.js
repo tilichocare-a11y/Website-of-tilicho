@@ -3,16 +3,14 @@ const SHOP = {
   price: 'NPR 1,559', was: 'NPR 1,949', phone: '+977 9763615816', site: 'https://tilichocare.com',
   order: 'https://wa.me/9779763615816?text=' + encodeURIComponent('Hello Tilicho! I just played the ToiletWand game and would like to order the starter kit (handle, caddy and 16 scrub heads), launch offer NPR 1,559.\nQuantity: 1\nName:\nDelivery address:')
 };
-const LEVELS = [
-  { germs: 6, move: 0, dirt: .75, time: 75 },
-  { germs: 9, move: .035, dirt: 1, time: 60 },
-  { germs: 13, move: .07, dirt: 1.35, time: 60 },
-  { germs: 10, move: .05, dirt: 1.1, time: 60, squat: true },
-  { germs: 8, move: .03, dirt: 1.1, time: 60, versus: true, toss: 1 }     // old brush first, then the ToiletWand
+const LEVELS = [       // start: the line Asha says, toss: how fast the wand swings over the bin
+  { germs: 8, move: .03, dirt: 1.1, time: 60, toss: 0, start: 'start5', versus: true },     // old brush first, then the ToiletWand
+  { germs: 9, move: .035, dirt: 1, time: 60, toss: 1, start: 'start2', guests: true },        // modern commode
+  { germs: 10, move: .05, dirt: 1.1, time: 60, toss: 2, start: 'start4', squat: true }        // pan toilet
 ];
 const TEXT = {
   en: {
-    title: 'ToiletWand simulator', intro: 'Guests in ten minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['First clean', 'Guests are coming', 'Festival deep clean', 'Squat toilet', 'Old brush vs ToiletWand'], best: 'Best', loading: 'Setting up the bathroom',
+    title: 'ToiletWand simulator', intro: 'Guests in ten minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['Old brush vs ToiletWand', 'Modern commode', 'Pan toilet'], best: 'Best', loading: 'Setting up the bathroom',
     move: 'Tap the button to walk, or drag to move freely.', keys: 'W A S D works too.',
     call: ['Ring ring', 'Phone', 'Aama is calling.', 'Answer the phone'], skip: 'Skip', sound: 'Best with sound on', names: { asha: 'Asha', aama: 'Aama' },
     versus: 'Old problem, Tilicho solution', oldGo: 'Take the old brush', oldBack: 'Put the brush back', stuck: 'Stuck!', drip: 'Drip!', problem: 'Old problem', solution: 'Tilicho solution',
@@ -23,7 +21,7 @@ const TEXT = {
     load: ['A fresh head', 'Click', 'Drag down to press the wand onto a scrub head.', 'Do it for me'], loadGo: 'Get a fresh head',
     scrubGo: 'Go to the toilet', scrub: ['The bowl and under the rim', 'Scrub', 'Rub the stains away. Hit every germ.', 'Switch view'],
     flush: ['Almost done', 'Rinse', 'Flush the foam away. Only the foam, never the head.', 'Flush'],
-    scrubS: ['Squat toilet', 'Scrub', 'Rub the pan clean, end to end. Hit every germ.', 'Switch view'], edge: 'Check along the edges',
+    scrubS: ['Pan toilet', 'Scrub', 'Rub the pan clean, end to end. Hit every germ.', 'Switch view'], edge: 'Check along the edges',
     flushS: ['Almost done', 'Rinse', 'Pour water to wash the foam away. The head goes in the bin, not down here.', 'Pour water'],
     tossGo: 'Take it to the bin', toss: ['No touching', 'Toss', 'Wait until the head is over the bin, then press the release.', 'Release'],
     store: ['Hygienic storage', 'Done', 'Clean handle back in the caddy. Nothing wet left behind.', ''],
@@ -33,7 +31,7 @@ const TEXT = {
     offer: 'Now do it at home', kit: 'Wand, storage caddy and 16 scrub heads. Delivery all over Nepal.', order: 'Order on WhatsApp', orCall: 'or call', visit: 'tilichocare.com', left: 'heads left', scents: { blue: 'Blue Ocean', none: 'Scentless', forest: 'Forest' }, scentNote: 'Try a fragrance. All three come as refill packs.'
   },
   ne: {
-    title: 'ToiletWand सिमुलेटर', intro: 'दश मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पहिलो सफाइ', 'पाहुना आउँदैछन्', 'चाडपर्वको सफाइ', 'स्क्वाट टोइलेट', 'पुरानो ब्रस vs ToiletWand'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
+    title: 'ToiletWand सिमुलेटर', intro: 'दश मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पुरानो ब्रस vs ToiletWand', 'आधुनिक कमोड', 'प्यान टोइलेट'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
     move: 'हिँड्न बटन थिच्नुहोस्, वा स्क्रिनमा तान्नुहोस्।', keys: 'W A S D पनि चल्छ।',
     call: ['फोन आयो', 'हेलो!', 'आमाको फोन आयो।', 'फोन उठाउनुहोस्'], skip: 'छोड्नुहोस्', sound: 'आवाज खोलेर खेल्नुहोस्', names: { asha: 'आशा', aama: 'आमा' },
     versus: 'पुरानो समस्या, Tilicho समाधान', oldGo: 'पुरानो ब्रस लिनुहोस्', oldBack: 'ब्रस फेरि राख्नुहोस्', stuck: 'टाँसियो!', drip: 'चुहियो!', problem: 'पुरानो समस्या', solution: 'Tilicho समाधान',
@@ -44,7 +42,7 @@ const TEXT = {
     load: ['नयाँ स्क्रब हेड', 'क्लिक', 'वान्डलाई तल तानेर स्क्रब हेडमा थिच्नुहोस्।', 'आफैं जोड्नुहोस्'], loadGo: 'नयाँ हेड लिनुहोस्',
     scrubGo: 'टोइलेटमा जानुहोस्', scrub: ['भित्र र किनारामुनि', 'सफा गरौं', 'दाग रगडेर हटाउनुहोस्। सबै कीटाणु मार्नुहोस्।', 'दृश्य बदल्नुहोस्'],
     flush: ['सकिनै लाग्यो', 'पखालौं', 'फिँज मात्र फ्लस गर्नुहोस्, हेड कहिल्यै होइन।', 'फ्लस गर्नुहोस्'],
-    scrubS: ['स्क्वाट टोइलेट', 'सफा गरौं', 'प्यानको एक छेउदेखि अर्को छेउसम्म रगड्नुहोस्। सबै कीटाणु मार्नुहोस्।', 'दृश्य बदल्नुहोस्'], edge: 'छेउछाउ हेर्नुहोस्',
+    scrubS: ['प्यान टोइलेट', 'सफा गरौं', 'प्यानको एक छेउदेखि अर्को छेउसम्म रगड्नुहोस्। सबै कीटाणु मार्नुहोस्।', 'दृश्य बदल्नुहोस्'], edge: 'छेउछाउ हेर्नुहोस्',
     flushS: ['सकिनै लाग्यो', 'पखालौं', 'पानी खन्याएर फिँज पखाल्नुहोस्। हेड यहाँ होइन, डस्टबिनमा फाल्नुहोस्।', 'पानी खन्याउनुहोस्'],
     tossGo: 'डस्टबिनमा लैजानुहोस्', toss: ['हातले छुनु पर्दैन', 'फालौं', 'हेड डस्टबिनमाथि पुगेपछि रिलिज थिच्नुहोस्।', 'रिलिज'],
     store: ['सफा भण्डारण', 'सकियो', 'सफा ह्यान्डल क्याडीमा। भिजेको केही बाँकी रहँदैन।', ''],
