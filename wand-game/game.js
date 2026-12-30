@@ -96,17 +96,19 @@ let stepsSkipped = false;
 /* ================= dialogue: voice, subtitles, lip sync, expression ================= */
 let lineNo = 0, epoch = 0, waiting = 0, speaking = false, tail = Promise.resolve(); const spoken = new Set();
 let resting = 'calm';
-// Every line is spoken to its end: a new one waits for the one before it. Only hush() (skip, change language, leave) cuts speech.
+// A line that has started is always spoken to its end. The next one follows if it still fits what is on screen; a comment that would come late is left out.
+const STORY = new Set(['call1', 'call2', 'start2', 'start4', 'start5', 'old1', 'old3', 'old4', 'sol1', 'sol2', 'end1', 'end2']), LATE = { box2: 1.2, lock1: 2, load1: 2, scrub1: 1.2, toss1: 1 };     // seconds a line may wait, .6 for the others
+let asked = 0; const lateBy = {};
 function talk(id) {
-  const e = epoch; waiting++; speaking = true;
-  const p = tail.then(() => e === epoch ? line(id, e) : null).then(() => { if (e === epoch) speaking = --waiting > 0; }); tail = p; return p;
+  const e = epoch, n = ++asked, t = performance.now(); waiting++; speaking = true; spoken.add(id);
+  const p = tail.then(() => e === epoch && (STORY.has(id) || n === asked && performance.now() - t < (LATE[id] ?? .6) * 1e3) ? (lateBy[id] = Math.round(performance.now() - t), line(id, e)) : null).then(() => { if (e === epoch) speaking = --waiting > 0; }); tail = p; return p;
 }
 async function line(id, e) {
   const n = ++lineNo, l = LINES[id], d = window.VOICE?.[lang]?.[id]; spoken.add(id);
   const dur = await Sound.speak(lang, id, () => e === epoch) || (d ? d[1] : 1 + l[lang].length * .06); if (e !== epoch) return;       // timed from the moment the voice really starts
   const t0 = performance.now(); $('who').textContent = L.names[l.who]; $('sub').className = l.who; $('line').textContent = l[lang]; $('sub').hidden = false;
   if (l.who === 'asha') { me.mood = l.mood; me.talk = () => { const k = Math.floor((performance.now() - t0) / 40 + 1); return d && k < d[2].length ? [d[2][k] / 9, d[3][k] / 9] : null; }; } else me.talk = null;
-  await wait(dur + .25); if (n !== lineNo || e !== epoch) return; me.talk = null; wait(.55).then(() => { if (n === lineNo) { $('sub').hidden = true; me.mood = resting; } });
+  await wait(dur + .06); if (n !== lineNo || e !== epoch) return; me.talk = null; wait(.55).then(() => { if (n === lineNo) { $('sub').hidden = true; me.mood = resting; } });
 }
 const chat = id => { if (!speaking && !spoken.has(id)) talk(id); }, hush = () => { epoch++; lineNo++; waiting = 0; speaking = false; tail = Promise.resolve(); me.talk = null; $('sub').hidden = true; Sound.stopVoice(); };
 
@@ -214,7 +216,7 @@ async function stepBox() {
   step('box'); show('box'); me.look = box.g.position.clone().add(V(0, .3, 0)); await walkTo(STAND.box, POS.counter); view([-.3, 1.72, -.28], [-1.08, 1.13, -1.32]);
   const bp = box.g.position; chat('box1'); me.poseL = me.poseR = 'open'; me.Lq = me.Rq = null; me.L.copy(bp).add(V(-.12, .4, .06)); me.R.copy(bp).add(V(.12, .4, .06)); await tw(.4, k => { me.wL = me.wR = k; me.lean = .12 * k; });
   for (const i of [0, 1, 2, 3]) { sfx.card(i); const f = box.flaps[i]; await tw(.22, k => { f.rotation.x = lerp(-1.5708, .75, k); }); }
-  tw(.4, k => { me.wL = me.wR = 1 - k; }); sfx.sparkle(); spark(bp.clone().add(V(0, .5, 0)), 14, .16); if (speaking) await wait(.6); talk('box2');
+  tw(.4, k => { me.wL = me.wR = 1 - k; }); sfx.sparkle(); spark(bp.clone().add(V(0, .5, 0)), 14, .16); talk('box2');
   caddy.g.visible = true; caddy.g.rotation.set(0, -.2, 0); const c1 = POS.counter.clone().add(V(.2, 0, -.04)); sfx.whoosh();
   await tw(.75, k => { caddy.g.scale.setScalar(.35 + .65 * k); caddy.g.position.lerpVectors(bp.clone().add(V(0, .12, 0)), c1, k); caddy.g.position.y += Math.sin(k * Math.PI) * .42; }); sfx.thud(); add(50, c1.clone().add(V(0, .4, 0)));
   wand.g.visible = true; W.hold = false; const q1 = basis(AX, ZF), low0 = JOINT.clone().addScaledVector(AX, -LOW); wand.upper.position.set(0, LOW + .12, 0); sfx.whoosh();
@@ -238,7 +240,7 @@ async function stepLock() {
     off = AX.clone().multiplyScalar(d).add(lat); wand.upper.position.lerp(toLocal(AX.clone().multiplyScalar(vis).add(lat)), 1 - Math.exp(-dt * 22)); wand.latch.position.z = d < T0 && d > -.004 ? .0066 : .0095; hands();
     if (d < T0) $('drag').hidden = true; if (d <= -.004) { mode = null; done(); }
   } }; });
-  act = null; $('go').hidden = true; $('drag').hidden = true; const u = wand.upper.position.clone(); await tw(.07, k => { wand.upper.position.lerpVectors(u, V(0, LOW, 0), k); hands(); }, t => t); wand.latch.position.z = .0128; wand.windowHole.visible = false; sfx.click(); shake = .012; spark(JOINT, 16, .07, .018); say(L.click, JOINT, true); add(200); await wait(.35); talk('lock2'); await wait(.9); resting = 'smile';
+  act = null; $('go').hidden = true; $('drag').hidden = true; const u = wand.upper.position.clone(); await tw(.07, k => { wand.upper.position.lerpVectors(u, V(0, LOW, 0), k); hands(); }, t => t); wand.latch.position.z = .0128; wand.windowHole.visible = false; sfx.click(); shake = .012; spark(JOINT, 16, .07, .018); say(L.click, JOINT, true); add(200); await wait(.12); talk('lock2'); await wait(.9); resting = 'smile';
   W.p.copy(wand.g.position); W.q.copy(wand.g.quaternion); W.hold = true; W.k = 7; W.carry = true; tw(.4, k => { me.wL = 1 - k; me.lean = .1 * (1 - k); }); await wait(.55);
   // caddy hops down beside the toilet
   view([.35, 1.9, .9], [-.6, .6, -1.2]); me.look = POS.caddy.clone(); const a = caddy.g.position.clone(); sfx.whoosh(); await tw(.8, k => { caddy.g.position.lerpVectors(a, POS.caddy, k); caddy.g.position.y += Math.sin(k * Math.PI) * .25; caddy.g.rotation.y = -.2 * (1 - k); }); sfx.thud(); add(50, POS.caddy.clone().add(V(0, .45, 0)));
@@ -256,7 +258,7 @@ async function stepLoad(fromDock) {
     if (h <= -.011) { mode = null; done(); }
   } });
   act = null; $('go').hidden = $('scents').hidden = $('drag').hidden = true; $('drag').className = ''; W.k = 40; place(top.clone().add(V(0, .008, 0)), V(-.12, 1, .16), V(.3, 0, 1)); sfx.click(); shake = .01;
-  const hd = wand.head = makeHead(scent); hd.position.y = -.013; hd.userData.stud.visible = false; wand.lower.add(hd); S.heads--; caddy.fill(S.heads, scent); say(L.click, top.clone().add(V(0, .1, 0)), true); spark(top.clone().add(V(0, .06, 0)), 14, .08); add(150); await wait(.4); talk('load2');
+  const hd = wand.head = makeHead(scent); hd.position.y = -.013; hd.userData.stud.visible = false; wand.lower.add(hd); S.heads--; caddy.fill(S.heads, scent); say(L.click, top.clone().add(V(0, .1, 0)), true); spark(top.clone().add(V(0, .06, 0)), 14, .08); add(150); await wait(.12); talk('load2');
   W.k = 7; place(top.clone().add(V(.02, .3, .1)), V(-.1, 1, .25)); await wait(.45); tw(.4, k => { caddy.lid.rotation.x = -1.95 * (1 - k); me.lean = .3 * (1 - k); me.hip = .83 + .04 * k; }).then(() => Sound.play('thud', { v: .4, rate: 1.5 })); W.carry = true; await wait(.35);
 }
 const chips = () => { $('scents').hidden = false; $('scents').innerHTML = `<span>${L.scentNote}</span>` + Object.keys(SCENTS).map(k => `<button id="scent-${k}" aria-pressed="${k === scent}" style="--c:#${SCENTS[k].line.toString(16).padStart(6, '0')}">${L.scents[k]}</button>`).join(''); for (const k in SCENTS) $('scent-' + k).onclick = () => { scent = k; caddy.fill(S.heads, scent); sfx.tap(); chips(); if (k !== 'none') { spoken.delete('scent'); chat('scent'); } }; };
@@ -350,7 +352,7 @@ async function stepOld() {
   Sound.play('gurgle', { v: .5, rate: 1.3 }); place(top.clone().add(V(-.02, .27, .03)), V(-.1, 1, .16)); for (let i = 0; i < 14; i++) { await wait(.11); bubbles.add(brush.g.position.clone().add(V(rnd(.02), -.01, rnd(.02))), V(0, -.1, 0), .0055, .3, col(0x7a5f2c), 6); if (i % 3 === 0) sfx.drip(); }
   while (speaking) await wait(.1); tw(.4, k => { me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); W.carry = true;
   await stepScrub(true);
-  step('back'); show('back', 'oldBack'); const stop = dripping(); wait(.5).then(() => talk('old3')); me.look = POS.old.clone(); const way = walkTo(STAND.old, POS.old); view([1.3, 1.2, .62], [.32, .42, -.8], 4); await way; while (speaking) await wait(.1);
+  step('back'); show('back', 'oldBack'); const stop = dripping(); wait(.15).then(() => talk('old3')); me.look = POS.old.clone(); const way = walkTo(STAND.old, POS.old); view([1.3, 1.2, .62], [.32, .42, -.8], 4); await way; while (speaking) await wait(.1);
   view([1.34, 1.02, -.36], [.66, .33, -1.2], 4); W.carry = false; W.k = 8; tw(.45, k => { me.lean = .26 * k; me.hip = .87 - .04 * k; }); place(top.clone().add(V(-.01, .22, .02)), V(-.05, 1, .06), V(0, 0, 1)); await wait(.55); talk('old4'); place(top, V(-.05, 1, .06), V(0, 0, 1)); await wait(.35); stop(); sfx.plop(); for (let i = 0; i < 12; i++) bubbles.add(top.clone().add(V(rnd(.04), .09, rnd(.04))), V(rnd(.25), .4 + Math.random() * .3, rnd(.25)), .004 + Math.random() * .003, .6, col(0x7a5f2c), 3);
   for (let i = 0; i < 7; i++) puddle(POS.old.clone().add(V(Math.cos(i * .9) * .11, 0, Math.sin(i * .9) * .11)), .014 + Math.random() * .022); oldDock(); tw(.5, k => { me.wR = 1 - k; me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); await wait(.6); while (speaking) await wait(.1);
 }
@@ -383,7 +385,7 @@ async function stepStore() {
   const yw = Math.atan2(-(b.x - a.x), -(b.z - a.z)); await tw(1.15, (e, k) => { me.pos.lerpVectors(a, b, e); me.speed = k < .9 ? 1.15 : 0; turn(k < .8 ? yw : 0, 1 / 60, 9); }, t => t); me.speed = 0; me.yaw = 0;
   W.carry = false; W.k = 9; tw(.35, k => { me.lean = .24 * k; }); place(DOCK.p().add(V(0, .2, .04)), DOCK.y, V(0, 0, 1)); await wait(.4); place(DOCK.p(), DOCK.y, V(0, 0, 1)); await wait(.35); sfx.thud(); talk('store'); docked(); spark(DOCK.p().add(V(0, .35, 0)), 12, .12); me.look = null; await tw(.4, k => { me.wR = 1 - k; me.lean = .24 * (1 - k); });
   view([.12, 1.5, 1.6], [-.13, .95, -.9], 2.6); const y0 = me.yaw, p0 = me.pos.clone(); await tw(.7, k => { me.yaw = lerp(y0, Math.PI * 1.06, k); me.speed = Math.sin(k * Math.PI) * .7; me.pos.lerpVectors(p0, V(-.02, 0, -.42), k); }); me.speed = 0; me.look = shot.p.clone(); resting = me.mood = 'happy';
-  me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); if (TOLD()) { sfx.bell(); wait(.9).then(() => talk('end2')); }
+  while (speaking) await wait(.05); me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(.35); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); if (TOLD()) { sfx.bell(); wait(.5).then(() => talk('end2')); }
 }
 function finish() { document.body.classList.remove('playing');
   const lv = LEVELS[level], ok = [true, S.killed >= lv.germs, S.time <= lv.time], n = ok.filter(Boolean).length; S.score += Math.max(0, Math.round((lv.time - S.time) * 10)); const rec = S.score > (best[level] || 0); if (rec) { best[level] = S.score; store.set('best3', best); }
@@ -400,8 +402,8 @@ function drawEnd() {
 let running = false, played = false;
 async function play(lv) {
   if (running) return; running = true; Sound.unlock(); sfx.chime(); Sound.preload(lang, Object.keys(LINES));  level = lv; const first = !played; stepsSkipped = !first; trash.splice(0).forEach(h => scene.remove(h)); if (S.heads < 1) S.heads = 16; resetWorld(first); me.pos.set(.1, 0, 1.35); me.yaw = 0; camYaw = 0; $('home').hidden = $('end').hidden = true; document.body.classList.add('playing');
-  if (TOLD()) { setOld(true); if (first) await stepCall(); wait(.4).then(() => talk(LEVELS[lv].start)); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
-  else if (first) { wait(.4).then(() => talk(LEVELS[lv].start)); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk(LEVELS[lv].start)); await stepLoad(true); }
+  if (TOLD()) { setOld(true); if (first) await stepCall(); wait(.1).then(() => talk(LEVELS[lv].start)); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
+  else if (first) { wait(.1).then(() => talk(LEVELS[lv].start)); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.1).then(() => talk(LEVELS[lv].start)); await stepLoad(true); }
   await stepScrub(); await stepFlush(); await stepToss(); await stepStore(); finish(); running = false;
 }
 function home() {
@@ -429,6 +431,6 @@ function frame(ms) {
 marker.visible = false; $('logo').src = ART.logo; drawTop(); me.update(.016, 0); size(); home(); cp.copy(shot.p); cl.copy(shot.l);
 await Promise.race([Promise.all([...texOf.all, document.fonts?.ready]), new Promise(r => setTimeout(r, 8000))]); progress(.9); await breathe(); const seen = new Set(); scene.traverse(o => { const m = o.material; if (m && !seen.has(m) && m.envMapIntensity !== undefined) { seen.add(m); m.envMapIntensity *= .7; } });
 for (const t of [western, squat]) t.g.visible = true; rdr.compile(scene, cam); fit(); progress(1);
-window.TILICHO = { S, me, cam, get wand() { return wand; }, caddy, POS, GFX, Sound, spoken, talk, clean: () => cleaned, setPlayed: v => played = v, busy: () => !!mode };   // handy for debugging
+window.TILICHO = { S, me, cam, get wand() { return wand; }, caddy, POS, GFX, Sound, spoken, lateBy, talk, clean: () => cleaned, setPlayed: v => played = v, busy: () => !!mode };   // handy for debugging
 last = performance.now(); requestAnimationFrame(frame); setTimeout(() => { $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 700); }, 250);
 })().catch(e => { console.error(e); const l = document.getElementById('load'); if (l) l.querySelector('p').textContent = 'This phone or browser cannot show 3D. Please try Chrome or Safari.'; });
