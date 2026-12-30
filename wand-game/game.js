@@ -90,18 +90,25 @@ const show = (key, goText, extra = '') => { card = [key, goText, extra]; const t
 const hint = t => { $('hint').textContent = t; };
 const TOLD = () => LEVELS[level].versus;
 const STEPS = ['call', 'box', 'lock', 'load', 'scrub', 'flush', 'toss'];
-const step = k => { const b = stepsSkipped ? STEPS.slice(3) : STEPS, a = !TOLD() ? b : stepsSkipped ? ['old', 'back', ...b] : ['call', 'old', 'back', ...b.slice(1)]; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
+const step = k => { const b = stepsSkipped ? STEPS.slice(3) : STEPS, a = !TOLD() ? b.filter(s => s !== 'call') : stepsSkipped ? ['old', 'back', ...b] : ['call', 'old', 'back', ...b.slice(1)]; $('steps').innerHTML = a.map(s => `<i class="${a.indexOf(s) < a.indexOf(k) ? 'did' : s === k ? 'now' : ''}"></i>`).join(''); $('steps').hidden = false; };
 let stepsSkipped = false;
 
 /* ================= dialogue: voice, subtitles, lip sync, expression ================= */
-let lineNo = 0, speaking = false; const spoken = new Set();
-async function talk(id) {
-  const n = ++lineNo, l = LINES[id], d = window.VOICE?.[lang]?.[id], dur = d ? d[1] : 1 + l[lang].length * .06, t0 = performance.now(); spoken.add(id); speaking = true;
-  $('who').textContent = L.names[l.who]; $('sub').className = l.who; $('line').textContent = l[lang]; $('sub').hidden = false; Sound.speak(lang, id);
-  if (l.who === 'asha') { me.mood = l.mood; me.talk = () => { const k = Math.floor((performance.now() - t0) / 40 + 1); return d && k < d[2].length ? [d[2][k] / 9, d[3][k] / 9] : null; }; } else me.talk = null;
-  await wait(dur + .2); if (n !== lineNo) return; speaking = false; me.talk = null; await wait(.55); if (n === lineNo) { $('sub').hidden = true; me.mood = resting; }
+let lineNo = 0, epoch = 0, waiting = 0, speaking = false, tail = Promise.resolve(); const spoken = new Set();
+let resting = 'calm';
+// Every line is spoken to its end: a new one waits for the one before it. Only hush() (skip, change language, leave) cuts speech.
+function talk(id) {
+  const e = epoch; waiting++; speaking = true;
+  const p = tail.then(() => e === epoch ? line(id, e) : null).then(() => { if (e === epoch) speaking = --waiting > 0; }); tail = p; return p;
 }
-let resting = 'calm'; const chat = id => { if (!speaking && !spoken.has(id)) talk(id); }, hush = () => { lineNo++; speaking = false; me.talk = null; $('sub').hidden = true; Sound.stopVoice(); };
+async function line(id, e) {
+  const n = ++lineNo, l = LINES[id], d = window.VOICE?.[lang]?.[id]; spoken.add(id);
+  const dur = await Sound.speak(lang, id, () => e === epoch) || (d ? d[1] : 1 + l[lang].length * .06); if (e !== epoch) return;       // timed from the moment the voice really starts
+  const t0 = performance.now(); $('who').textContent = L.names[l.who]; $('sub').className = l.who; $('line').textContent = l[lang]; $('sub').hidden = false;
+  if (l.who === 'asha') { me.mood = l.mood; me.talk = () => { const k = Math.floor((performance.now() - t0) / 40 + 1); return d && k < d[2].length ? [d[2][k] / 9, d[3][k] / 9] : null; }; } else me.talk = null;
+  await wait(dur + .25); if (n !== lineNo || e !== epoch) return; me.talk = null; wait(.55).then(() => { if (n === lineNo) { $('sub').hidden = true; me.mood = resting; } });
+}
+const chat = id => { if (!speaking && !spoken.has(id)) talk(id); }, hush = () => { epoch++; lineNo++; waiting = 0; speaking = false; tail = Promise.resolve(); me.talk = null; $('sub').hidden = true; Sound.stopVoice(); };
 
 /* ================= walking ================= */
 const STAND = { old: V(.62, 0, -.74), phone: V(-.84, 0, -.76), box: V(-1.12, 0, -.74), caddy: V(-.46, 0, -.76), toilet: V(-.03, 0, -.78), bin: V(.74, 0, -.7) };
@@ -190,13 +197,13 @@ function setPhone(ringing) {
 async function stepCall() {
   step('call'); show('call'); hint(L.call[2] + ' ' + L.move + (matchMedia('(pointer:fine)').matches ? ' ' + L.keys : '')); setPhone(true); me.look = PH; resting = 'smile';
   let ring = 0, on = true; const shake1 = () => { if (!on) { jobs.delete(shake1); return; } if (now > ring) { ring = now + 2.1; sfx.phone(); } const b = (now + 2.1 - ring) % .62 < .42 && now + 2.1 - ring < 1.1; phone.rotation.y = .22 + (b ? Math.sin(now * 190) * .02 : 0); }; jobs.add(shake1);
-  await walkTo(STAND.phone, PH); on = false; sfx.tap(); $('go').hidden = false; $('go').textContent = L.skip; $('go').className = 'quiet'; hint(''); let skip = false; pressed().then(() => { skip = true; hush(); });
+  await walkTo(STAND.phone, PH); on = false; sfx.tap(); $('go').hidden = false; $('go').textContent = L.skip; $('go').className = 'quiet'; hint(''); let skip = false; const skipped = pressed().then(() => { skip = true; hush(); });
   me.poseL = 'open'; me.L.copy(PH).add(V(0, .03, .02)); me.Lq = basis(V(-.2, .25, -1), V(0, -1, 0)); await tw(.4, k => { me.wL = k; me.lean = .1 * k; });
   view([-.12, 1.5, .28], [-.72, 1.36, -.72], 3); me.look = V(-.1, 1.45, .4); const y0 = me.yaw, a = phone.position.clone(), qa = phone.quaternion.clone(), q0 = me.Lq.clone(), L0 = me.L.clone(); let hold = true;
   const ear = () => { const w = v => v.applyQuaternion(me.g.quaternion), h = me.at('head').clone().add(V(.088, .012, .035).applyQuaternion(me.B.head.getWorldQuaternion(Q()).premultiply(me.g.quaternion.clone().invert()))); return { p: w(h).add(me.g.position), q: Q().setFromRotationMatrix(new T.Matrix4().makeBasis(w(V(0, .62, .78)), w(V(-1, 0, 0)), w(V(0, -.78, .62)))), up: w(V(0, .86, -.5)), out: w(V(.022, -.012, -.01)) }; };
   const follow1 = k => { const e = ear(); phone.position.lerpVectors(a, e.p, k); phone.quaternion.slerpQuaternions(qa, e.q, k); me.L.copy(phone.position).add(e.out.multiplyScalar(k)).add(V(0, .03 * (1 - k), .02 * (1 - k))); me.Lq.slerpQuaternions(q0, basis(e.up, V(0, 0, 1)), k); };
   setPhoneScreenOff(); await tw(.75, k => { me.yaw = lerp(y0, y0 + 2.35, k); me.lean = .1 * (1 - k); follow1(k); }); const keep = () => { if (!hold) return jobs.delete(keep); follow1(1); }; jobs.add(keep);
-  if (!skip) await Promise.race([talk('call1'), wait(6)]); if (!skip) { me.look = V(-.02, 1.42, .1); view([-.1, 1.46, .05], [-.8, 1.38, -.74], 3.2); await talk('call2'); }
+  if (!skip) await Promise.race([talk('call1'), skipped]); if (!skip) { me.look = V(-.02, 1.42, .1); view([-.1, 1.46, .05], [-.8, 1.38, -.74], 3.2); await Promise.race([talk('call2'), skipped]); }
   act = null; hold = false; $('go').hidden = true; me.look = PH; const p1 = phone.position.clone(), q1 = phone.quaternion.clone(), y1 = me.yaw, l1 = me.L.clone(); follow();
   await tw(.6, k => { me.yaw = lerp(y1, y0, k); phone.position.lerpVectors(p1, PH, k); phone.position.y += Math.sin(k * 3.14) * .05; phone.quaternion.slerpQuaternions(q1, qa, k); me.L.lerpVectors(l1, L0, k); me.lean = .12 * k; }); Sound.play('tap', { rate: .6 }); await tw(.3, k => { me.wL = 1 - k; me.lean = .12 * (1 - k); }); me.poseL = 'grip';
 }
@@ -261,7 +268,7 @@ async function stepScrub(old) {
   const sk = old ? 'scrubO' : toilet.squat ? 'scrubS' : 'scrub', tip = L[sk][2]; step(old ? 'old' : 'scrub'); show(sk, 'scrubGo'); me.look = POS.toilet.clone().add(V(0, toilet.top, 0)); await walkTo(STAND.toilet, V(.3, 0, -1.3)); show(sk, undefined, 'quiet'); $('hud').hidden = false; resting = 'focus'; $('hud').className = old ? 'old' : ''; if (!old) talk('scrub1'); W.carry = false; W.k = 16; W.grip = .455; scrubView(); tw(.5, k => { me.lean = toilet.lean * k; me.hip = lerp(.87, toilet.hip, k); });
   let u = .6, v = .35, tu = u, tv = v, lastP = bowlW(u, v), speed = 0, warned = false, tipT = 0; const lv = LEVELS[level], n = V(), rep = () => { act = () => { close = !close; scrubView(); rep(); }; }; rep(); hud();
   await new Promise(done => mode = { tick(dt) {
-    if (!old) S.time += dt; if (!warned && S.time > lv.time) { warned = true; if (lv.guests) { sfx.bell(); hint(L.guests); wait(.9).then(() => talk('late')); } else sfx.bad(); }
+    if (!old) S.time += dt; if (!warned && S.time > lv.time) { warned = true; sfx.bad(); }
     const a = axis(), using = ptr.down || a.lengthSq() > 0;
     if (a.lengthSq()) { tu += a.x * dt * .28 * (Math.sin(tu * 6.283) > 0 ? -1 : 1); tv = clamp(tv + a.z * dt * .5 * (Math.sin(tu * 6.283) > .2 ? -1 : 1), .13, .66); }
     else if (ptr.down || !ptr.touch) {
@@ -343,7 +350,7 @@ async function stepOld() {
   Sound.play('gurgle', { v: .5, rate: 1.3 }); place(top.clone().add(V(-.02, .27, .03)), V(-.1, 1, .16)); for (let i = 0; i < 14; i++) { await wait(.11); bubbles.add(brush.g.position.clone().add(V(rnd(.02), -.01, rnd(.02))), V(0, -.1, 0), .0055, .3, col(0x7a5f2c), 6); if (i % 3 === 0) sfx.drip(); }
   while (speaking) await wait(.1); tw(.4, k => { me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); W.carry = true;
   await stepScrub(true);
-  step('back'); show('back', 'oldBack'); const stop = dripping(); wait(.9).then(() => { hush(); talk('old3'); }); me.look = POS.old.clone(); const way = walkTo(STAND.old, POS.old); view([1.3, 1.2, .62], [.32, .42, -.8], 4); await way; while (speaking) await wait(.1);
+  step('back'); show('back', 'oldBack'); const stop = dripping(); wait(.5).then(() => talk('old3')); me.look = POS.old.clone(); const way = walkTo(STAND.old, POS.old); view([1.3, 1.2, .62], [.32, .42, -.8], 4); await way; while (speaking) await wait(.1);
   view([1.34, 1.02, -.36], [.66, .33, -1.2], 4); W.carry = false; W.k = 8; tw(.45, k => { me.lean = .26 * k; me.hip = .87 - .04 * k; }); place(top.clone().add(V(-.01, .22, .02)), V(-.05, 1, .06), V(0, 0, 1)); await wait(.55); talk('old4'); place(top, V(-.05, 1, .06), V(0, 0, 1)); await wait(.35); stop(); sfx.plop(); for (let i = 0; i < 12; i++) bubbles.add(top.clone().add(V(rnd(.04), .09, rnd(.04))), V(rnd(.25), .4 + Math.random() * .3, rnd(.25)), .004 + Math.random() * .003, .6, col(0x7a5f2c), 3);
   for (let i = 0; i < 7; i++) puddle(POS.old.clone().add(V(Math.cos(i * .9) * .11, 0, Math.sin(i * .9) * .11)), .014 + Math.random() * .022); oldDock(); tw(.5, k => { me.wR = 1 - k; me.lean = .26 * (1 - k); me.hip = .83 + .04 * k; }); await wait(.6); while (speaking) await wait(.1);
 }
@@ -376,7 +383,7 @@ async function stepStore() {
   const yw = Math.atan2(-(b.x - a.x), -(b.z - a.z)); await tw(1.15, (e, k) => { me.pos.lerpVectors(a, b, e); me.speed = k < .9 ? 1.15 : 0; turn(k < .8 ? yw : 0, 1 / 60, 9); }, t => t); me.speed = 0; me.yaw = 0;
   W.carry = false; W.k = 9; tw(.35, k => { me.lean = .24 * k; }); place(DOCK.p().add(V(0, .2, .04)), DOCK.y, V(0, 0, 1)); await wait(.4); place(DOCK.p(), DOCK.y, V(0, 0, 1)); await wait(.35); sfx.thud(); talk('store'); docked(); spark(DOCK.p().add(V(0, .35, 0)), 12, .12); me.look = null; await tw(.4, k => { me.wR = 1 - k; me.lean = .24 * (1 - k); });
   view([.12, 1.5, 1.6], [-.13, .95, -.9], 2.6); const y0 = me.yaw, p0 = me.pos.clone(); await tw(.7, k => { me.yaw = lerp(y0, Math.PI * 1.06, k); me.speed = Math.sin(k * Math.PI) * .7; me.pos.lerpVectors(p0, V(-.02, 0, -.42), k); }); me.speed = 0; me.look = shot.p.clone(); resting = me.mood = 'happy';
-  me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); sfx.bell(); await wait(.5); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); wait(.4).then(() => talk('end2'));
+  me.poseL = me.poseR = 'open'; me.Rq = new T.Quaternion(); me.Lq = new T.Quaternion(); mode = { tick() { const r = V(-1, 0, 0), b0 = Math.sin(now * 7) * .025; me.R.copy(me.pos).add(V(-.34, 1.62 + b0, .12)); me.L.copy(me.pos).add(V(.34, 1.62 - b0, .12)); } }; tw(.35, k => { me.wR = me.wL = k; }); sfx.win(); confetti(V(-.1, 1.2, .1)); buzz([30, 40, 30, 40, 60]); await wait(1.1); resting = 'happy'; await talk(TOLD() ? 'sol2' : 'end1'); if (TOLD()) { sfx.bell(); wait(.9).then(() => talk('end2')); }
 }
 function finish() { document.body.classList.remove('playing');
   const lv = LEVELS[level], ok = [true, S.killed >= lv.germs, S.time <= lv.time], n = ok.filter(Boolean).length; S.score += Math.max(0, Math.round((lv.time - S.time) * 10)); const rec = S.score > (best[level] || 0); if (rec) { best[level] = S.score; store.set('best3', best); }
@@ -394,7 +401,7 @@ let running = false, played = false;
 async function play(lv) {
   if (running) return; running = true; Sound.unlock(); sfx.chime(); Sound.preload(lang, Object.keys(LINES));  level = lv; const first = !played; stepsSkipped = !first; trash.splice(0).forEach(h => scene.remove(h)); if (S.heads < 1) S.heads = 16; resetWorld(first); me.pos.set(.1, 0, 1.35); me.yaw = 0; camYaw = 0; $('home').hidden = $('end').hidden = true; document.body.classList.add('playing');
   if (TOLD()) { setOld(true); if (first) await stepCall(); wait(.4).then(() => talk(LEVELS[lv].start)); await stepOld(); await stepSwap(first); if (first) { await stepBox(); await stepLock(); played = true; } await stepLoad(!first); }
-  else if (first) { await stepCall(); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk(LEVELS[lv].start)); await stepLoad(true); }
+  else if (first) { wait(.4).then(() => talk(LEVELS[lv].start)); await stepBox(); await stepLock(); played = true; await stepLoad(false); } else { wait(.5).then(() => talk(LEVELS[lv].start)); await stepLoad(true); }
   await stepScrub(); await stepFlush(); await stepToss(); await stepStore(); finish(); running = false;
 }
 function home() {

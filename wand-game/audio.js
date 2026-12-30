@@ -29,9 +29,9 @@ const Sound = (() => {
   A.scrub = (speed, on) => { if (!A.ctx || !scrubG) return; const t = A.ctx.currentTime; scrubG.gain.setTargetAtTime(on ? Math.min(1.5, speed * 2.6) : 0, t, .05); if (scrubS) scrubS.playbackRate.setTargetAtTime(.8 + Math.min(.7, speed * .8), t, .08); };
   let cur = null;
   A.stopVoice = () => { try { cur?.stop(); } catch {} cur = null; };
-  A.speak = async (lang, id) => {             // plays a line and lowers the music under it
-    const c = A.ctx, d = window.VOICE?.[lang]?.[id]; if (!c || !d) return; const key = lang + id; A.voice[key] ??= decode(d[0]); const b = await A.voice[key]; if (!b) return; A.stopVoice();
-    const s = cur = c.createBufferSource(); s.buffer = b; s.connect(vox); s.start(); const t = c.currentTime; music.gain.setTargetAtTime(.2, t, .08); music.gain.setTargetAtTime(.5, t + b.duration, .4);
+  A.speak = async (lang, id, still = () => true) => {             // plays a line and lowers the music under it
+    const c = A.ctx, d = window.VOICE?.[lang]?.[id]; if (!c || !d) return; const key = lang + id; A.voice[key] ??= decode(d[0]); const b = await A.voice[key]; if (!b || !still()) return; A.stopVoice();
+    const s = cur = c.createBufferSource(); s.buffer = b; s.connect(vox); s.start(); const t = c.currentTime; music.gain.setTargetAtTime(.12, t, .08); music.gain.setTargetAtTime(.5, t + b.duration, .4); return b.duration;
   };
   A.preload = (lang, ids) => { if (A.ctx) ids.forEach(id => { const d = window.VOICE?.[lang]?.[id]; if (d) A.voice[lang + id] ??= decode(d[0]); }); };
   A.level = () => { if (!analyser) return 0; const d = new Float32Array(1024); analyser.getFloatTimeDomainData(d); return Math.sqrt(d.reduce((a, x) => a + x * x, 0) / 1024); };

@@ -5,12 +5,12 @@ const SHOP = {
 };
 const LEVELS = [       // start: the line Asha says, toss: how fast the wand swings over the bin
   { germs: 8, move: .03, dirt: 1.1, time: 60, toss: 0, start: 'start5', versus: true },     // old brush first, then the ToiletWand
-  { germs: 9, move: .035, dirt: 1, time: 60, toss: 1, start: 'start2', guests: true },        // modern commode
+  { germs: 9, move: .035, dirt: 1, time: 60, toss: 1, start: 'start2' },        // modern commode
   { germs: 10, move: .05, dirt: 1.1, time: 60, toss: 2, start: 'start4', squat: true }        // pan toilet
 ];
 const TEXT = {
   en: {
-    title: 'ToiletWand simulator', intro: 'Guests in ten minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['Old brush vs ToiletWand', 'Modern commode', 'Pan toilet'], best: 'Best', loading: 'Setting up the bathroom',
+    title: 'ToiletWand simulator', intro: 'Guests in five minutes. Help Asha unbox, click, scrub and toss, without touching the dirty part.', play: 'Play', levels: ['Old brush vs ToiletWand', 'Modern commode', 'Pan toilet'], best: 'Best', loading: 'Setting up the bathroom',
     move: 'Tap the button to walk, or drag to move freely.', keys: 'W A S D works too.',
     call: ['Ring ring', 'Phone', 'Aama is calling.', 'Answer the phone'], skip: 'Skip', sound: 'Best with sound on', names: { asha: 'Asha', aama: 'Aama' },
     versus: 'Old problem, Tilicho solution', oldGo: 'Take the old brush', oldBack: 'Put the brush back', stuck: 'Stuck!', drip: 'Drip!', problem: 'Old problem', solution: 'Tilicho solution',
@@ -25,13 +25,13 @@ const TEXT = {
     flushS: ['Almost done', 'Rinse', 'Pour water to wash the foam away. The head goes in the bin, not down here.', 'Pour water'],
     tossGo: 'Take it to the bin', toss: ['No touching', 'Toss', 'Wait until the head is over the bin, then press the release.', 'Release'],
     store: ['Hygienic storage', 'Done', 'Clean handle back in the caddy. Nothing wet left behind.', ''],
-    miss: 'Missed the bin. Here is another go.', click: 'Click!', perfect: 'Perfect drop!', inbin: 'In the bin!', sparkle: 'Spotless!', guests: 'The guests are here! Finish up.', rim: 'Check under the rim',
+    miss: 'Missed the bin. Here is another go.', click: 'Click!', perfect: 'Perfect drop!', inbin: 'In the bin!', sparkle: 'Spotless!', rim: 'Check under the rim',
     clean: 'Clean', germs: 'Germs', time: 'Time', touched: 'Times you touched the dirty part', result: ['Clean!', 'Great clean!', 'Tilicho clean!'], score: 'Score', newbest: 'New best',
     starDone: 'Bowl finished', starGerm: 'All germs popped', starTime: 'Inside the time', again: 'Play again', next: 'Next level', home: 'Levels',
     offer: 'Now do it at home', kit: 'Wand, storage caddy and 16 scrub heads. Delivery all over Nepal.', order: 'Order on WhatsApp', orCall: 'or call', visit: 'tilichocare.com', left: 'heads left', scents: { blue: 'Blue Ocean', none: 'Scentless', forest: 'Forest' }, scentNote: 'Try a fragrance. All three come as refill packs.'
   },
   ne: {
-    title: 'ToiletWand सिमुलेटर', intro: 'दश मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पुरानो ब्रस vs ToiletWand', 'आधुनिक कमोड', 'प्यान टोइलेट'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
+    title: 'ToiletWand सिमुलेटर', intro: 'पाँच मिनेटमा पाहुना आउँदैछन्। आशालाई बाथरुम सफा गर्न सघाउनुहोस्। फोहोर भाग छुनै पर्दैन।', play: 'खेल्नुहोस्', levels: ['पुरानो ब्रस vs ToiletWand', 'आधुनिक कमोड', 'प्यान टोइलेट'], best: 'उत्कृष्ट', loading: 'बाथरुम तयार हुँदैछ',
     move: 'हिँड्न बटन थिच्नुहोस्, वा स्क्रिनमा तान्नुहोस्।', keys: 'W A S D पनि चल्छ।',
     call: ['फोन आयो', 'हेलो!', 'आमाको फोन आयो।', 'फोन उठाउनुहोस्'], skip: 'छोड्नुहोस्', sound: 'आवाज खोलेर खेल्नुहोस्', names: { asha: 'आशा', aama: 'आमा' },
     versus: 'पुरानो समस्या, Tilicho समाधान', oldGo: 'पुरानो ब्रस लिनुहोस्', oldBack: 'ब्रस फेरि राख्नुहोस्', stuck: 'टाँसियो!', drip: 'चुहियो!', problem: 'पुरानो समस्या', solution: 'Tilicho समाधान',
@@ -46,7 +46,7 @@ const TEXT = {
     flushS: ['सकिनै लाग्यो', 'पखालौं', 'पानी खन्याएर फिँज पखाल्नुहोस्। हेड यहाँ होइन, डस्टबिनमा फाल्नुहोस्।', 'पानी खन्याउनुहोस्'],
     tossGo: 'डस्टबिनमा लैजानुहोस्', toss: ['हातले छुनु पर्दैन', 'फालौं', 'हेड डस्टबिनमाथि पुगेपछि रिलिज थिच्नुहोस्।', 'रिलिज'],
     store: ['सफा भण्डारण', 'सकियो', 'सफा ह्यान्डल क्याडीमा। भिजेको केही बाँकी रहँदैन।', ''],
-    miss: 'डस्टबिनमा परेन। फेरि प्रयास गर्नुहोस्।', click: 'क्लिक!', perfect: 'एकदम ठ्याक्कै!', inbin: 'डस्टबिनमा पर्‍यो!', sparkle: 'चम्किलो सफा!', guests: 'पाहुना आइपुगे! छिटो सक्नुहोस्।', rim: 'किनारामुनि हेर्नुहोस्',
+    miss: 'डस्टबिनमा परेन। फेरि प्रयास गर्नुहोस्।', click: 'क्लिक!', perfect: 'एकदम ठ्याक्कै!', inbin: 'डस्टबिनमा पर्‍यो!', sparkle: 'चम्किलो सफा!', rim: 'किनारामुनि हेर्नुहोस्',
     clean: 'सफा', germs: 'कीटाणु', time: 'समय', touched: 'फोहोर भाग छोएको पटक', result: ['सफा!', 'राम्रो सफाइ!', 'Tilicho सफाइ!'], score: 'अंक', newbest: 'नयाँ रेकर्ड',
     starDone: 'सफाइ पूरा', starGerm: 'सबै कीटाणु मरे', starTime: 'समयभित्र', again: 'फेरि खेल्नुहोस्', next: 'अर्को तह', home: 'तहहरू',
     offer: 'अब घरमै प्रयोग गर्नुहोस्', kit: 'वान्ड, स्टोरेज क्याडी र १६ स्क्रब हेड। नेपालभर डेलिभरी।', order: 'WhatsApp मा अर्डर', orCall: 'वा फोन', visit: 'tilichocare.com', left: 'हेड बाँकी', scents: { blue: 'Blue Ocean', none: 'Scentless', forest: 'Forest' }, scentNote: 'सुगन्ध रोज्नुहोस्। तीनै रिफिल प्याकमा पाइन्छ।'
