@@ -3,7 +3,7 @@ Files are served as they are; there is no build step.
 Prices, phone number, WhatsApp and levels: config.js.   Spoken lines and subtitles: dialogue.js.
 
 Credits
-Nepali voices: model trained on OpenSLR 43 (Google), licence CC BY-SA 4.0, https://www.openslr.org/43/
+Nepali voices: Matcha-TTS Nepali (sandipghimire), trained on AI4Bharat Rasa, licence CC BY 4.0, https://huggingface.co/sandipghimire/matcha-tts-nepali ; pronunciation by Ampixa real_nepali, CC BY-SA 4.0. Recordings were trimmed, equalised and, for Aama, pitched lower.
 English voices: Kokoro (Apache 2.0).  Body model: MakeHuman (CC0).
 3D engine: three.js (MIT), postprocessing (Zlib), n8ao (CC0).
 Fonts: Anton, Montserrat, Mukta (SIL Open Font License 1.1, see fonts/).
