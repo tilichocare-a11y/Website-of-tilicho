@@ -987,3 +987,11 @@ h3, h4 { font-weight: 650; letter-spacing: -.018em; }
 .post-cta .cta-title { margin: 0 0 6px; font-size: 1.3rem; font-weight: 750; color: var(--ink); }
 .post-meta { margin-bottom: 12px; }
 .prose td, .prose th { padding-left: 10px; padding-right: 10px; }
+
+/* Bottom order bar without scripts (in-app viewers block JS): slide in after ~500 px of scrolling where
+   scroll-driven animations work, otherwise just show it. Desktop hides .buybar anyway. */
+html:not(.js) .buybar.is-hidden { transform: none; visibility: visible; }
+@supports (animation-timeline: scroll()) {
+  html:not(.js) .buybar.is-hidden { animation: buybar-in linear both; animation-timeline: scroll(root); animation-range: 0 500px; }
+  @keyframes buybar-in { 0%, 70% { transform: translateY(110%); visibility: hidden; } 100% { transform: none; visibility: visible; } }
+}
