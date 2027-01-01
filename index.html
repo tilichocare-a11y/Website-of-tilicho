@@ -28,7 +28,7 @@
 
   <link rel="preload" href="fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="images/hero-box-v3-360.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 
   <script type="application/ld+json">
   {
@@ -501,17 +501,10 @@
           </li>
           <li class="reel-item" data-type="all"><div class="reel reel-share"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><b>Love Tilicho?</b><span>Send us a short video review on WhatsApp and you could be featured here.</span><a class="btn btn-white btn-sm" href="https://wa.me/9779763615816?text=Hello%20Tilicho%21%20I%20would%20like%20to%20share%20a%20video%20review%20of%20my%20Tilicho%20product." target="_blank" rel="noopener" data-share-reel>Send my video</a></div></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- ================= REVIEWS (hidden) =================
-         To turn on: remove the word "hidden" from the <section> tag below,
-         and replace the example card with REAL customer reviews only. -->
-    <section class="section" id="reviews" aria-labelledby="reviews-title" hidden>
-      <div class="container">
-        <div class="sec-head"><h2 id="reviews-title">What our customers say</h2></div>
-        <div class="reviews-grid">
-          <figure class="review"><blockquote>"Customer's own words go here."</blockquote><figcaption>Customer name, City</figcaption></figure>
+        <div class="reel-nav js-only" hidden>
+          <button class="reel-navbtn" type="button" data-reel-go="-1" aria-label="Previous video"><svg style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="reel-dots"></div>
+          <button class="reel-navbtn" type="button" data-reel-go="1" aria-label="Next video"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </div>
     </section>
@@ -709,6 +702,6 @@
 
   <a class="wa-float" data-link="whatsapp" href="https://wa.me/9779763615816" target="_blank" rel="noopener" aria-label="Chat with Tilicho on WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
-  <script src="main.js?v=17" defer></script>
+  <script src="main.js?v=18" defer></script>
 </body>
 </html>

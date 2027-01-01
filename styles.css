@@ -995,3 +995,41 @@ html:not(.js) .buybar.is-hidden { transform: none; visibility: visible; }
   html:not(.js) .buybar.is-hidden { animation: buybar-in linear both; animation-timeline: scroll(root); animation-range: 0 500px; }
   @keyframes buybar-in { 0%, 70% { transform: translateY(110%); visibility: hidden; } 100% { transform: none; visibility: visible; } }
 }
+
+/* ---------- Videos: sliding row (owner, Jan 2027) ----------
+   Swipe / scroll-snap works without scripts; JS adds arrows, dots and a gentle auto-slide. */
+.reels-sec .reel-row {
+  display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  justify-content: flex-start; margin: 0 -16px; padding: 6px 16px 14px; scroll-padding: 0 16px;
+}
+.reels-sec .reel-item { flex: 0 0 72%; max-width: 300px; min-width: 0; scroll-snap-align: center; grid-column: auto; }
+.reels-sec .reel-item:first-child { margin-left: auto; }
+.reels-sec .reel-item:last-child { margin-right: auto; }
+.reels-sec .reel-item:last-child .reel { aspect-ratio: 9 / 16; height: auto; }
+.reels-sec .reel-share { padding: 24px 22px; }
+.reels-sec a.reel { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+@media (hover: hover) {
+  .reels-sec a.reel:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .reels-sec a.reel:hover .reel-media img { transform: scale(1.05); }
+}
+@media (min-width: 600px) {
+  .reels-sec .reel-row { margin: 0 -24px; padding: 6px 24px 14px; scroll-padding: 0 24px; gap: 20px; }
+  .reels-sec .reel-item { flex: 0 1 280px; min-width: 200px; }
+}
+/* the centred card is full size, the peeking ones a little smaller (phones, where supported) */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reels-sec .reel-item { animation: reel-focus linear both; animation-timeline: view(inline); }
+    @keyframes reel-focus { 0% { transform: scale(.9); opacity: .65; } 40%, 60% { transform: none; opacity: 1; } 100% { transform: scale(.9); opacity: .65; } }
+  }
+}
+.reel-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.reel-nav[hidden] { display: none; }
+.reel-navbtn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--blue); cursor: pointer; transition: background .2s, border-color .2s; }
+.reel-navbtn:hover { border-color: var(--blue); background: var(--blue-50); }
+.reel-navbtn svg { width: 20px; height: 20px; }
+.reel-dots { display: flex; gap: 4px; }
+.reel-dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.reel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--blue-300); transition: width .3s var(--ease), background .3s; }
+.reel-dot[aria-current="true"]::before { width: 22px; background: var(--blue); }

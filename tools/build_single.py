@@ -38,11 +38,11 @@ def img(m):
 html = re.sub(r'(src|data-poster)="((?:images|videos)/[^"]+\.(?:webp|png|jpg))"', img, html)
 # reel videos stay on the live site: inlining them made the file ~9 MB and viewers cut the page off halfway
 html = re.sub(r'href="(videos/[^"]+\.mp4)"', r'href="https://tilichocare.com/\1"', html)
-html = html.replace('<link rel="stylesheet" href="styles.css?v=17">',
+html = html.replace('<link rel="stylesheet" href="styles.css?v=18">',
                     f'<link rel="icon" type="image/png" href="{uri("favicon-32.png")}">\n  <style>\n{css}\n  </style>')
 left = re.findall(r'["\' ](?:images|videos)/[\w./-]+\.(?:webp|png|jpg|mp4)', html.replace('https://tilichocare.com/videos/', ''))   # page only (main.js has example paths in comments)
 assert not left, left
-html = html.replace('<script src="main.js?v=17" defer></script>', f'<script>\n{js}\n</script>')
+html = html.replace('<script src="main.js?v=18" defer></script>', f'<script>\n{js}\n</script>')
 for p in ('privacy', 'terms', 'returns', 'shipping'):
     html = html.replace(f'href="{p}.html"', f'href="https://tilichocare.com/{p}.html"')
 html = re.sub(r'href="((?:blog|wand-game)/[^"]*)"', r'href="https://tilichocare.com/\1"', html)
