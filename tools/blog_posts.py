@@ -74,7 +74,76 @@ POSTS = [
 'sources': [('Tudoholic: wall-mounted disposable toilet brush (checked 1 January 2027)', 'https://tudoholic.com/products/757781637274-wall-mounted-disposable-toilet-brush-replaceable-head-cleaner'), ('Tudoholic: disposable sponge toilet brush (checked 1 January 2027)', 'https://tudoholic.com/products/disposable-toilet-brush-sponge-replacement-head'), ('Daraz Nepal: disposable toilet brush listings (checked 1 January 2027)', 'https://www.daraz.com.np/catalog/?q=disposable+toilet+brush')],
 'updated': '2027-01-01',
 'cta': 'end',
-'related': ['toilet-brush-vs-disposable-toilet-wand', 'how-to-clean-a-toilet', 'how-often-to-clean-your-toilet'],
+'related': ['toilet-brush-vs-disposable-toilet-wand', 'how-to-use-a-toilet-wand', 'how-often-to-clean-your-toilet'],
+},
+{
+'slug': 'how-to-use-a-toilet-wand',
+'title': 'How to Use a Toilet Wand: Step by Step',
+'seo_title': 'How to Use a Toilet Wand (Disposable Toilet Brush): Step by Step',
+'desc': 'How to use a toilet wand with disposable heads: click on a fresh head, scrub under the rim, drop the head in the bin. Plus how often to change heads, what not to flush, and refill prices in Nepal.',
+'cat': 'How-to',
+'date': '2027-01-01',
+'updated': '2027-01-01',
+'lead': 'A toilet wand takes about the same time as a normal toilet brush, but you never rinse or store a dirty brush. Here is exactly how to use one, from the first clean to changing the heads.',
+'toc': True,
+'cta': 'end',
+'related': ['disposable-toilet-brush-nepal', 'how-to-clean-a-toilet', 'cleaning-products-you-should-never-mix'],
+'body': """
+<h2 id="box">What comes in the box</h2>
+<p>A toilet wand (also called a <a href="disposable-toilet-brush-nepal.html">disposable toilet brush</a>) has three parts. The Tilicho starter kit includes:</p>
+<ul>
+  <li><strong>The wand:</strong> a reusable handle with a release button.</li>
+  <li><strong>A storage caddy:</strong> the handle stands in it between cleans.</li>
+  <li><strong>16 scrub heads:</strong> one head for each clean.</li>
+</ul>
+
+<h2 id="steps">How to use a toilet wand in 5 steps</h2>
+<ol>
+  <li><strong>Click on a fresh head.</strong> Push the end of the wand into a new scrub head until it clicks and holds firmly.</li>
+  <li><strong>Add cleaner if you use one.</strong> Put your usual toilet cleaner under the rim and leave it for the time on its label. Use only one cleaner at a time.</li>
+  <li><strong>Scrub the bowl.</strong> Start under the rim, then the sides and the waterline, and finish at the hole at the bottom. The small head reaches under the rim more easily than a round brush.</li>
+  <li><strong>Drop the head in the bin.</strong> Hold the wand over a bin and press the release button. The used head falls off; your hands never touch it.</li>
+  <li><strong>Close the lid and flush, then put the wand back.</strong> The handle stays clean and dry, so it goes straight back into its caddy.</li>
+</ol>
+<div class="note warn"><p><strong>Do not flush the heads.</strong> The Tilicho box says <strong>DO NOT FLUSH</strong>: used heads go in the bin, never in the toilet.</p></div>
+
+<h2 id="tips">Tips for a better clean</h2>
+<ul>
+  <li><strong>Keep a bin with a lid</strong> next to the toilet, so dropping the head takes one second.</li>
+  <li><strong>Close the lid before you flush.</strong> Research shows flushing sprays fine droplets into the air, and a closed lid reduces this. See <a href="how-to-clean-a-toilet.html">how to clean a toilet</a> for the full routine.</li>
+  <li><strong>Never mix cleaners.</strong> Bleach mixed with acid or ammonia cleaners releases toxic gas. Read <a href="cleaning-products-you-should-never-mix.html">cleaning products you should never mix</a>.</li>
+  <li><strong>Hard water marks?</strong> A scrub head will not remove old limescale on its own. Try our <a href="remove-hard-water-stains-toilet.html">hard water stain guide</a>.</li>
+  <li><strong>Wash your hands</strong> after cleaning, as with any cleaning job.</li>
+</ul>
+
+<h2 id="how-often">How often should you change the head?</h2>
+<p>Use <strong>one fresh head for each clean</strong>. That is the point of a toilet wand: you never scrub with yesterday's dirty bristles. Most homes clean the toilet at least once a week, and more often when many people share it (see <a href="how-often-to-clean-your-toilet.html">how often to clean your toilet</a>).</p>
+<p>With a few cleans a week, the 16 heads in the Tilicho starter kit usually last about <strong>6 to 7 weeks</strong>.</p>
+
+<h2 id="refills">Buying refill heads in Nepal</h2>
+<p>When you run low, order a Tilicho Scrub Heads Refill in Blue Ocean, Scentless or Forest:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Pack</th><th>Price</th><th>Lasts about</th><th>Delivery</th></tr></thead>
+<tbody>
+<tr><td>8 heads</td><td>NPR 399</td><td>3 weeks</td><td>Charge applies</td></tr>
+<tr><td>24 heads</td><td>NPR 1,099</td><td>10 weeks</td><td>Free inside the valley</td></tr>
+<tr><td>32 heads</td><td>NPR 1,399</td><td>3 months</td><td>Free anywhere in Nepal</td></tr>
+</tbody></table></div>
+<p>Delivery takes <strong>1–2 days in Kathmandu Valley</strong> and about <strong>3–4 days</strong> in the rest of Nepal. Order on <a href="../index.html#refills">our refills page</a> through WhatsApp.</p>
+""",
+'faq': [
+  ('How do you use a toilet wand?', 'Click a fresh scrub head onto the wand, scrub under the rim, the sides and the bottom of the bowl, then press the release button to drop the used head in the bin. Put the clean handle back in its caddy.'),
+  ('Can you reuse a toilet wand head?', 'Use a fresh head for each clean. Reusing a dirty head takes away the main benefit of a toilet wand, which is never scrubbing with a dirty brush.'),
+  ('Can I flush the used head?', 'No. The Tilicho box says DO NOT FLUSH. Put used heads in the bin.'),
+  ('How long does a box of toilet wand heads last?', 'The 16 heads in the Tilicho starter kit usually last about 6 to 7 weeks with a few cleans a week. A 32-head refill lasts about 3 months.'),
+  ('Where can I buy a toilet wand in Nepal?', 'You can order the Tilicho Toilet Wand and refill heads on tilichocare.com through WhatsApp. Delivery takes 1 to 2 days in Kathmandu Valley and about 3 to 4 days in the rest of Nepal.'),
+],
+'sources': [
+  ('CIDRAP: Flushing the toilet may release germ plume at adult face height', 'https://www.cidrap.umn.edu/misc-emerging-topics/flushing-toilet-may-release-germ-plume-adult-face-height'),
+  ('PubMed: Air gap effect when closing the toilet lid on droplets escaping during flushing (2025)', 'https://pubmed.ncbi.nlm.nih.gov/41086947/'),
+  ('Health Canada: Never mix bleach with other cleaning products', 'https://recalls-rappels.canada.ca/en/alert-recall/reduce-your-risk-toxic-gases-never-mix-bleach-other-cleaning-products'),
+  ('Homes & Gardens: How often should you clean your bathroom', 'https://www.homesandgardens.com/bathrooms/how-often-should-you-clean-your-bathroom'),
+],
 },
 {
 'slug': 'how-to-clean-a-toilet',
@@ -89,7 +158,7 @@ POSTS = [
 <h2 id="what-you-need">What you need</h2>
 <ul>
   <li>One toilet cleaner</li>
-  <li>A toilet brush, or a toilet wand with disposable heads</li>
+  <li>A toilet brush, or a <a href="disposable-toilet-brush-nepal.html">toilet wand with disposable heads</a> (<a href="how-to-use-a-toilet-wand.html">how to use one</a>)</li>
   <li>A cloth or paper towels, with soapy water or bathroom spray</li>
   <li>Rubber gloves that you use only for the toilet</li>
 </ul>
@@ -133,7 +202,7 @@ POSTS = [
 'sources': [('CIDRAP: Flushing the toilet may release germ plume at adult face height', 'https://www.cidrap.umn.edu/misc-emerging-topics/flushing-toilet-may-release-germ-plume-adult-face-height'), ('PubMed: Air gap effect when closing the toilet lid on droplets escaping during flushing (2025)', 'https://pubmed.ncbi.nlm.nih.gov/41086947/'), ('CDC Stacks: Lifting the lid on toilet plume aerosol, a literature review', 'https://stacks.cdc.gov/view/cdc/194599'), ('Harpic India: How to clean Indian toilet stains', 'https://harpic.co.in/help/toilet/how-to-clean-indian-toilet-stains')],
 'updated': '2027-01-01',
 'cta': 4,
-'related': ['how-often-to-clean-your-toilet', 'remove-hard-water-stains-toilet', 'cleaning-products-you-should-never-mix'],
+'related': ['how-to-use-a-toilet-wand', 'disposable-toilet-brush-nepal', 'how-often-to-clean-your-toilet'],
 },
 {
 'slug': 'how-often-to-clean-your-toilet',
@@ -169,7 +238,7 @@ POSTS = [
 
 <h2 id="toilet-brush">When should you replace a toilet brush?</h2>
 <p>Every <strong>six to twelve months</strong> if you rinse and disinfect it, or about every <strong>three months</strong> if you only rinse it. Throw it away at once if the bristles fall out, or if the smell stays after cleaning.</p>
-<p>A toilet wand avoids this, because you use a fresh head each time. It costs more over a year, though. We show the numbers in <a href="toilet-brush-vs-disposable-toilet-wand.html">toilet brush or toilet wand?</a></p>
+<p>A <a href="disposable-toilet-brush-nepal.html">toilet wand</a> avoids this, because you use a fresh head each time. It costs more over a year, though. We show the numbers in <a href="toilet-brush-vs-disposable-toilet-wand.html">toilet brush or toilet wand?</a></p>
 
 <h2 id="make-it-easy">How to keep the routine going</h2>
 <ul>
@@ -297,7 +366,7 @@ POSTS = [
 'sources': [('Koju et al. (2014): Drinking Water Quality of Kathmandu Valley, Nepal Journal of Science and Technology', 'https://nepjol.info/index.php/NJST/article/view/12027/9777'), ('House Digest: 8 ways to remove the toughest limescale stains from the toilet', 'https://housedigest.com/2019080/ways-to-remove-limescale-stains-from-toilet'), ('McGill Office for Science and Society: rust stains in your bathtub', 'https://www.mcgill.ca/oss/article/you-asked/rust-stains-your-bathtub'), ('NDSU Extension: Iron and manganese removal', 'https://www.ndsu.edu/agriculture/extension/publications/iron-and-manganese-removal'), ('The Kathmandu Post: High iron content in drinking water a cause for concern in Kankai Municipality', 'https://kathmandupost.com/national/2019/07/23/high-iron-content-in-drinking-water-cause-for-concern-in-kankai-municipality'), ('Ideal Home: How to clean limescale from toilets', 'https://www.idealhome.co.uk/house-manual/cleaning/how-to-clean-limescale-from-toilets')],
 'updated': '2027-01-01',
 'cta': 'end',
-'related': ['cleaning-products-you-should-never-mix', 'how-to-clean-a-toilet', 'how-often-to-clean-your-toilet'],
+'related': ['cleaning-products-you-should-never-mix', 'how-to-clean-a-toilet', 'disposable-toilet-brush-nepal'],
 },
 {
 'slug': 'cleaning-products-you-should-never-mix',
@@ -357,6 +426,6 @@ POSTS = [
 'sources': [('CDC MMWR: Knowledge and practices regarding safe household cleaning and disinfection (June 2020)', 'https://www.cdc.gov/mmwr/volumes/69/wr/mm6923e2.htm'), ('Washington State Department of Health: Dangers of mixing bleach with cleaners', 'https://doh.wa.gov/node/6001'), ('Health Canada: Never mix bleach with other cleaning products', 'https://recalls-rappels.canada.ca/en/alert-recall/reduce-your-risk-toxic-gases-never-mix-bleach-other-cleaning-products'), ('New Jersey Department of Health: Hazard alert, mixing cleaners', 'https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf'), ('Georgia Department of Public Health: What not to mix', 'https://dph.georgia.gov/document/document/envhealthchemhazwhatnottomixeng1020pdf/download'), ('Harpic India: How to safely use toilet cleaner acid', 'https://harpic.co.in/help/bathroom/how-to-safely-use-toilet-cleaner-acid-for-a-deep-clean'), ('Harpic India: Harpic Bathroom Cleaner ingredients and safety', 'https://www.harpic.co.in/videos/harpic-bathroom-cleaner')],
 'updated': '2027-01-01',
 'cta': None,
-'related': ['how-to-clean-a-toilet', 'remove-hard-water-stains-toilet', 'how-often-to-clean-your-toilet'],
+'related': ['how-to-clean-a-toilet', 'how-to-use-a-toilet-wand', 'disposable-toilet-brush-nepal'],
 },
 ]

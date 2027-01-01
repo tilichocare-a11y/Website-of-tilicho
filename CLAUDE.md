@@ -19,7 +19,7 @@ Orders happen on WhatsApp (pre-filled messages), so there is no cart or checkout
 | `--blue-50` | `#eef4fc` | Pale tint for alternating section backgrounds |
 | `--blue-100` | `#dce8f8` | Light tint (illustrations, soft chips) |
 | `--red` | `#e8050f` | ONLY offers, prices, badges ("20% off") |
-| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026), except these the owner chose: the reels "Send my video" pill is **white with blue text**; **blue with white text**: the offer pop-up's "Claim discount", "Order now" in the header and the phone bottom bar, "Join the Refill Club", both contact-form send buttons and the floating WhatsApp button (Jan 2027). Green stays on the main wand and refill order buttons and "Order on WhatsApp" in the menu. Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
+| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026), except these the owner chose: the reels "Send my video" pill is **white with blue text**; **blue with white text**: the offer pop-up's "Claim discount", "Order now" in the header and the phone bottom bar, "Join the Refill Club", both contact-form send buttons, the distributor "Apply on WhatsApp" fallback and the floating WhatsApp button (Jan 2027). Green stays on the main wand and refill order buttons and "Order on WhatsApp" in the menu. Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
 | `--red-700` | `#c0040c` | Hover for red buttons |
 | `--ink` | `#0d1b3e` | Body text (dark navy). Never red paragraphs |
 | `--ink-soft` | `#44506a` | Secondary text |
@@ -91,7 +91,8 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
   toilet brush with replaceable heads, disposable toilet scrubber, replacement / refill heads, toilet brush price in Nepal.
   Don't keyword-stuff; write for people first.
 - Landing article for that search: `blog/disposable-toilet-brush-nepal.html` (first entry in `tools/blog_posts.py`),
-  linked from the homepage FAQ and from other posts.
+  linked from the homepage FAQ and from other posts. `blog/how-to-use-a-toilet-wand.html` targets "how to use a toilet wand"
+  and is linked from `#how` (`.guide-more`). Every post's `related` list should include one of these two.
 - The homepage FAQ has exactly **5 questions** (owner request); keep it short. FAQPage JSON-LD must match them.
 
 ## Content rules
