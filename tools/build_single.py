@@ -1,4 +1,4 @@
-"""Builds tilicho-website.html: the whole site in ONE file (CSS, JS, images and the reel video inlined) for previewing.
+"""Builds tilicho-website.html: the whole site in ONE file (CSS, JS, images and the reel posters inlined; reel videos play from tilichocare.com) for previewing.
 Not for hosting. Run: python3 tools/build_single.py"""
 import re, base64, os, mimetypes
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,14 +36,15 @@ def img(m):
 
 # images (src) and reel video files / posters (href, data-poster)
 html = re.sub(r'(src|data-poster)="((?:images|videos)/[^"]+\.(?:webp|png|jpg))"', img, html)
-html = re.sub(r'(href)="(videos/[^"]+\.mp4)"', lambda m: m.group(1) + '="' + uri(m.group(2)) + '"', html)
+# reel videos stay on the live site: inlining them made the file ~9 MB and viewers cut the page off halfway
+html = re.sub(r'href="(videos/[^"]+\.mp4)"', r'href="https://tilichocare.com/\1"', html)
 html = html.replace('<link rel="stylesheet" href="styles.css?v=15">',
                     f'<link rel="icon" type="image/png" href="{uri("favicon-32.png")}">\n  <style>\n{css}\n  </style>')
-left = re.findall(r'["\' ](?:images|videos)/[\w./-]+\.(?:webp|png|jpg|mp4)', html)   # page only (main.js has example paths in comments)
+left = re.findall(r'["\' ](?:images|videos)/[\w./-]+\.(?:webp|png|jpg|mp4)', html.replace('https://tilichocare.com/videos/', ''))   # page only (main.js has example paths in comments)
 assert not left, left
 html = html.replace('<script src="main.js?v=15" defer></script>', f'<script>\n{js}\n</script>')
 for p in ('privacy', 'terms', 'returns', 'shipping'):
     html = html.replace(f'href="{p}.html"', f'href="https://tilichocare.com/{p}.html"')
-html = html.replace('href="blog/"', 'href="https://tilichocare.com/blog/"')
+html = re.sub(r'href="((?:blog|wand-game)/[^"]*)"', r'href="https://tilichocare.com/\1"', html)
 open('tilicho-website.html', 'w', encoding='utf-8').write(html)
 print('tilicho-website.html', round(os.path.getsize('tilicho-website.html') / 1024), 'KB')
