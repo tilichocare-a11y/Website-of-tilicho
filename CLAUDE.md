@@ -19,7 +19,7 @@ Orders happen on WhatsApp (pre-filled messages), so there is no cart or checkout
 | `--blue-50` | `#eef4fc` | Pale tint for alternating section backgrounds |
 | `--blue-100` | `#dce8f8` | Light tint (illustrations, soft chips) |
 | `--red` | `#e8050f` | ONLY offers, prices, badges ("20% off") |
-| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026), except two the owner chose (22 Dec 2026): the reels "Send my video" pill is **white with blue text**, and the offer pop-up's "Claim discount" is **blue with white text**. Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
+| `--wa` | `#08823a` | **Every WhatsApp button is green** (owner request, Dec 2026), except these the owner chose: the reels "Send my video" pill is **white with blue text**; **blue with white text**: the offer pop-up's "Claim discount", "Order now" in the header and the phone bottom bar, "Join the Refill Club", both contact-form send buttons and the floating WhatsApp button (Jan 2027). Green stays on the main wand and refill order buttons and "Order on WhatsApp" in the menu. Darker WhatsApp green: 4.9:1 with white text. Hover `--wa-700` `#066b30` |
 | `--red-700` | `#c0040c` | Hover for red buttons |
 | `--ink` | `#0d1b3e` | Body text (dark navy). Never red paragraphs |
 | `--ink-soft` | `#44506a` | Secondary text |
@@ -33,9 +33,11 @@ Clean, premium storefront (cues from Clorox / Scotch-Brite / Suvaam: white space
 motion) that focuses on ONE product: the Tilicho Toilet Wand, plus its Scrub Heads Refill. No other products.
 Page order: announcement bar (20% off offer) → sticky header (logo · menu: The wand / How it works / Refills / Videos /
 FAQ / Contact · offer price ≥1100px · green "Order now"; phone menu ends with offer price, green order button, phone)
-→ hero (box + wand on white plate, red "20% off" badge, struck price) → 4 perks → "Shop Tilicho" (2 cards: starter kit,
-refill) → "See how it works" (wand demo, no tabs) → starter kit section (#toilet-wand) → refill section (#refills,
-fragrance picker) → videos (#reels) → about ("One product, done properly") → FAQ → distributor → contact → footer.
+→ hero (box + wand on white plate, struck price, no badge circle; "Wand, caddy and 16 scrub heads" + delivery times) → 4 perks →
+starter kit (#toilet-wand: box photo, one buying card with two radio choices `name="kit"`, starter kit NPR 1,559 or kit + 24 heads
+NPR 2,558, one order button per choice switched by CSS `:has()` with JS `data-kit` fallback) → "See how it works" (#how) →
+refills (#refills, "Recommended" = 24 heads) → videos (#reels, "Watch the Tilicho wand in action") → our story (#about) → FAQ →
+distributor → contact → footer. The "Shop Tilicho" section was removed (Jan 2027, it repeated the products).
 Motion: soft fade-up reveals, gentle hero float, card lift + image zoom on hover, smooth accordion, pulse on offer badge.
 
 ## Products & prices
@@ -66,7 +68,7 @@ All refill packs come in **Blue Ocean, Scentless or Forest**.
 - Refill image: the "REFILL PACK · 8 scrub heads per pack" panel from the box artwork (no real refill photo yet).
 
 ## Business details
-- Delivery: **all over Nepal**. Times and charges are confirmed per order (no fixed numbers published yet).
+- Delivery: **all over Nepal**: **1–2 days in Kathmandu Valley, about 3–4 days in the rest of Nepal** (owner, Jan 2027). Charges are confirmed per order.
 - Returns: replacement if the product **arrives damaged** (site says: report within 48 hours with photos; ⚠ the 48-hour window still needs owner confirmation).
 - Payment methods: **not yet confirmed** (owner mentioned Cash on delivery, eSewa, Khalti, still to confirm). The FAQ currently says options are confirmed on WhatsApp.
 - "Pre-loaded with cleaner" for wand heads: **NOT confirmed**. The benefit is commented out in `index.html`; enable only when confirmed.
@@ -135,7 +137,8 @@ static `wa.me/9779763615816`, `tel:` and `viber:` links in `index.html` and `too
   from cited sources; no germ-kill or health claims about Tilicho products. After editing index.html header/footer, re-run
   build_pages.py AND build_blog.py.
 - **20% offer pop-up** (`<dialog id="offer-pop">` at the end of index.html, logic at the end of `main.js`): opens once the
-  visitor has scrolled (>120 px) AND 4 s have passed since load; not while a dialog/menu is open or a field is focused.
+  visitor has scrolled 40% of the page AND 20 s have passed since load; not while a dialog/menu is open, a field is focused,
+  or an order section (#toilet-wand, #refills, #distributor, #contact) is on screen.
   Blue text, blue "Claim discount" (WhatsApp link with the claim message, `data-order="claim"`), "No thanks", ✕, tap outside
   closes. Remembered in `localStorage['tilicho-offer-shown']` for 3 days. No email capture (there is no backend).
 - **Phone header (≤899 px) while scrolled:** logo slides to the centre and the "Order now" button fades out (the bottom

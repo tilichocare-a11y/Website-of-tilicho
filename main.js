@@ -368,6 +368,12 @@ var TILICHO = {
     $$('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  /* ---------- Starter kit choice ---------- */
+  $$('.kit input[name="kit"]').forEach(function (i) {
+    function sync() { if (i.checked) i.closest('.kit').setAttribute('data-kit', i.value); }
+    i.addEventListener('change', sync); sync();
+  });
+
   /* ---------- 20% offer pop-up ---------- */
   (function () {
     var pop = document.getElementById('offer-pop');
@@ -380,18 +386,24 @@ var TILICHO = {
       return document.querySelector('dialog[open]') || (nav && nav.classList.contains('is-open')) ||
         (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
     }
+    function ordering() {   // never cover a section where people choose or order
+      return ['toilet-wand', 'refills', 'contact', 'distributor'].some(function (id) {
+        var el = document.getElementById(id), b = el && el.getBoundingClientRect();
+        return b && b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.2;
+      });
+    }
     function show() {
       if (done) return;
-      var wait = 4000 - (Date.now() - start);
+      var wait = 20000 - (Date.now() - start);   // at least 20 s on the page
       clearTimeout(timer);
       if (wait > 0) { timer = setTimeout(show, wait); return; }
-      if (busy()) { timer = setTimeout(show, 3000); return; }
+      if (busy() || ordering()) { timer = setTimeout(show, 3000); return; }
       done = true;
       pop.showModal();
       try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     }
     function onScrollOnce() {
-      if (window.scrollY < 120) return;
+      if (window.scrollY < document.documentElement.scrollHeight * 0.4) return;
       window.removeEventListener('scroll', onScrollOnce);
       show();
     }

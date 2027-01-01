@@ -78,8 +78,8 @@ def cta():
     return f'''<aside class="post-cta" aria-label="Tilicho Toilet Wand">
   <img src="{P}images/wand-v2-240.webp" width="240" height="885" alt="Tilicho Toilet Wand in its storage caddy" loading="lazy">
   <div>
-    <h2>Never touch a dirty toilet brush again</h2>
-    <p>The Tilicho Toilet Wand is a disposable toilet brush: click on a fresh scrub head, clean, then press to drop it in the bin. Starter kit with handle, caddy and 16 heads.</p>
+    <p class="cta-title">Tilicho Toilet Wand</p>
+    <p>A fresh scrub head for every clean. Starter kit with wand, caddy and 16 heads. Delivery in 1–2 days in Kathmandu Valley.</p>
     <p class="price-line"><span class="was">NPR 1,949</span> <span class="price">NPR 1,559</span> <span class="save-tag">20% off</span></p>
     <div class="btns">
       <a class="btn btn-wa" href="{WAND_LINK}" target="_blank" rel="noopener" data-order="wand"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Order on WhatsApp</a>
@@ -97,19 +97,20 @@ def post_page(p):
     if p.get('toc') and len(heads) > 2:
         toc = '<nav class="toc" aria-label="In this article"><b>In this article</b><ol>' + ''.join(
             f'<li><a href="#{i}">{t}</a></li>' for i, t in heads) + '</ol></nav>'
-    # product box after the second section
+    # product box: see `cta` in blog_posts.py
+    where = p.get('cta', 2)
     parts = re.split(r'(?=<h2 id=)', body)
-    if len(parts) > 3:
-        body = ''.join(parts[:3]) + cta() + ''.join(parts[3:])
-    else:
+    if where == 'end':
         body += cta()
+    elif where:
+        body = ''.join(parts[:where + 1]) + cta() + ''.join(parts[where + 1:])
     faq = ''.join(f'''
       <details class="acc">
         <summary class="acc-btn"><span>{H.escape(q)}</span><svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <div class="acc-panel"><p>{H.escape(a)}</p></div>
       </details>''' for q, a in p['faq'])
     sources = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{H.escape(t)}</a></li>' for t, u in p['sources'])
-    related = [q for q in POSTS if q['slug'] != p['slug']][:3]
+    related = [q for s in p['related'] for q in POSTS if q['slug'] == s] if p.get('related') else [q for q in POSTS if q['slug'] != p['slug']][:3]
     schema = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -129,7 +130,7 @@ def post_page(p):
       <header class="post-head">
         <div class="container container-narrow">
           <ol class="crumbs" aria-label="Breadcrumb"><li><a href="{P}index.html">Home</a></li><li><a href="index.html">Cleaning tips</a></li><li aria-current="page">{p['cat']}</li></ol>
-          <div class="post-meta"><span class="post-cat">{p['cat']}</span><time datetime="{p['date']}">{nice_date(p['date'])}</time><span>·</span><span>{read_minutes(p['body'])} min read</span><span>·</span><span>By the Tilicho Care team</span></div>
+          <div class="post-meta"><span class="post-cat">{p['cat']}</span><time datetime="{p.get('updated', p['date'])}">Updated {nice_date(p.get('updated', p['date']))}</time><span>·</span><span>{read_minutes(p['body'])} min read</span><span>·</span><span>By the Tilicho Care team</span></div>
           <h1>{H.escape(p['title'])}</h1>
           <p class="lead">{H.escape(p['lead'])}</p>
           {toc}

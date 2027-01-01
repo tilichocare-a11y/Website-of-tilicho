@@ -134,7 +134,7 @@ PAGES = {
       <h2>Where we deliver</h2>
       <p>We deliver all over Nepal.</p>
       <h2>Delivery time</h2>
-      <p>Delivery time depends on your location. When you order, we'll tell you the estimated delivery date for your address.</p>
+      <p>Orders usually take 1–2 days inside Kathmandu Valley and about 3–4 days in the rest of Nepal. When you order, we confirm the delivery date for your address.</p>
       <h2>Delivery charges</h2>
       <ul>
         <li><strong>32-head refill packs:</strong> free delivery anywhere in Nepal.</li>
