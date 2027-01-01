@@ -380,34 +380,20 @@ var TILICHO = {
     if (!pop || typeof pop.showModal !== 'function') return;
     var KEY = 'tilicho-offer-shown', DAYS = 3;
     try { var last = +localStorage.getItem(KEY); if (last && Date.now() - last < DAYS * 864e5) return; } catch (e) {}
-    var start = Date.now(), timer = null, done = false;
+    var timer = null, done = false;
     function busy() {
       var el = document.activeElement;
       return document.querySelector('dialog[open]') || (nav && nav.classList.contains('is-open')) ||
         (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
     }
-    function ordering() {   // never cover a section where people choose or order
-      return ['toilet-wand', 'refills', 'contact', 'distributor'].some(function (id) {
-        var el = document.getElementById(id), b = el && el.getBoundingClientRect();
-        return b && b.top < window.innerHeight * 0.8 && b.bottom > window.innerHeight * 0.2;
-      });
-    }
     function show() {
       if (done) return;
-      var wait = 20000 - (Date.now() - start);   // at least 20 s on the page
-      clearTimeout(timer);
-      if (wait > 0) { timer = setTimeout(show, wait); return; }
-      if (busy() || ordering()) { timer = setTimeout(show, 3000); return; }
+      if (busy()) { timer = setTimeout(show, 2000); return; }   // menu open or typing: try again shortly
       done = true;
       pop.showModal();
       try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     }
-    function onScrollOnce() {
-      if (window.scrollY < document.documentElement.scrollHeight * 0.4) return;
-      window.removeEventListener('scroll', onScrollOnce);
-      show();
-    }
-    window.addEventListener('scroll', onScrollOnce, { passive: true });
+    timer = setTimeout(show, 5000);   // owner (Jan 2027): pop up after about 5 s on the site
     pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });   // tap outside the card closes it
     var claim = pop.querySelector('.offer-claim');
     if (claim) claim.addEventListener('click', function () { setTimeout(function () { pop.close(); }, 300); });
